@@ -7,9 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-mono);
-  --font-heading: var(--font-mono);
+  --font-sans: var(--font-ibm-plex-mono);
+  --font-mono: var(--font-ibm-plex-mono);
+  --font-heading: var(--font-bebas);
+  --font-serif: var(--font-instrument-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,30 +50,30 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --background: #0e0e0e;
+  --foreground: #f0ede8;
+  --card: #161616;
+  --card-foreground: #f0ede8;
+  --popover: #161616;
+  --popover-foreground: #f0ede8;
+  --primary: #0870b8;
+  --primary-foreground: #f0ede8;
+  --secondary: #88c040;
+  --secondary-foreground: #0e0e0e;
+  --muted: #161616;
+  --muted-foreground: #7a7570;
+  --accent: #88c040;
+  --accent-foreground: #0e0e0e;
+  --destructive: #0870b8;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #0870b8;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -84,24 +85,24 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --background: #0e0e0e;
+  --foreground: #f0ede8;
+  --card: #161616;
+  --card-foreground: #f0ede8;
+  --popover: #161616;
+  --popover-foreground: #f0ede8;
+  --primary: #0870b8;
+  --primary-foreground: #f0ede8;
+  --secondary: #88c040;
+  --secondary-foreground: #0e0e0e;
+  --muted: #161616;
+  --muted-foreground: #7a7570;
+  --accent: #88c040;
+  --accent-foreground: #0e0e0e;
+  --destructive: #0870b8;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #0870b8;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -117,6 +118,12 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+:root {
+  --accent-hex: #88c040;
+  --secondary-hex: #0870b8;
+  --tertiary-hex: #20a8e0;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -126,5 +133,65 @@
   }
   html {
     @apply font-mono;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 18s linear infinite;
+  will-change: transform;
+  /* width: max-content; */
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    transform: none;
+  }
+}
+
+.scroll-cue {
+  animation: scroll-cue 1.4s ease-in-out infinite;
+}
+
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.hero-ticker-track {
+  animation: marquee-scroll 22s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ticker-track {
+    animation: none;
+    transform: none;
   }
 }
