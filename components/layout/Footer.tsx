@@ -1,6 +1,11 @@
 "use client";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { InstagramLogo, YoutubeLogo, XLogo } from "@phosphor-icons/react";
+import {
+  InstagramLogoIcon,
+  YoutubeLogoIcon,
+  FacebookLogoIcon,
+  TiktokLogoIcon,
+} from "@phosphor-icons/react";
 
 export function Footer() {
   return (
@@ -33,19 +38,19 @@ export function Footer() {
           <div className="space-y-3">
             <h3 className="font-serif text-xl">Social</h3>
             <div className="flex items-center gap-3">
+              <SocialIcon href="#" label="Facebook">
+                <FacebookLogoIcon weight="bold" />
+              </SocialIcon>
               <SocialIcon href="#" label="Instagram">
-                <InstagramLogo weight="bold" />
+                <InstagramLogoIcon weight="bold" />
               </SocialIcon>
               <SocialIcon href="#" label="YouTube">
-                <YoutubeLogo weight="bold" />
+                <YoutubeLogoIcon weight="bold" />
               </SocialIcon>
-              <SocialIcon href="#" label="X">
-                <XLogo weight="bold" />
+              <SocialIcon href="#" label="Tiktok">
+                <TiktokLogoIcon weight="bold" />
               </SocialIcon>
             </div>
-            <p className="text-sm text-muted-foreground">
-              Replace the links whenever you’re ready.
-            </p>
           </div>
         </div>
 
@@ -55,9 +60,9 @@ export function Footer() {
           </p>
           <p>Built for a dark, brutalist festival pulse.</p>
         </div>
-        <div className="pointer-events-none relative overflow-hidden bg-card/20 px-5 py-7 text-center mx-auto">
+        <div className="pointer-events-none relative overflow-hidden bg-card/20 md:px-5 py-7 md:text-center mx-auto">
           <div className="absolute inset-0 opacity-[0.14]" />
-          <p className="relative font-heading text-[60px] leading-none tracking-[0.14em] text-foreground/10 sm:text-[100px] md:text-[120px] mx-auto">
+          <p className="relative font-heading text-[60px] leading-none tracking-[0.40em] md:tracking-[0.14em] text-foreground/10 sm:text-[100px] md:text-[120px] mx-auto">
             ADHWAN NETWORK
           </p>
         </div>

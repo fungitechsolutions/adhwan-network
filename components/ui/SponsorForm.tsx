@@ -1,35 +1,38 @@
-"use client"
+"use client";
 
-import { useId, useState } from "react"
-import { Button } from "@/components/ui/button"
+import { useId, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 type SponsorFormState = {
-  name: string
-  email: string
-  company: string
-  message: string
-}
+  name: string;
+  email: string;
+  company: string;
+  message: string;
+};
 
 const initialState: SponsorFormState = {
   name: "",
   email: "",
   company: "",
   message: "",
-}
+};
 
 export function SponsorForm() {
-  const formId = useId()
-  const [state, setState] = useState<SponsorFormState>(initialState)
+  const formId = useId();
+  const [state, setState] = useState<SponsorFormState>(initialState);
 
-  function onChange<K extends keyof SponsorFormState>(key: K, value: SponsorFormState[K]) {
-    setState((s) => ({ ...s, [key]: value }))
+  function onChange<K extends keyof SponsorFormState>(
+    key: K,
+    value: SponsorFormState[K],
+  ) {
+    setState((s) => ({ ...s, [key]: value }));
   }
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
+    e.preventDefault();
     // Backend wiring later — for now, keep it explicit and inspectable.
-    console.log("[SponsorInquiry]", state)
-    setState(initialState)
+    console.log("[SponsorInquiry]", state);
+    setState(initialState);
   }
 
   return (
@@ -69,15 +72,15 @@ export function SponsorForm() {
       />
 
       <div className="flex items-center gap-3">
-        <Button type="submit" className="rounded-none">
+        <Button type="submit" className="rounded-none flex-1">
           Send inquiry
         </Button>
-        <p className="text-xs text-muted-foreground">
+        {/* <p className="text-xs text-muted-foreground">
           No backend yet — submits to console.
-        </p>
+        </p> */}
       </div>
     </form>
-  )
+  );
 }
 
 function Field({
@@ -89,17 +92,19 @@ function Field({
   textarea = false,
   autoComplete,
 }: {
-  id: string
-  label: string
-  value: string
-  onChange: (v: string) => void
-  type?: React.HTMLInputTypeAttribute
-  textarea?: boolean
-  autoComplete?: string
+  id: string;
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  type?: React.HTMLInputTypeAttribute;
+  textarea?: boolean;
+  autoComplete?: string;
 }) {
   return (
     <label htmlFor={id} className="grid gap-2">
-      <span className="text-xs tracking-[0.26em] text-muted-foreground">{label.toUpperCase()}</span>
+      <span className="text-xs tracking-[0.26em] text-muted-foreground">
+        {label.toUpperCase()}
+      </span>
       {textarea ? (
         <textarea
           id={id}
@@ -119,6 +124,5 @@ function Field({
         />
       )}
     </label>
-  )
+  );
 }
-

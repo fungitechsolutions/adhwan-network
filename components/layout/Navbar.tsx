@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { List, X } from "@phosphor-icons/react";
+import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/constants/nav";
@@ -133,7 +133,7 @@ export function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? <X weight="bold" /> : <List weight="bold" />}
+          {open ? <XIcon weight="bold" /> : <ListIcon weight="bold" />}
         </Button>
       </div>
 
@@ -199,11 +199,10 @@ function NavItem({
       type="button"
       onClick={onSelect}
       className={cn(
-        "h-9 rounded-none border px-3 text-xs tracking-[0.28em] transition-all outline-none",
+        "h-9 rounded-none  px-3 text-xs tracking-[0.28em] transition-all outline-none",
         "focus-visible:ring-1 focus-visible:ring-(--accent-hex)/30",
-        active
-          ? "border-(--accent-hex) bg-background/40 text-foreground"
-          : "border-border bg-background/20 text-muted-foreground hover:border-foreground/25 hover:text-foreground",
+        active &&
+          "outline-2 outline-solid outline-(--accent-hex) bg-background/40 text-foreground",
       )}
       aria-current={id !== "top" && active ? "page" : undefined}
     >
