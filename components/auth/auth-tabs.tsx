@@ -5,47 +5,73 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+import { useForm } from "@tanstack/react-form";
+import { loginSchema, signupSchema } from "@/types/auth/auth.types";
+import { toast } from "sonner";
+import { authClient } from "@/lib/auth/auth-client";
+import { useRouter } from "next/navigation";
+import { FieldError } from "../ui/field";
+import { SpinnerIcon } from "@phosphor-icons/react";
+
 type AuthTab = "login" | "signup";
-
-type LoginState = {
-  email: string;
-  password: string;
-};
-
-type SignupState = {
-  name: string;
-  email: string;
-  password: string;
-};
-
-const initialLogin: LoginState = {
-  email: "",
-  password: "",
-};
-
-const initialSignup: SignupState = {
-  name: "",
-  email: "",
-  password: "",
-};
 
 export default function AuthTabs(): React.JSX.Element {
   const [tab, setTab] = useState<AuthTab>("login");
-  const [login, setLogin] = useState<LoginState>(initialLogin);
-  const [signup, setSignup] = useState<SignupState>(initialSignup);
+  const [isSigningUP, setIsSigningUP] = useState<boolean>(false);
+  const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
+  const router = useRouter();
 
-  function handleLoginSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    console.log("[AdminLogin]", login);
-  }
+  const signupForm = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+    },
+    validators: { onSubmit: signupSchema },
+    onSubmit: async ({ value }) => {
+      setIsSigningUP(true);
+      await authClient.signUp.email(value, {
+        onSuccess: () => {
+          toast.success("Account created! Redirecting.....");
+          signupForm.reset();
+          setIsSigningUP(false);
+          router.replace("/admin");
+        },
+        onError: ({ error }) => {
+          toast.error(error.message, {
+            className: "text-slate-50",
+          });
+          setIsSigningUP(false);
+        },
+      });
+    },
+  });
 
-  function handleSignupSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    console.log("[AdminSignup]", signup);
-  }
+  const loginForm = useForm({
+    defaultValues: { email: "", password: "" },
+    validators: { onSubmit: loginSchema },
+    onSubmit: async ({ value }) => {
+      setIsLoggingIn(true);
+      await authClient.signIn.email(value, {
+        onSuccess: () => {
+          setIsLoggingIn(false);
+          toast.success("Logged in successfully!");
+          loginForm.reset();
+          router.replace("/admin");
+        },
+        onError: ({ error }) => {
+          setIsLoggingIn(false);
+          toast.error(error.message);
+        },
+      });
+    },
+  });
 
   return (
-    <main className="relative min-h-screen flex items-center justify-center bg-background px-4 py-10 sm:px-6 lg:px-8">
+    <main
+      inert={isLoggingIn || isSigningUP}
+      className="relative min-h-screen flex items-center justify-center bg-background px-4 py-10 sm:px-6 lg:px-8"
+    >
       <div className="pointer-events-none absolute inset-0 opacity-[0.05] bg-[radial-gradient(circle_at_1px_1px,rgba(240,237,232,0.85)_1px,transparent_0)] bg-size-[18px_18px]" />
       <div className="pointer-events-none absolute left-1/2 top-[-120px] h-[420px] w-[740px] -translate-x-1/2 rounded-full bg-(--secondary-hex)/10 blur-[120px]" />
 
@@ -99,51 +125,131 @@ export default function AuthTabs(): React.JSX.Element {
         </div>
 
         {tab === "login" ? (
-          <form onSubmit={handleLoginSubmit} className="space-y-4">
-            <Field
-              id="login-email"
-              label="Email"
-              type="email"
-              value={login.email}
-              onChange={(v) => setLogin((s) => ({ ...s, email: v }))}
-            />
-            <Field
-              id="login-password"
-              label="Password"
-              type="password"
-              value={login.password}
-              onChange={(v) => setLogin((s) => ({ ...s, password: v }))}
-            />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              loginForm.handleSubmit();
+            }}
+            className="space-y-4"
+          >
+            <loginForm.Field name="email">
+              {(field) => {
+                const err = field.state.meta.errors?.[0]?.message;
+                return (
+                  <>
+                    <Field
+                      id="login-email"
+                      label="Email"
+                      type="email"
+                      value={field.state.value}
+                      onChange={(v) => field.handleChange(v)}
+                    />
+                    {err && (
+                      <FieldError className="text-red-400">{err}</FieldError>
+                    )}
+                  </>
+                );
+              }}
+            </loginForm.Field>
+            <loginForm.Field name="password">
+              {(field) => {
+                const err = field.state.meta.errors?.[0]?.message;
+                return (
+                  <>
+                    <Field
+                      id="login-password"
+                      label="Password"
+                      type="password"
+                      value={field.state.value}
+                      onChange={(v) => field.handleChange(v)}
+                    />
+                    {err && (
+                      <FieldError className="text-red-400">{err}</FieldError>
+                    )}
+                  </>
+                );
+              }}
+            </loginForm.Field>
 
-            <Button type="submit" className="w-full rounded-none">
-              Login
+            <Button
+              disabled={isLoggingIn}
+              type="submit"
+              className="w-full rounded-none"
+            >
+              {isLoggingIn ? <SpinnerIcon /> : "Login"}
             </Button>
           </form>
         ) : (
-          <form onSubmit={handleSignupSubmit} className="space-y-4">
-            <Field
-              id="signup-name"
-              label="Name"
-              value={signup.name}
-              onChange={(v) => setSignup((s) => ({ ...s, name: v }))}
-            />
-            <Field
-              id="signup-email"
-              label="Email"
-              type="email"
-              value={signup.email}
-              onChange={(v) => setSignup((s) => ({ ...s, email: v }))}
-            />
-            <Field
-              id="signup-password"
-              label="Password"
-              type="password"
-              value={signup.password}
-              onChange={(v) => setSignup((s) => ({ ...s, password: v }))}
-            />
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              signupForm.handleSubmit();
+            }}
+            className="space-y-4"
+          >
+            <signupForm.Field name="name">
+              {(field) => {
+                const err = field.state.meta.errors?.[0]?.message;
+                return (
+                  <>
+                    <Field
+                      id="signup-name"
+                      label="Name"
+                      value={field.state.value}
+                      onChange={(v) => field.handleChange(v)}
+                    />
+                    {err && (
+                      <FieldError className="text-red-400">{err}</FieldError>
+                    )}
+                  </>
+                );
+              }}
+            </signupForm.Field>
+            <signupForm.Field name="email">
+              {(field) => {
+                const err = field.state.meta.errors?.[0]?.message;
+                return (
+                  <>
+                    <Field
+                      id="signup-email"
+                      label="Email"
+                      type="email"
+                      value={field.state.value}
+                      onChange={(v) => field.handleChange(v)}
+                    />
+                    {err && (
+                      <FieldError className="text-red-400">{err}</FieldError>
+                    )}
+                  </>
+                );
+              }}
+            </signupForm.Field>
+            <signupForm.Field name="password">
+              {(field) => {
+                const err = field.state.meta.errors[0]?.message;
+                return (
+                  <>
+                    <Field
+                      id="signup-password"
+                      label="Password"
+                      type="password"
+                      value={field.state.value}
+                      onChange={(v) => field.handleChange(v)}
+                    />
+                    {err && (
+                      <FieldError className="text-red-400">{err}</FieldError>
+                    )}
+                  </>
+                );
+              }}
+            </signupForm.Field>
 
-            <Button type="submit" className="w-full rounded-none">
-              Signup
+            <Button
+              disabled={isSigningUP}
+              type="submit"
+              className="w-full rounded-none"
+            >
+              {isSigningUP ? <SpinnerIcon /> : "Signup"}
             </Button>
           </form>
         )}
