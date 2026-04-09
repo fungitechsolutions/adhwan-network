@@ -67,7 +67,11 @@ export async function getSponsorships() {
     return { success: true as const, data: results };
   } catch (error) {
     console.error("[Sponsorship] Error fetching sponsorships", error);
-    return { success: false as const, message: "Error fetching sponsorships" };
+    return {
+      success: false as const,
+      data: [],
+      message: "Error fetching sponsorships",
+    };
   }
 }
 

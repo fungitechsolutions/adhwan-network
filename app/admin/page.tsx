@@ -4,8 +4,8 @@ import Link from "next/link";
 
 export default async function AdminPage() {
   const result = await getSponsorships();
-  const count = result.success ? result.data.length : 0;
-  const recent = result.success ? result.data.slice(0, 3) : [];
+  const count = result.success ? result?.data?.length : 0;
+  const recent = result.success ? result?.data?.slice(0, 3) : [];
 
   return (
     <div className="flex flex-1 flex-col gap-6">
@@ -20,7 +20,7 @@ export default async function AdminPage() {
       <div
         className={cn(
           "grid grid-cols-1 gap-px bg-border p-px sm:grid-cols-3",
-          "*:bg-background *:p-5"
+          "*:bg-background *:p-5",
         )}
       >
         <div className="flex flex-col gap-1">
@@ -35,7 +35,7 @@ export default async function AdminPage() {
           </p>
           <p className="text-3xl font-semibold tabular-nums">
             {result.success
-              ? result.data.filter((s) => {
+              ? result?.data?.filter((s) => {
                   const d = new Date(s.createdAt);
                   const now = new Date();
                   return (
@@ -60,7 +60,7 @@ export default async function AdminPage() {
       </div>
 
       {/* Recent Inquiries */}
-      {recent.length > 0 && (
+      {recent && recent.length > 0 && (
         <div className="flex flex-col">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <h2 className="text-sm font-medium">Recent Inquiries</h2>
