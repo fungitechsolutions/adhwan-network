@@ -8,7 +8,14 @@ export const sponsorshipSchema = z.object({
   message: z.string().min(1, { message: "Message is required" }).trim(),
 });
 
+export const deleteSponsorshipSchema = z.object({
+  id: z.uuid().nonempty(),
+});
+
 export type SponsorshipInputType = z.infer<typeof sponsorshipSchema>;
+export type DeleteSponsorshipInputType = z.infer<
+  typeof deleteSponsorshipSchema
+>;
 
 export const sponsorshipResponseSchema = z.discriminatedUnion("success", [
   baseResponseSchema.extend({
@@ -25,4 +32,9 @@ export const sponsorshipResponseSchema = z.discriminatedUnion("success", [
   }),
 ]);
 
+export const deleteSponsorshipResponseSchema = baseResponseSchema;
+
+export type DeleteSponsorshipResponseType = z.infer<
+  typeof deleteSponsorshipResponseSchema
+>;
 export type SponsorshipResponseType = z.infer<typeof sponsorshipResponseSchema>;

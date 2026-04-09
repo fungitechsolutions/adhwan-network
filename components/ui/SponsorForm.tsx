@@ -1,128 +1,169 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-
-type SponsorFormState = {
-  name: string;
-  email: string;
-  company: string;
-  message: string;
-};
-
-const initialState: SponsorFormState = {
-  name: "",
-  email: "",
-  company: "",
-  message: "",
-};
+import { useForm } from "@tanstack/react-form";
+import { sponsorshipSchema } from "@/types/sponsorship/sponsorship.types";
+import { createSponsorship } from "@/actions/sponsorship/sponsorship";
+import { toast } from "sonner";
+import { SpinnerIcon } from "@phosphor-icons/react";
 
 export function SponsorForm() {
-  const formId = useId();
-  const [state, setState] = useState<SponsorFormState>(initialState);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function onChange<K extends keyof SponsorFormState>(
-    key: K,
-    value: SponsorFormState[K],
-  ) {
-    setState((s) => ({ ...s, [key]: value }));
-  }
-
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    // Backend wiring later — for now, keep it explicit and inspectable.
-    console.log("[SponsorInquiry]", state);
-    setState(initialState);
-  }
+  const form = useForm({
+    defaultValues: {
+      name: "",
+      email: "",
+      company: "",
+      message: "",
+    },
+    validators: { onSubmit: sponsorshipSchema },
+    onSubmit: async ({ value }) => {
+      setIsSubmitting(true);
+      const result = await createSponsorship(value);
+      if (result.success) {
+        toast.success("Inquiry sent! We'll be in touch soon.");
+        form.reset();
+      } else {
+        if (!result.success && result.errors) {
+          const serverErrors = result.errors;
+          if (serverErrors.name?.[0]) toast.error(serverErrors.name[0]);
+          else if (serverErrors.email?.[0]) toast.error(serverErrors.email[0]);
+          else if (serverErrors.company?.[0])
+            toast.error(serverErrors.company[0]);
+          else if (serverErrors.message?.[0])
+            toast.error(serverErrors.message[0]);
+          else toast.error(result.message);
+        } else {
+          toast.error(result.message);
+        }
+      }
+      setIsSubmitting(false);
+    },
+  });
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.handleSubmit();
+      }}
+      className="space-y-4"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field
-          id={`${formId}-name`}
-          label="Name"
-          value={state.name}
-          onChange={(v) => onChange("name", v)}
-          autoComplete="name"
-        />
-        <Field
-          id={`${formId}-email`}
-          label="Email"
-          type="email"
-          value={state.email}
-          onChange={(v) => onChange("email", v)}
-          autoComplete="email"
-        />
+        <form.Field name="name">
+          {(field) => {
+            const err = field.state.meta.errors?.[0]?.message;
+            return (
+              <label htmlFor="sponsor-name" className="grid gap-2">
+                <span className="text-xs tracking-[0.26em] text-muted-foreground">
+                  NAME
+                </span>
+                <input
+                  id="sponsor-name"
+                  type="text"
+                  autoComplete="name"
+                  value={field.state.value}
+                  onChange={(e) => field.handleChange(e.target.value)}
+                  className="h-10 w-full rounded-none border border-border bg-background/30 px-3 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+                />
+                {err && (
+                  <span className="text-xs text-red-400">{err}</span>
+                )}
+              </label>
+            );
+          }}
+        </form.Field>
+
+        <form.Field name="email">
+          {(field) => {
+            const err = field.state.meta.errors?.[0]?.message;
+            return (
+              <label htmlFor="sponsor-email" className="grid gap-2">
+                <span className="text-xs tracking-[0.26em] text-muted-foreground">
+                  EMAIL
+                </span>
+                <input
+                  id="sponsor-email"
+                  type="email"
+                  autoComplete="email"
+                  value={field.state.value}
+                  onChange={(e) => field.handleChange(e.target.value)}
+                  className="h-10 w-full rounded-none border border-border bg-background/30 px-3 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+                />
+                {err && (
+                  <span className="text-xs text-red-400">{err}</span>
+                )}
+              </label>
+            );
+          }}
+        </form.Field>
       </div>
 
-      <Field
-        id={`${formId}-company`}
-        label="Company"
-        value={state.company}
-        onChange={(v) => onChange("company", v)}
-        autoComplete="organization"
-      />
+      <form.Field name="company">
+        {(field) => {
+          const err = field.state.meta.errors?.[0]?.message;
+          return (
+            <label htmlFor="sponsor-company" className="grid gap-2">
+              <span className="text-xs tracking-[0.26em] text-muted-foreground">
+                COMPANY
+              </span>
+              <input
+                id="sponsor-company"
+                type="text"
+                autoComplete="organization"
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                className="h-10 w-full rounded-none border border-border bg-background/30 px-3 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+              />
+              {err && (
+                <span className="text-xs text-red-400">{err}</span>
+              )}
+            </label>
+          );
+        }}
+      </form.Field>
 
-      <Field
-        id={`${formId}-message`}
-        label="Message"
-        value={state.message}
-        onChange={(v) => onChange("message", v)}
-        textarea
-      />
+      <form.Field name="message">
+        {(field) => {
+          const err = field.state.meta.errors?.[0]?.message;
+          return (
+            <label htmlFor="sponsor-message" className="grid gap-2">
+              <span className="text-xs tracking-[0.26em] text-muted-foreground">
+                MESSAGE
+              </span>
+              <textarea
+                id="sponsor-message"
+                value={field.state.value}
+                onChange={(e) => field.handleChange(e.target.value)}
+                rows={5}
+                className="w-full resize-none rounded-none border border-border bg-background/30 px-3 py-2 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+              />
+              {err && (
+                <span className="text-xs text-red-400">{err}</span>
+              )}
+            </label>
+          );
+        }}
+      </form.Field>
 
       <div className="flex items-center gap-3">
-        <Button type="submit" className="rounded-none flex-1">
-          Send inquiry
+        <Button
+          disabled={isSubmitting}
+          type="submit"
+          className="rounded-none flex-1"
+        >
+          {isSubmitting ? (
+            <>
+              <SpinnerIcon className="animate-spin" />
+              Sending...
+            </>
+          ) : (
+            "Send inquiry"
+          )}
         </Button>
-        {/* <p className="text-xs text-muted-foreground">
-          No backend yet — submits to console.
-        </p> */}
       </div>
     </form>
-  );
-}
-
-function Field({
-  id,
-  label,
-  value,
-  onChange,
-  type = "text",
-  textarea = false,
-  autoComplete,
-}: {
-  id: string;
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  type?: React.HTMLInputTypeAttribute;
-  textarea?: boolean;
-  autoComplete?: string;
-}) {
-  return (
-    <label htmlFor={id} className="grid gap-2">
-      <span className="text-xs tracking-[0.26em] text-muted-foreground">
-        {label.toUpperCase()}
-      </span>
-      {textarea ? (
-        <textarea
-          id={id}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          rows={5}
-          className="w-full resize-none rounded-none border border-border bg-background/30 px-3 py-2 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
-        />
-      ) : (
-        <input
-          id={id}
-          type={type}
-          value={value}
-          autoComplete={autoComplete}
-          onChange={(e) => onChange(e.target.value)}
-          className="h-10 w-full rounded-none border border-border bg-background/30 px-3 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
-        />
-      )}
-    </label>
   );
 }

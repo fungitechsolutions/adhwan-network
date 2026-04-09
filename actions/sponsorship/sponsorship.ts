@@ -6,7 +6,12 @@ import {
   SponsorshipResponseType,
   SponsorshipInputType,
   sponsorshipSchema,
+  DeleteSponsorshipInputType,
+  DeleteSponsorshipResponseType,
+  deleteSponsorshipSchema,
 } from "@/types/sponsorship/sponsorship.types";
+import { getCurrentAdmin } from "@/utils/get-current-admin";
+import { eq, desc } from "drizzle-orm";
 import z from "zod";
 
 export async function createSponsorship(
@@ -42,5 +47,56 @@ export async function createSponsorship(
       message: "Error creating sponsorship",
       errors: {},
     };
+  }
+}
+
+export async function getSponsorships() {
+  const result = await getCurrentAdmin();
+  if (!result.success) {
+    return {
+      success: false,
+      message: result.message,
+    };
+  }
+
+  try {
+    const results = await db
+      .select()
+      .from(sponsorship)
+      .orderBy(desc(sponsorship.createdAt));
+    return { success: true as const, data: results };
+  } catch (error) {
+    console.error("[Sponsorship] Error fetching sponsorships", error);
+    return { success: false as const, message: "Error fetching sponsorships" };
+  }
+}
+
+export async function deleteSponsorship(
+  data: DeleteSponsorshipInputType,
+): Promise<DeleteSponsorshipResponseType> {
+  const result = await getCurrentAdmin();
+  if (!result.success) {
+    return {
+      success: false,
+      message: result.message,
+    };
+  }
+
+  const validateFields = deleteSponsorshipSchema.safeParse(data);
+  if (!validateFields.success) {
+    return {
+      success: false,
+      message: "Invalid sponsorship id",
+    };
+  }
+
+  const { id } = validateFields.data;
+
+  try {
+    await db.delete(sponsorship).where(eq(sponsorship.id, id));
+    return { success: true, message: "Sponsorship deleted" };
+  } catch (error) {
+    console.error("[Sponsorship] Error deleting sponsorship", error);
+    return { success: false, message: "Error deleting sponsorship" };
   }
 }

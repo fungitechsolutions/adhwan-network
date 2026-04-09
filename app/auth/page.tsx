@@ -1,7 +1,12 @@
 import AuthTabs from "@/components/auth/auth-tabs";
-import { getSessionAndRedirect } from "@/utils/get-session-and-redirect";
+import { auth } from "@/lib/auth/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 export default async function Page() {
-  await getSessionAndRedirect();
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+  if (session && session.user.role === "admin") redirect("/admin");
   return <AuthTabs />;
 }

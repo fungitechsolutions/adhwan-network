@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { bebas, ibmPlexMono, instrumentSerif } from "@/font";
 import { ReactQueryProvider } from "@/components/providers/react-query-provider";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export const metadata: Metadata = {
   title: "Adhwan Network",
@@ -25,10 +26,11 @@ export default function RootLayout({
         ibmPlexMono.variable,
         "font-mono",
       )}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <ReactQueryProvider>
-          {children}
+          <TooltipProvider>{children}</TooltipProvider>
           <Toaster />
         </ReactQueryProvider>
       </body>
