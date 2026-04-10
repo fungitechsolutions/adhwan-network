@@ -5,6 +5,7 @@ import { bebas, ibmPlexMono, instrumentSerif } from "@/font";
 import { ReactQueryProvider } from "@/components/providers/react-query-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import SWRegister from "./sw-register";
 
 export const metadata: Metadata = {
   title: "Adhwan Network",
@@ -32,6 +33,7 @@ export default function RootLayout({
         <ReactQueryProvider>
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster />
+          <SWRegister />
         </ReactQueryProvider>
       </body>
     </html>
