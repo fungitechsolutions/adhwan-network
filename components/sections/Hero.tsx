@@ -67,8 +67,8 @@ export function Hero(): React.JSX.Element {
             backgroundSize: "160px",
           }}
         />
-        <div className="absolute left-1/2 top-[-140px] h-[420px] w-[740px] -translate-x-1/2 rounded-full bg-(--secondary-hex)/10 blur-[120px]" />
-        <div className="absolute left-[10%] top-[12%] h-[320px] w-[520px] rounded-full bg-(--accent-hex)/08 blur-[120px]" />
+        <div className="absolute left-1/2 -top-35 h-105 w-185 -translate-x-1/2 rounded-full bg-(--secondary-hex)/10 blur-[120px]" />
+        <div className="absolute left-[10%] top-[12%] h-80 w-130 rounded-full bg-(--accent-hex)/08 blur-[120px]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,transparent_30%,rgba(14,14,14,0.65)_75%,rgba(14,14,14,0.9)_100%)]" />
       </div>
 
@@ -88,10 +88,10 @@ export function Hero(): React.JSX.Element {
         {/* Headline */}
         <div className="w-full max-w-5xl">
           <h1 className={cn(instrumentSerif.className, "font-serif")}>
-            <span className="block text-left text-[clamp(36px,7.8vw,64px)] font-semibold leading-[1.04] tracking-[-0.02em] text-foreground md:whitespace-nowrap lg:text-center">
+            <span className="block text-left text-[clamp(43px,7.8vw,64px)] font-semibold leading-[1.04] tracking-[-0.02em] text-foreground md:whitespace-nowrap lg:text-center">
               The creative standard in
             </span>
-            <span className="block text-left text-[clamp(36px,7.8vw,64px)] font-semibold leading-[1.04] tracking-[-0.02em] md:whitespace-nowrap lg:text-center">
+            <span className="block text-left text-[clamp(43px,7.8vw,64px)] font-semibold leading-[1.04] tracking-[-0.02em] md:whitespace-nowrap lg:text-center">
               <span className="italic text-(--accent-hex)">live</span>
               <span className="text-foreground"> production.</span>
             </span>
@@ -106,7 +106,7 @@ export function Hero(): React.JSX.Element {
         {/* CTAs */}
         <div className="mt-10 flex w-full flex-wrap items-center justify-start gap-4 lg:w-auto lg:justify-center">
           <Button
-            className="h-auto w-full rounded-none px-8 py-3.5 text-[13px] font-bold uppercase tracking-[0.07em] sm:w-auto"
+            className="h-auto  rounded-none px-8 py-3.5 text-[13px] font-bold uppercase tracking-[0.07em] sm:w-auto"
             onClick={() =>
               document
                 .getElementById("rewind-fest")
@@ -124,7 +124,7 @@ export function Hero(): React.JSX.Element {
 
           <Button
             variant="outline"
-            className="h-auto w-full rounded-none px-8 py-3.5 text-[13px] font-medium tracking-wide sm:w-auto"
+            className="h-auto  rounded-none px-8 py-3.5 text-[13px] font-medium tracking-wide sm:w-auto"
             onClick={() =>
               document
                 .getElementById("sponsor")

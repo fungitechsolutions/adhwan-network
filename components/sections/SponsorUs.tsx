@@ -3,6 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { InfiniteMarquee } from "@/components/ui/InfiniteMarquee";
 import { SponsorForm } from "@/components/ui/SponsorForm";
+import { LogoCloud } from "../logo-cloud";
 
 export function SponsorUs() {
   return (
@@ -19,7 +20,8 @@ export function SponsorUs() {
       </Reveal>
 
       <Reveal delay={0.05}>
-        <InfiniteMarquee items={sponsorLogos} className="mb-10" />
+        {/* <InfiniteMarquee items={sponsorLogos} className="mb-10" /> */}
+        <LogoCloud />
       </Reveal>
 
       <div className="grid gap-8 lg:grid-cols-2">

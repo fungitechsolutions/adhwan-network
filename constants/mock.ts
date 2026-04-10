@@ -1,4 +1,4 @@
-import type { Band, Event, SponsorLogo } from "@/types"
+import type { Band, Event, SponsorLogo } from "@/types";
 
 export const events: { rewindFest: Event; liveForLife: Event } = {
   rewindFest: {
@@ -7,7 +7,7 @@ export const events: { rewindFest: Event; liveForLife: Event } = {
     tagline: "Analog heart. Digital edge.",
     date: "Sat, Aug 22, 2026",
     venue: "The Forge Grounds",
-    city: "Bengaluru, IN",
+    city: "Butwal, NP",
     description:
       "A night of brutal grooves, rewind-heavy sets, and sharp-edged production. Bring the boots. Leave the soft.",
     imageSrc: "/placeholders/event-banner-1.svg",
@@ -18,12 +18,12 @@ export const events: { rewindFest: Event; liveForLife: Event } = {
     tagline: "A benefit show for artists.",
     date: "Fri, Nov 13, 2026",
     venue: "Warehouse 09",
-    city: "Mumbai, IN",
+    city: "Butwal, NP",
     description:
       "A community-first fundraiser with an uncompromising lineup. All proceeds support working musicians and crews.",
     imageSrc: "/placeholders/event-banner-2.svg",
   },
-}
+};
 
 export const bands: Band[] = [
   {
@@ -40,7 +40,7 @@ export const bands: Band[] = [
     imageSrc: "/placeholders/band-2.svg",
     tags: ["Experimental", "Post", "Festival"],
   },
-]
+];
 
 export const sponsorLogos: SponsorLogo[] = [
   { id: "sponsor-1", name: "Axial" },
@@ -49,5 +49,4 @@ export const sponsorLogos: SponsorLogo[] = [
   { id: "sponsor-4", name: "Rust & Gold" },
   { id: "sponsor-5", name: "MonoWorks" },
   { id: "sponsor-6", name: "Night Circuit" },
-]
-
+];

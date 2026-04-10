@@ -11,33 +11,37 @@ export function Footer() {
   return (
     <footer className="mt-auto border-t border-border">
       <SectionWrapper id="contact" className="py-12">
-        <div className="grid gap-10 md:grid-cols-2">
-          <div className="space-y-3">
+        {/* Main grid */}
+        <div className="grid gap-10 sm:grid-cols-2">
+          {/* Contact */}
+          <div className="space-y-4">
             <h2 className="font-heading text-4xl tracking-[0.08em]">CONTACT</h2>
             <p className="max-w-prose text-sm leading-7 text-muted-foreground">
               For bookings, partnerships, and sponsorships — reach out. We reply
               fast, we move faster.
             </p>
-            <div className="space-y-2 text-sm text-muted-foreground">
+            <div className="flex flex-col gap-2 text-sm text-muted-foreground">
               <a
                 href="mailto:hello@adhwan.network"
-                className="inline-flex w-fit items-center border-b border-(--accent-hex) pb-1 tracking-[0.14em]"
+                className="w-fit border-b border-(--accent-hex) pb-1 tracking-[0.14em] transition-opacity hover:opacity-70"
               >
                 hello@adhwan.network
               </a>
-              <p>Butwal, Lumbini, Nepal</p>
+              <span>Butwal, Lumbini, Nepal</span>
+
               <a
                 href="tel:+9779800000000"
-                className="inline-flex w-fit hover:text-foreground"
+                className="w-fit transition-colors hover:text-foreground"
               >
                 +977 9800000000
               </a>
             </div>
           </div>
 
-          <div className="space-y-3">
+          {/* Social */}
+          <div className="space-y-4">
             <h3 className="font-serif text-xl">Social</h3>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <SocialIcon href="#" label="Facebook">
                 <FacebookLogoIcon weight="bold" />
               </SocialIcon>
@@ -47,22 +51,23 @@ export function Footer() {
               <SocialIcon href="#" label="YouTube">
                 <YoutubeLogoIcon weight="bold" />
               </SocialIcon>
-              <SocialIcon href="#" label="Tiktok">
+              <SocialIcon href="#" label="TikTok">
                 <TiktokLogoIcon weight="bold" />
               </SocialIcon>
             </div>
           </div>
         </div>
 
+        {/* Bottom bar */}
         <div className="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-xs tracking-[0.22em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} Adhwan Network. All rights reserved.
           </p>
-          <p>Built for a dark, brutalist festival pulse.</p>
         </div>
-        <div className="pointer-events-none relative overflow-hidden bg-card/20 md:px-5 py-7 md:text-center mx-auto">
-          <div className="absolute inset-0 opacity-[0.14]" />
-          <p className="relative font-heading text-[60px] leading-none tracking-[0.40em] md:tracking-[0.14em] text-foreground/10 sm:text-[100px] md:text-[120px] mx-auto">
+
+        {/* Wordmark */}
+        <div className="pointer-events-none mt-6 overflow-hidden">
+          <p className="font-heading text-[clamp(2.5rem,10vw,7.5rem)] leading-none tracking-[0.14em] text-foreground/10 sm:text-center">
             ADHWAN NETWORK
           </p>
         </div>
