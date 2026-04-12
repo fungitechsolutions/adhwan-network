@@ -191,7 +191,7 @@ export function Hero(): React.JSX.Element {
               key={stat.label}
               className="flex flex-col items-center justify-center gap-1.5 border-r border-border px-6 py-8 last:border-r-0"
             >
-              <dt className="order-2 text-[11px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
+              <dt className="order-2 text-[10px] font-mono uppercase tracking-[0.16em] text-muted-foreground">
                 {stat.label}
               </dt>
               <dd className="order-1 font-serif text-[clamp(24px,2.5vw,36px)] font-semibold leading-none tracking-tight text-foreground">

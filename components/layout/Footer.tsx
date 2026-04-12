@@ -6,6 +6,8 @@ import {
   FacebookLogoIcon,
   TiktokLogoIcon,
 } from "@phosphor-icons/react";
+import { TextHoverEffect } from "../ui/text-hover-effect";
+import { companyInfo } from "@/utils/company-info";
 
 export function Footer() {
   return (
@@ -22,18 +24,18 @@ export function Footer() {
             </p>
             <div className="flex flex-col gap-2 text-sm text-muted-foreground">
               <a
-                href="mailto:hello@adhwan.network"
+                href={`mailto:${companyInfo.contactEmail}`}
                 className="w-fit border-b border-(--accent-hex) pb-1 tracking-[0.14em] transition-opacity hover:opacity-70"
               >
-                hello@adhwan.network
+                {companyInfo.contactEmail}
               </a>
-              <span>Butwal, Lumbini, Nepal</span>
+              <span>{companyInfo.fullLocation}</span>
 
               <a
                 href="tel:+9779800000000"
                 className="w-fit transition-colors hover:text-foreground"
               >
-                +977 9800000000
+                {companyInfo.contactNumber}
               </a>
             </div>
           </div>
@@ -67,9 +69,11 @@ export function Footer() {
 
         {/* Wordmark */}
         <div className="pointer-events-none mt-6 overflow-hidden">
-          <p className="font-heading text-[clamp(2.5rem,10vw,7.5rem)] leading-none tracking-[0.14em] text-foreground/10 sm:text-center">
+          {/* <p className="font-heading text-[clamp(2.5rem,10vw,7.5rem)] leading-none tracking-[0.14em] text-foreground/10 sm:text-center">
             ADHWAN NETWORK
-          </p>
+          </p> */}
+
+          <TextHoverEffect text="ADHWAN NETWORK" duration={400} />
         </div>
       </SectionWrapper>
     </footer>

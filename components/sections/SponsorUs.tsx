@@ -1,7 +1,5 @@
-import { sponsorLogos } from "@/constants/mock";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
-import { InfiniteMarquee } from "@/components/ui/InfiniteMarquee";
 import { SponsorForm } from "@/components/ui/SponsorForm";
 import { LogoCloud } from "../logo-cloud";
 

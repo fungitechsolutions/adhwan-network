@@ -1,0 +1,16 @@
+export const companyInfo = {
+  name: "Adhwan Network",
+  contactEmail: "info.adhwannetwork@gmail.com",
+  contactNumber: "+977 9812345678",
+  fullLocation: "Kailash Path, Butwal-14, Rupandehi, Lumbini Province, Nepal",
+  addressLine1: "Kailash Path, Butwal-14",
+  addressLine2: "Rupandehi, Lumbini Province, Nepal",
+  foundedYear: "2023",
+  founderExperience: "10+ YRS",
+  combinedAttendees: "5,100+",
+  majorFestivalsCount: "2",
+  instagramLink: "",
+  facebookLink: "",
+  tiktokLink: "",
+  youtubeLink: "",
+} as const;
