@@ -1,39 +1,106 @@
-import Image from "next/image"
-import { cn } from "@/lib/utils"
-import type { Band } from "@/types"
+"use client";
 
-export function BandCard({ band, className }: { band: Band; className?: string }) {
+// ─────────────────────────────────────────────────────────────────────────────
+// BandCard.tsx  — redesigned as a horizontal list row
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// Layout (left → right):
+//   [index]  [thumbnail]  [name + tags]  [genre / bio]
+//
+// On mobile the thumbnail + bio are hidden; only index, name, and genre show.
+// The row grows to show bio text on hover (desktop).
+//
+// Props extended: `index` (number) added so the parent can pass a 1-based
+// counter. The Band type is unchanged.
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import { ibmPlexMono, instrumentSerif, bebas } from "@/font";
+import type { Band } from "@/types";
+
+interface BandCardProps {
+  band: Band;
+  index: number;
+  className?: string;
+}
+
+export function BandCard({ band, index, className }: BandCardProps) {
+  const paddedIndex = String(index).padStart(2, "0");
+
   return (
     <article
       className={cn(
-        "group relative overflow-hidden rounded-none border border-border bg-card/40",
-        "transition-transform duration-200 hover:-translate-y-0.5",
-        className
+        "group relative flex items-center gap-5 sm:gap-8",
+        "border-b px-0 py-5 sm:py-6",
+        "transition-colors duration-200",
+        className,
       )}
+      style={{
+        borderColor: "var(--border)",
+        // Subtle hover tint
+      }}
+      onMouseEnter={(e) =>
+        ((e.currentTarget as HTMLElement).style.background =
+          "var(--background-alt)")
+      }
+      onMouseLeave={(e) =>
+        ((e.currentTarget as HTMLElement).style.background = "transparent")
+      }
     >
-      <div className="relative aspect-square w-full">
+      {/* ── Index number ── */}
+      <span
+        className={`${ibmPlexMono.className} shrink-0 text-[11px] tracking-[0.15em] w-6 text-right`}
+        style={{ color: "var(--foreground-muted)" }}
+        aria-hidden="true"
+      >
+        {paddedIndex}
+      </span>
+
+      {/* ── Thumbnail ── */}
+      <div
+        className="relative shrink-0 hidden sm:block overflow-hidden"
+        style={{
+          width: "52px",
+          height: "52px",
+          border: "1px solid var(--border)",
+          background: band.darkThumbBg
+            ? "var(--foreground)"
+            : "var(--background-alt)",
+          padding: "6px",
+        }}
+      >
         <Image
           src={band.imageSrc}
           alt={band.name}
           fill
-          className="object-cover opacity-90 transition-opacity duration-200 group-hover:opacity-100"
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          priority={false}
+          className="object-contain p-1.5 grayscale-[30%] transition-all duration-300 group-hover:grayscale-0 group-hover:scale-105"
+          sizes="52px"
         />
-        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/90 via-background/30 to-transparent" />
       </div>
 
-      <div className="space-y-2 p-4">
-        <h3 className="font-heading text-3xl leading-none tracking-[0.06em]">
+      {/* ── Name + tags ── */}
+      <div className="flex-1 min-w-0">
+        <h3
+          className={`${bebas.className} text-[1.6rem] sm:text-[1.85rem] leading-none tracking-wide`}
+          style={{ color: "var(--foreground)" }}
+        >
           {band.name}
         </h3>
-        <p className="text-sm leading-6 text-muted-foreground">{band.bio}</p>
+
+        {/* Tags */}
         {band.tags?.length ? (
-          <ul className="flex flex-wrap gap-2 pt-1">
+          <ul className="flex flex-wrap gap-1.5 mt-2">
             {band.tags.map((t) => (
               <li
                 key={t}
-                className="rounded-none border border-border bg-background/30 px-2 py-1 text-[11px] tracking-[0.22em] text-foreground/85"
+                className={`${ibmPlexMono.className} text-[9px] tracking-[0.2em] uppercase px-2 py-0.5`}
+                style={{
+                  border: "1px solid var(--border)",
+                  color: "var(--foreground-muted)",
+                  background: "var(--background-alt)",
+                }}
               >
                 {t}
               </li>
@@ -41,7 +108,23 @@ export function BandCard({ band, className }: { band: Band; className?: string }
           </ul>
         ) : null}
       </div>
-    </article>
-  )
-}
 
+      {/* ── Bio — hidden on mobile, shown on md+ ── */}
+      <div className="hidden lg:block w-64 shrink-0">
+        <p
+          className={`${instrumentSerif.className} text-[13px] leading-[1.7] line-clamp-2`}
+          style={{ color: "var(--foreground-muted)" }}
+        >
+          {band.bio}
+        </p>
+      </div>
+
+      {/* ── Accent bar — appears on hover, on-sale style ── */}
+      <div
+        className="absolute left-0 top-0 bottom-0 w-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+        style={{ background: "var(--accent-hex)" }}
+        aria-hidden="true"
+      />
+    </article>
+  );
+}

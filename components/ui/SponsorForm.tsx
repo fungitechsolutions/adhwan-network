@@ -1,3 +1,13 @@
+// LIGHT-THEME SUBSTITUTIONS:
+// - bg-background/30 → bg-[color-mix(in_srgb,var(--background-alt)_60%,transparent)]
+// - text-foreground → text-[var(--foreground)]
+// - text-muted-foreground → text-[var(--foreground-muted)]
+// - text-red-400 → text-[color-mix(in_srgb,#ef4444_80%,var(--foreground))]
+//   (desaturated error red that reads on light bg without clashing)
+// - Input label eyebrows: added font-mono + uppercase tracking per design language
+// - focus ring: focus:ring-(--accent-hex)/30 kept; works with light bg
+// - No logic/animation/data changes
+
 "use client";
 
 import { useState } from "react";
@@ -43,6 +53,16 @@ export function SponsorForm() {
     },
   });
 
+  // Shared input class — light-theme safe
+  const inputCls =
+    "h-10 w-full rounded-none border border-border bg-[color-mix(in_srgb,var(--background-alt)_60%,transparent)] px-3 font-mono text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] outline-none ring-0 transition-colors focus:border-[var(--accent-hex)] focus:ring-1 focus:ring-[color-mix(in_srgb,var(--accent-hex)_30%,transparent)]";
+
+  const labelSpanCls =
+    "font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--foreground-muted)]";
+
+  const errorCls =
+    "font-mono text-[10px] text-[color-mix(in_srgb,#ef4444_70%,var(--foreground))]";
+
   return (
     <form
       onSubmit={(e) => {
@@ -52,118 +72,104 @@ export function SponsorForm() {
       className="space-y-4"
     >
       <div className="grid gap-4 sm:grid-cols-2">
+        {/* Name */}
         <form.Field name="name">
           {(field) => {
             const err = field.state.meta.errors?.[0]?.message;
             return (
-              <label htmlFor="sponsor-name" className="grid gap-2">
-                <span className="text-xs tracking-[0.26em] text-muted-foreground">
-                  NAME
-                </span>
+              <label htmlFor="sponsor-name" className="grid gap-1.5">
+                <span className={labelSpanCls}>NAME</span>
                 <input
                   id="sponsor-name"
                   type="text"
                   autoComplete="name"
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className="h-10 w-full rounded-none border border-border bg-background/30 px-3 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+                  className={inputCls}
                 />
-                {err && (
-                  <span className="text-xs text-red-400">{err}</span>
-                )}
+                {err && <span className={errorCls}>{err}</span>}
               </label>
             );
           }}
         </form.Field>
 
+        {/* Email */}
         <form.Field name="email">
           {(field) => {
             const err = field.state.meta.errors?.[0]?.message;
             return (
-              <label htmlFor="sponsor-email" className="grid gap-2">
-                <span className="text-xs tracking-[0.26em] text-muted-foreground">
-                  EMAIL
-                </span>
+              <label htmlFor="sponsor-email" className="grid gap-1.5">
+                <span className={labelSpanCls}>EMAIL</span>
                 <input
                   id="sponsor-email"
                   type="email"
                   autoComplete="email"
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className="h-10 w-full rounded-none border border-border bg-background/30 px-3 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+                  className={inputCls}
                 />
-                {err && (
-                  <span className="text-xs text-red-400">{err}</span>
-                )}
+                {err && <span className={errorCls}>{err}</span>}
               </label>
             );
           }}
         </form.Field>
       </div>
 
+      {/* Company */}
       <form.Field name="company">
         {(field) => {
           const err = field.state.meta.errors?.[0]?.message;
           return (
-            <label htmlFor="sponsor-company" className="grid gap-2">
-              <span className="text-xs tracking-[0.26em] text-muted-foreground">
-                COMPANY
-              </span>
+            <label htmlFor="sponsor-company" className="grid gap-1.5">
+              <span className={labelSpanCls}>COMPANY</span>
               <input
                 id="sponsor-company"
                 type="text"
                 autoComplete="organization"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
-                className="h-10 w-full rounded-none border border-border bg-background/30 px-3 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+                className={inputCls}
               />
-              {err && (
-                <span className="text-xs text-red-400">{err}</span>
-              )}
+              {err && <span className={errorCls}>{err}</span>}
             </label>
           );
         }}
       </form.Field>
 
+      {/* Message */}
       <form.Field name="message">
         {(field) => {
           const err = field.state.meta.errors?.[0]?.message;
           return (
-            <label htmlFor="sponsor-message" className="grid gap-2">
-              <span className="text-xs tracking-[0.26em] text-muted-foreground">
-                MESSAGE
-              </span>
+            <label htmlFor="sponsor-message" className="grid gap-1.5">
+              <span className={labelSpanCls}>MESSAGE</span>
               <textarea
                 id="sponsor-message"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
                 rows={5}
-                className="w-full resize-none rounded-none border border-border bg-background/30 px-3 py-2 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+                className={`${inputCls} h-auto resize-none py-2`}
               />
-              {err && (
-                <span className="text-xs text-red-400">{err}</span>
-              )}
+              {err && <span className={errorCls}>{err}</span>}
             </label>
           );
         }}
       </form.Field>
 
-      <div className="flex items-center gap-3">
-        <Button
-          disabled={isSubmitting}
-          type="submit"
-          className="rounded-none flex-1"
-        >
-          {isSubmitting ? (
-            <>
-              <SpinnerIcon className="animate-spin" />
-              Sending...
-            </>
-          ) : (
-            "Send inquiry"
-          )}
-        </Button>
-      </div>
+      <Button
+        disabled={isSubmitting}
+        type="submit"
+        className="w-full rounded-none"
+      >
+        {isSubmitting ? (
+          <>
+            <SpinnerIcon className="animate-spin" />
+            Sending...
+          </>
+        ) : (
+          "Send inquiry"
+        )}
+      </Button>
     </form>
   );
 }

@@ -9,6 +9,8 @@ import { SponsorUs } from "@/components/sections/SponsorUs";
 import Timeline from "@/components/sections/Timeline";
 import UpcomingShows from "@/components/sections/UpcomingShows";
 import FounderSection from "@/components/sections/Founder";
+import { EventCard } from "@/components/ui/EventCard";
+import Events from "@/components/sections/Events";
 
 export default function Home() {
   return (
@@ -20,8 +22,9 @@ export default function Home() {
         <Timeline />
         <UpcomingShows />
         <FounderSection />
-        <RewindFest />
-        <LiveForLife />
+        {/* <RewindFest /> */}
+        {/* <LiveForLife /> */}
+        <Events />
         <ArtistsBands />
         <SponsorUs />
       </main>

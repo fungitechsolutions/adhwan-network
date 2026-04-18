@@ -10,7 +10,7 @@ export const events: { rewindFest: Event; liveForLife: Event } = {
     city: "Butwal, NP",
     description:
       "A night of brutal grooves, rewind-heavy sets, and sharp-edged production. Bring the boots. Leave the soft.",
-    imageSrc: "/placeholders/event-banner-1.svg",
+    imageSrc: "/assets/rewind-fest.png",
   },
   liveForLife: {
     id: "live-for-life",
@@ -21,7 +21,7 @@ export const events: { rewindFest: Event; liveForLife: Event } = {
     city: "Butwal, NP",
     description:
       "A community-first fundraiser with an uncompromising lineup. All proceeds support working musicians and crews.",
-    imageSrc: "/placeholders/event-banner-2.svg",
+    imageSrc: "/assets/live-for-life.png",
   },
 };
 
@@ -30,15 +30,16 @@ export const bands: Band[] = [
     id: "chakra",
     name: "Chakra",
     bio: "Ritual rhythm meets industrial melody — a live set that hits like a strobe.",
-    imageSrc: "/placeholders/band-1.svg",
+    imageSrc: "/assets/chakra.png",
     tags: ["Alt", "Industrial", "Live"],
   },
   {
     id: "amadhyam",
     name: "Amadhyam",
     bio: "Raw, percussive, and unpolished in the best way. Brutalism with heart.",
-    imageSrc: "/placeholders/band-2.svg",
+    imageSrc: "/assets/amadhyam.png",
     tags: ["Experimental", "Post", "Festival"],
+    darkThumbBg: true,
   },
 ];
 

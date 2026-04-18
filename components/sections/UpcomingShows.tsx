@@ -4,6 +4,18 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { bebas, instrumentSerif, ibmPlexMono } from "../../font";
 
+/**
+ * All colours reference CSS variables from site-theme.ts / globals.css.
+ * To change the palette, edit site-theme.ts only.
+ *
+ * Key substitutions:
+ *  #0a0a0a                    → var(--background)
+ *  rgba(255,255,255,0.x)      → var(--foreground) / var(--foreground-muted) / var(--border)
+ *  var(--tertiary-hex)        → var(--secondary-hex)  (cyan covers "coming soon"; blue for headers)
+ *  rgba(255,255,255,0.07)     → var(--border)
+ *  hover:bg-white/2           → hover:bg-[var(--background-alt)]
+ */
+
 type ShowStatus = "on-sale" | "coming-soon" | "completed";
 
 interface Show {
@@ -68,6 +80,7 @@ const shows: Show[] = [
   },
 ];
 
+// "coming-soon" uses secondary-hex (blue) — cyan is primary accent for on-sale
 const statusConfig: Record<
   ShowStatus,
   { label: string; dotColor: string; labelColor: string }
@@ -79,13 +92,13 @@ const statusConfig: Record<
   },
   "coming-soon": {
     label: "Coming Soon",
-    dotColor: "var(--tertiary-hex)",
-    labelColor: "var(--tertiary-hex)",
+    dotColor: "var(--secondary-hex)",
+    labelColor: "var(--secondary-hex)",
   },
   completed: {
     label: "Completed",
-    dotColor: "rgba(255,255,255,0.2)",
-    labelColor: "rgba(255,255,255,0.25)",
+    dotColor: "var(--border)",
+    labelColor: "var(--foreground-muted)",
   },
 };
 
@@ -100,7 +113,6 @@ const stagger = {
 
 function StatusDot({ status }: { status: ShowStatus }) {
   const cfg = statusConfig[status];
-
   return (
     <span className="relative inline-flex items-center justify-center w-4 h-4 shrink-0">
       <span
@@ -121,87 +133,6 @@ function StatusDot({ status }: { status: ShowStatus }) {
   );
 }
 
-// function NotifyButton() {
-//   return (
-//     <button
-//       type="button"
-//       className="group flex items-center gap-2 px-5 py-2.5 text-[11px] tracking-[0.2em] uppercase transition-all duration-200 border"
-//       style={{
-//         fontFamily: "var(--font-ibm-plex-mono)",
-//         color: "var(--tertiary-hex)",
-//         borderColor: "rgba(32,168,224,0.3)",
-//         background: "rgba(32,168,224,0.04)",
-//       }}
-//       onMouseEnter={(e) => {
-//         (e.currentTarget as HTMLButtonElement).style.background =
-//           "rgba(32,168,224,0.1)";
-//         (e.currentTarget as HTMLButtonElement).style.borderColor =
-//           "rgba(32,168,224,0.5)";
-//       }}
-//       onMouseLeave={(e) => {
-//         (e.currentTarget as HTMLButtonElement).style.background =
-//           "rgba(32,168,224,0.04)";
-//         (e.currentTarget as HTMLButtonElement).style.borderColor =
-//           "rgba(32,168,224,0.3)";
-//       }}
-//     >
-//       {/* Bell icon — inline SVG, no emoji */}
-//       <svg
-//         width="12"
-//         height="12"
-//         viewBox="0 0 16 16"
-//         fill="none"
-//         stroke="currentColor"
-//         strokeWidth="1.5"
-//         strokeLinecap="round"
-//         strokeLinejoin="round"
-//         aria-hidden="true"
-//       >
-//         <path d="M8 1a5 5 0 0 0-5 5v3l-1.5 2h13L13 9V6a5 5 0 0 0-5-5Z" />
-//         <path d="M6.5 13.5a1.5 1.5 0 0 0 3 0" />
-//       </svg>
-//       Notify Me
-//     </button>
-//   );
-// }
-
-/*
-function BookButton() {
-  return (
-    <button
-      type="button"
-      className="flex items-center gap-2 px-5 py-2.5 text-[11px] tracking-[0.2em] uppercase transition-all duration-200"
-      style={{
-        fontFamily: "var(--font-ibm-plex-mono)",
-        color: "#0a0a0a",
-        background: "var(--accent-hex)",
-      }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLButtonElement).style.opacity = "0.88";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLButtonElement).style.opacity = "1";
-      }}
-    >
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 16 16"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M2 8h12M9 3l5 5-5 5" />
-      </svg>
-      Book Tickets
-    </button>
-  );
-}
-*/
-
 function ShowRow({ show, index }: { show: Show; index: number }) {
   const isCompleted = show.status === "completed";
   const isOnSale = show.status === "on-sale";
@@ -213,15 +144,11 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="relative group"
     >
-      {/* Separator line */}
+      {/* Row separator */}
       {index !== 0 && (
         <div
           className="absolute top-0 left-0 right-0 h-px"
-          style={{
-            background: isCompleted
-              ? "rgba(255,255,255,0.04)"
-              : "rgba(255,255,255,0.07)",
-          }}
+          style={{ background: "var(--border)" }}
         />
       )}
 
@@ -237,12 +164,12 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
         className={`
           flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8
           px-6 py-6 sm:py-5 transition-colors duration-200
-          ${isCompleted ? "" : "hover:bg-white/2"}
+          ${!isCompleted ? "hover:bg-[var(--background-alt)]" : ""}
           ${isOnSale ? "pl-8" : ""}
         `}
         style={{
-          filter: isCompleted ? "grayscale(1)" : "none",
-          opacity: isCompleted ? 0.38 : 1,
+          filter: isCompleted ? "grayscale(0.4)" : "none",
+          opacity: isCompleted ? 0.5 : 1,
         }}
       >
         {/* Date column */}
@@ -251,17 +178,17 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
             className={`${bebas.className} text-[2.2rem] sm:text-[2.6rem] leading-none tracking-wide`}
             style={{
               color: isCompleted
-                ? "rgba(255,255,255,0.5)"
+                ? "var(--foreground-muted)"
                 : isOnSale
                   ? "var(--accent-hex)"
-                  : "rgba(255,255,255,0.9)",
+                  : "var(--foreground)",
             }}
           >
             {show.dateDisplay}
           </p>
           <p
             className={`${ibmPlexMono.className} text-[9px] tracking-[0.2em] mt-0.5`}
-            style={{ color: "rgba(255,255,255,0.3)" }}
+            style={{ color: "var(--foreground-muted)" }}
           >
             {show.dateSub}
           </p>
@@ -283,9 +210,7 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
           {/* Title */}
           <h3
             className={`${instrumentSerif.className} text-[18px] sm:text-[20px] leading-snug mb-1`}
-            style={{
-              color: isCompleted ? "rgba(255,255,255,0.6)" : "#fff",
-            }}
+            style={{ color: "var(--foreground)" }}
           >
             {show.title}
           </h3>
@@ -293,15 +218,12 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
           {/* Location + detail */}
           <p
             className={`${ibmPlexMono.className} text-[10px] tracking-widest`}
-            style={{ color: "rgba(255,255,255,0.28)" }}
+            style={{ color: "var(--foreground-muted)" }}
           >
             {show.location}
             {show.detail && (
               <>
-                <span
-                  className="mx-2"
-                  style={{ color: "rgba(255,255,255,0.12)" }}
-                >
+                <span className="mx-2" style={{ color: "var(--border)" }}>
                   |
                 </span>
                 {show.detail}
@@ -312,17 +234,11 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
 
         {/* CTA column */}
         <div className="shrink-0">
-          {/* Book tickets button — COMMENTED OUT (no ticketing feature yet) */}
-          {/* {show.ctaType === "book" && <BookButton />} */}
-
-          {/* {show.ctaType === "notify" && <NotifyButton />} */}
-
           {show.ctaType === "none" && (
             <div
               className={`${ibmPlexMono.className} flex items-center gap-2 text-[9px] tracking-[0.2em] uppercase`}
-              style={{ color: "rgba(255,255,255,0.2)" }}
+              style={{ color: "var(--foreground-muted)" }}
             >
-              {/* Checkmark icon */}
               <svg
                 width="11"
                 height="11"
@@ -348,7 +264,6 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
 export default function UpcomingShows() {
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true });
-
   const listRef = useRef<HTMLDivElement>(null);
   const listInView = useInView(listRef, { once: true, margin: "-60px" });
 
@@ -357,7 +272,6 @@ export default function UpcomingShows() {
 
   return (
     <>
-      {/* Keyframes injected once */}
       <style>{`
         @keyframes ping {
           75%, 100% { transform: scale(2); opacity: 0; }
@@ -367,20 +281,20 @@ export default function UpcomingShows() {
       <section
         id="upcoming-shows"
         className="relative py-24 px-4 sm:px-6 lg:px-12 overflow-hidden"
-        style={{ background: "#0a0a0a" }}
+        style={{ background: "var(--background)" }}
       >
-        {/* Subtle horizontal rule from top */}
+        {/* Top rule */}
         <div
           className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: "rgba(255,255,255,0.05)" }}
+          style={{ background: "var(--border)" }}
         />
 
-        {/* Faint accent glow */}
+        {/* Faint blue glow — top right */}
         <div
-          className="absolute top-0 right-0 w-125 h-100 pointer-events-none opacity-[0.03]"
+          className="absolute top-0 right-0 w-[500px] h-96 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse at top right, var(--secondary-hex) 0%, transparent 65%)",
+              "radial-gradient(ellipse at top right, color-mix(in srgb, var(--secondary-hex) 8%, transparent) 0%, transparent 65%)",
           }}
         />
 
@@ -405,21 +319,21 @@ export default function UpcomingShows() {
             <motion.div
               variants={fadeUp}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col  items-start md:flex-row md:items-end md:gap-5"
+              className="flex flex-col items-start md:flex-row md:items-end md:gap-5"
             >
               <h2
                 className={`${bebas.className} text-[clamp(2.8rem,6vw,4.5rem)] leading-none tracking-wide`}
-                style={{ color: "rgba(255,255,255,0.92)" }}
+                style={{ color: "var(--foreground)" }}
               >
                 Upcoming Shows
               </h2>
               <div
-                className="mb-2 h-px flex-1 max-w-25"
-                style={{ background: "rgba(255,255,255,0.07)" }}
+                className="mb-2 h-px flex-1 max-w-[100px]"
+                style={{ background: "var(--border)" }}
               />
               <p
                 className={`${ibmPlexMono.className} mb-2 text-[10px] tracking-[0.2em] uppercase shrink-0`}
-                style={{ color: "rgba(255,255,255,0.2)" }}
+                style={{ color: "var(--foreground-muted)" }}
               >
                 {upcoming.length} Upcoming · {past.length} Past
               </p>
@@ -433,35 +347,33 @@ export default function UpcomingShows() {
             animate={listInView ? "visible" : "hidden"}
             variants={stagger}
             className="border"
-            style={{ borderColor: "rgba(255,255,255,0.07)" }}
+            style={{ borderColor: "var(--border)" }}
           >
-            {/* Upcoming shows */}
             {upcoming.map((show, i) => (
               <ShowRow key={show.id} show={show} index={i} />
             ))}
 
-            {/* Divider between upcoming and past */}
+            {/* Past events divider */}
             <div
               className="flex items-center gap-4 px-6 py-3"
-              style={{ background: "rgba(255,255,255,0.015)" }}
+              style={{ background: "var(--background-alt)" }}
             >
               <div
                 className="h-px flex-1"
-                style={{ background: "rgba(255,255,255,0.06)" }}
+                style={{ background: "var(--border)" }}
               />
               <p
                 className={`${ibmPlexMono.className} text-[9px] tracking-[0.25em] uppercase`}
-                style={{ color: "rgba(255,255,255,0.18)" }}
+                style={{ color: "var(--foreground-muted)" }}
               >
                 Past Events
               </p>
               <div
                 className="h-px flex-1"
-                style={{ background: "rgba(255,255,255,0.06)" }}
+                style={{ background: "var(--border)" }}
               />
             </div>
 
-            {/* Past shows */}
             {past.map((show, i) => (
               <ShowRow
                 key={show.id}
@@ -478,7 +390,7 @@ export default function UpcomingShows() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
             className={`${ibmPlexMono.className} text-[10px] tracking-[0.15em] mt-6 text-center`}
-            style={{ color: "rgba(255,255,255,0.14)" }}
+            style={{ color: "var(--foreground-muted)" }}
           >
             More shows to be announced — follow @adhwannetwork for updates
           </motion.p>

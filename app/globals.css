@@ -176,9 +176,27 @@
 }
 
 :root {
-  --accent-hex: #88c040;
-  --secondary-hex: #0870b8;
-  --tertiary-hex: #20a8e0;
+  /* ── Surfaces ── */
+  --background: #f5f3ef; /* warm off-white */
+  --background-alt: #edeae4; /* slightly deeper for cards / strips */
+  --card: #ffffff;
+
+  /* ── Text ── */
+  --foreground: #141210; /* near-black headlines */
+  --foreground-muted: #6b6560; /* secondary / body copy */
+
+  /* ── Borders ── */
+  --border: #d9d5cf;
+
+  /* ── Brand accents (from logo) ── */
+  --accent-hex: #20a8e0; /* cyan  — primary interactive accent */
+  --accent-hover: #1a90c8; /* darker cyan on hover */
+  --secondary-hex: #0870b8; /* blue  — secondary accent / stat values */
+  --accent-green: #88c040; /* green — live pulse, positive states */
+
+  /* ── Overlay tints ── */
+  --overlay-light: rgba(245, 243, 239, 0.8);
+  --card-tint: rgba(255, 255, 255, 0.7);
 }
 
 @layer base {

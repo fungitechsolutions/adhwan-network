@@ -8,6 +8,12 @@ import { cn } from "@/lib/utils";
 import { navLinks } from "@/constants/nav";
 import { Button } from "@/components/ui/button";
 
+/**
+ * All colours come from CSS variables declared in globals.css (or written
+ * at runtime by injectTheme() from @/constants/site-theme).
+ * To change the palette, edit site-theme.ts — no changes needed here.
+ */
+
 function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -49,7 +55,6 @@ export function Navbar() {
         return;
       }
 
-      // Pick the section whose top is closest to the navbar region.
       const targetY = 96;
       let bestId = sections[0]?.id ?? "top";
       let bestDist = Number.POSITIVE_INFINITY;
@@ -85,21 +90,28 @@ export function Navbar() {
   return (
     <header
       className={cn(
+        // Light base: warm off-white background, transparent border until scrolled
         "sticky top-0 z-50 border-b border-transparent transition-colors",
-        scrolled && "border-border bg-background/70 backdrop-blur",
+        // On scroll: show a warm-white frosted bar with a soft border
+        scrolled &&
+          "border-[var(--border)] bg-[var(--background)]/80 backdrop-blur",
       )}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Logo / home button */}
         <button
           type="button"
           onClick={() => {
             setOpen(false);
             scrollToId("top");
           }}
-          className="group inline-flex items-center gap-2 rounded-none border border-transparent px-1 py-1 text-left outline-none focus-visible:border-border focus-visible:ring-1 focus-visible:ring-(--accent-hex)/30"
+          className={cn(
+            "group inline-flex items-center gap-2 rounded-none border border-transparent px-1 py-1 text-left outline-none",
+            "focus-visible:border-[var(--border)] focus-visible:ring-1 focus-visible:ring-[var(--accent-hex)]/30",
+          )}
           aria-label="Go to top"
         >
-          <span className="relative size-24 shrink-0 overflow-hidden  bg-background/20">
+          <span className="relative size-24 shrink-0 overflow-hidden bg-transparent">
             <Image
               src="/assets/adhwan-network.PNG"
               alt="Adhwan Network logo"
@@ -111,6 +123,7 @@ export function Navbar() {
           </span>
         </button>
 
+        {/* Desktop nav */}
         <nav
           className="hidden items-center gap-2 md:flex"
           aria-label="Primary navigation"
@@ -126,10 +139,15 @@ export function Navbar() {
           ))}
         </nav>
 
+        {/* Mobile hamburger */}
         <Button
           variant="outline"
           size="icon"
-          className="rounded-none md:hidden"
+          className={cn(
+            "rounded-none md:hidden",
+            // Light-mode: warm border, foreground icon
+            "border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background-alt)]",
+          )}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
         >
@@ -137,6 +155,7 @@ export function Navbar() {
         </Button>
       </div>
 
+      {/* Mobile drawer */}
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -145,7 +164,8 @@ export function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-border bg-background/90 backdrop-blur md:hidden"
+            // Light: slightly deeper warm surface for the drawer
+            className="overflow-hidden border-t border-[var(--border)] bg-[var(--background-alt)]/95 backdrop-blur md:hidden"
           >
             <motion.nav
               initial={{ y: -6 }}
@@ -165,10 +185,12 @@ export function Navbar() {
                       scrollToId(l.id);
                     }}
                     className={cn(
-                      "h-10 w-full rounded-none border border-border bg-background/30 px-3 text-left text-xs tracking-[0.28em] transition-colors",
+                      "h-10 w-full rounded-none border px-3 text-left text-xs tracking-[0.28em] transition-colors",
                       activeId === l.id
-                        ? "border-(--accent-hex) text-foreground"
-                        : "text-muted-foreground hover:text-foreground",
+                        ? // Active: cyan accent border + foreground text
+                          "border-[var(--accent-hex)] text-[var(--foreground)] bg-[var(--accent-hex)]/8"
+                        : // Inactive: standard border + muted text
+                          "border-[var(--border)] bg-[var(--card)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--background-alt)]",
                     )}
                   >
                     {l.label.toUpperCase()}
@@ -199,10 +221,13 @@ function NavItem({
       type="button"
       onClick={onSelect}
       className={cn(
-        "h-9 rounded-none  px-3 text-xs tracking-[0.28em] transition-all outline-none",
-        "focus-visible:ring-1 focus-visible:ring-(--accent-hex)/30",
-        active &&
-          "outline-2 outline-solid outline-(--accent-hex) bg-background/40 text-foreground",
+        "h-9 rounded-none px-3 text-xs tracking-[0.28em] transition-all outline-none",
+        "focus-visible:ring-1 focus-visible:ring-[var(--accent-hex)]/30",
+        active
+          ? // Active: outlined with cyan accent, subtle background tint
+            "outline outline-2 outline-[var(--accent-hex)] bg-[var(--accent-hex)]/8 text-[var(--foreground)]"
+          : // Inactive: muted text, hover to foreground
+            "text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--background-alt)]",
       )}
       aria-current={id !== "top" && active ? "page" : undefined}
     >
