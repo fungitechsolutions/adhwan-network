@@ -6,7 +6,6 @@ import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/constants/nav";
-import { Button } from "@/components/ui/button";
 
 /**
  * All colours come from CSS variables declared in globals.css (or written
@@ -90,11 +89,9 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        // Light base: warm off-white background, transparent border until scrolled
-        "sticky top-0 z-50 border-b border-transparent transition-colors",
-        // On scroll: show a warm-white frosted bar with a soft border
+        "sticky top-0 z-50 border-b border-transparent transition-all duration-300",
         scrolled &&
-          "border-[var(--border)] bg-[var(--background)]/80 backdrop-blur",
+          "border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-lg",
       )}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -111,90 +108,109 @@ export function Navbar() {
           )}
           aria-label="Go to top"
         >
-          <span className="relative size-24 shrink-0 overflow-hidden bg-transparent">
+          <span className="relative size-36 shrink-0 overflow-hidden bg-transparent">
             <Image
               src="/assets/adhwan-network.PNG"
               alt="Adhwan Network logo"
               fill
-              className="object-contain p-1.5"
-              sizes="96px"
+              className="object-contain p-1"
+              sizes="170px"
               priority
             />
           </span>
         </button>
 
-        {/* Desktop nav */}
-        <nav
-          className="hidden items-center gap-2 md:flex"
-          aria-label="Primary navigation"
-        >
-          {links.map((l) => (
-            <NavItem
-              key={l.id}
-              id={l.id}
-              label={l.label}
-              active={activeId === l.id}
-              onSelect={() => scrollToId(l.id)}
-            />
-          ))}
-        </nav>
-
-        {/* Mobile hamburger */}
-        <Button
-          variant="outline"
-          size="icon"
+        {/* Menu toggle — always visible */}
+        <button
+          type="button"
           className={cn(
-            "rounded-none md:hidden",
-            // Light-mode: warm border, foreground icon
-            "border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background-alt)]",
+            "relative flex size-12 items-center justify-center transition-colors duration-200",
+            open
+              ? "text-[var(--accent-hex)]"
+              : "text-[var(--foreground)] hover:text-[var(--accent-hex)]",
           )}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
         >
-          {open ? <XIcon weight="bold" /> : <ListIcon weight="bold" />}
-        </Button>
+          <AnimatePresence mode="wait" initial={false}>
+            {open ? (
+              <motion.span
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                className="absolute"
+              >
+                <XIcon weight="bold" size={26} />
+              </motion.span>
+            ) : (
+              <motion.span
+                key="open"
+                initial={{ rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: -90, opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                className="absolute"
+              >
+                <ListIcon weight="bold" size={26} />
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </button>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Full-width drawer menu */}
       <AnimatePresence>
         {open ? (
           <motion.div
-            key="mobile-nav"
+            key="nav-drawer"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            // Light: slightly deeper warm surface for the drawer
-            className="overflow-hidden border-t border-[var(--border)] bg-[var(--background-alt)]/95 backdrop-blur md:hidden"
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-xl"
           >
             <motion.nav
-              initial={{ y: -6 }}
-              animate={{ y: 0 }}
-              exit={{ y: -6 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8"
-              aria-label="Mobile navigation"
+              initial={{ y: -12, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -12, opacity: 0 }}
+              transition={{
+                duration: 0.3,
+                ease: [0.22, 1, 0.36, 1],
+                delay: 0.05,
+              }}
+              className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8"
+              aria-label="Navigation"
             >
-              <div className="grid gap-2">
-                {links.map((l) => (
-                  <button
+              <div className="grid gap-1.5">
+                {links.map((l, i) => (
+                  <motion.button
                     key={l.id}
                     type="button"
+                    initial={{ x: -16, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{
+                      duration: 0.25,
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: 0.06 * i,
+                    }}
                     onClick={() => {
                       setOpen(false);
                       scrollToId(l.id);
                     }}
                     className={cn(
-                      "h-10 w-full rounded-none border px-3 text-left text-xs tracking-[0.28em] transition-colors",
+                      "group flex min-h-[3rem] sm:min-h-[3.25rem] w-full items-center gap-3 rounded-none border-l-2 px-4 text-left text-[clamp(0.85rem,2vw,1.1rem)] font-semibold tracking-[0.22em] transition-all duration-200",
                       activeId === l.id
-                        ? // Active: cyan accent border + foreground text
-                          "border-[var(--accent-hex)] text-[var(--foreground)] bg-[var(--accent-hex)]/8"
-                        : // Inactive: standard border + muted text
-                          "border-[var(--border)] bg-[var(--card)] text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--background-alt)]",
+                        ? "border-l-[var(--accent-hex)] bg-[var(--accent-hex)]/8 text-[var(--accent-hex)]"
+                        : "border-l-transparent text-[var(--foreground-muted)] hover:border-l-[var(--accent-hex)]/40 hover:bg-[var(--background-alt)] hover:text-[var(--foreground)]",
                     )}
                   >
+                    <span className="inline-block w-6 text-[11px] sm:text-xs tabular-nums opacity-40 group-hover:opacity-70 transition-opacity">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     {l.label.toUpperCase()}
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </motion.nav>
@@ -202,36 +218,5 @@ export function Navbar() {
         ) : null}
       </AnimatePresence>
     </header>
-  );
-}
-
-function NavItem({
-  id,
-  label,
-  active,
-  onSelect,
-}: {
-  id: string;
-  label: string;
-  active: boolean;
-  onSelect: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onSelect}
-      className={cn(
-        "h-9 rounded-none px-3 text-xs tracking-[0.28em] transition-all outline-none",
-        "focus-visible:ring-1 focus-visible:ring-[var(--accent-hex)]/30",
-        active
-          ? // Active: outlined with cyan accent, subtle background tint
-            "outline outline-2 outline-[var(--accent-hex)] bg-[var(--accent-hex)]/8 text-[var(--foreground)]"
-          : // Inactive: muted text, hover to foreground
-            "text-[var(--foreground-muted)] hover:text-[var(--foreground)] hover:bg-[var(--background-alt)]",
-      )}
-      aria-current={id !== "top" && active ? "page" : undefined}
-    >
-      {label.toUpperCase()}
-    </button>
   );
 }

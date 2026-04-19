@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react";
 import { companyInfo } from "@/utils/company-info";
 import { bebas } from "@/font";
+import Link from "next/link";
 
 /**
  * All colours reference CSS variables from site-theme.ts / globals.css.
@@ -86,13 +87,13 @@ export function Footer() {
               Social
             </h3>
             <div className="flex flex-wrap items-center gap-3">
-              <SocialIcon href="#" label="Facebook">
+              <SocialIcon href={companyInfo.facebookLink} label="Facebook">
                 <FacebookLogoIcon weight="bold" />
               </SocialIcon>
               <SocialIcon href="#" label="Instagram">
                 <InstagramLogoIcon weight="bold" />
               </SocialIcon>
-              <SocialIcon href="#" label="YouTube">
+              <SocialIcon href={companyInfo.youtubeLink} label="YouTube">
                 <YoutubeLogoIcon weight="bold" />
               </SocialIcon>
               <SocialIcon href="#" label="TikTok">
@@ -139,7 +140,7 @@ export function Footer() {
           <p
             className={`${bebas.className} leading-[0.82] tracking-[0.06em] whitespace-nowrap text-center`}
             style={{
-              fontSize: "clamp(4.5rem, 14vw, 11rem)",
+              fontSize: "clamp(3rem, 14vw, 11rem)",
               color: "var(--foreground)",
               opacity: 0.07,
               /*
@@ -166,8 +167,9 @@ function SocialIcon({
   children: React.ReactNode;
 }) {
   return (
-    <a
+    <Link
       href={href}
+      target="_blank"
       aria-label={label}
       className="inline-flex size-11 items-center justify-center rounded-none transition-colors focus-visible:outline-none focus-visible:ring-1"
       style={{
@@ -187,6 +189,6 @@ function SocialIcon({
       }}
     >
       {children}
-    </a>
+    </Link>
   );
 }

@@ -7,6 +7,7 @@ export const navLinks: NavLink[] = [
   { id: "upcoming-shows", label: "Upcoming" },
   { id: "founder", label: "Founder" },
   { id: "artists", label: "Artists" },
+  { id: "gallery", label: "Gallery" },
   { id: "sponsor", label: "Sponsor" },
   // { id: "contact", label: "Contact" },
 ];

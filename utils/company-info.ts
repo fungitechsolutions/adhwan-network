@@ -10,7 +10,7 @@ export const companyInfo = {
   combinedAttendees: "5,100+",
   majorFestivalsCount: "2",
   instagramLink: "",
-  facebookLink: "",
+  facebookLink: "https://www.facebook.com/adhwannetwork",
   tiktokLink: "",
-  youtubeLink: "",
+  youtubeLink: "https://youtube.com/@adhwannetwork",
 } as const;

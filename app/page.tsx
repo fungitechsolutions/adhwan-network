@@ -11,6 +11,8 @@ import UpcomingShows from "@/components/sections/UpcomingShows";
 import FounderSection from "@/components/sections/Founder";
 import { EventCard } from "@/components/ui/EventCard";
 import Events from "@/components/sections/Events";
+import GallerySection from "@/components/sections/Gallery";
+import LocationMap from "@/components/sections/LocationMap";
 
 export default function Home() {
   return (
@@ -26,7 +28,9 @@ export default function Home() {
         {/* <LiveForLife /> */}
         <Events />
         <ArtistsBands />
+        <GallerySection />
         <SponsorUs />
+        <LocationMap />
       </main>
       <Footer />
     </div>

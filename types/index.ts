@@ -18,6 +18,7 @@ export type Band = {
   id: string;
   name: string;
   bio: string;
+  intro: string[];
   imageSrc: string;
   tags?: string[];
   darkThumbBg?: boolean;

@@ -162,10 +162,13 @@ export function Hero(): React.JSX.Element {
             />
           </Button>
 
-          {/* Secondary button — outlined, foreground text */}
+          {/* Secondary button — green fill */}
           <Button
-            variant="outline"
-            className="h-auto rounded-none px-8 py-3.5 text-[13px] font-medium tracking-wide sm:w-auto border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--background-alt)]"
+            className="h-auto rounded-none px-8 py-3.5 text-[13px] font-bold uppercase tracking-[0.07em] sm:w-auto transition-colors duration-200 hover:brightness-110"
+            style={{
+              backgroundColor: "var(--accent-green)",
+              color: "#ffffff",
+            }}
             onClick={() =>
               document
                 .getElementById("sponsor")
