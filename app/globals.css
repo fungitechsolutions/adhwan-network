@@ -175,30 +175,6 @@
   --sidebar-ring: #0870b8;
 }
 
-:root {
-  /* ── Surfaces ── */
-  --background: #f5f3ef; /* warm off-white */
-  --background-alt: #edeae4; /* slightly deeper for cards / strips */
-  --card: #ffffff;
-
-  /* ── Text ── */
-  --foreground: #141210; /* near-black headlines */
-  --foreground-muted: #6b6560; /* secondary / body copy */
-
-  /* ── Borders ── */
-  --border: #d9d5cf;
-
-  /* ── Brand accents (from logo) ── */
-  --accent-hex: #20a8e0; /* cyan  — primary interactive accent */
-  --accent-hover: #1a90c8; /* darker cyan on hover */
-  --secondary-hex: #0870b8; /* blue  — secondary accent / stat values */
-  --accent-green: #88c040; /* green — live pulse, positive states */
-
-  /* ── Overlay tints ── */
-  --overlay-light: rgba(245, 243, 239, 0.8);
-  --card-tint: rgba(255, 255, 255, 0.7);
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -275,4 +251,29 @@ html {
     animation: none;
     transform: none;
   }
+}
+
+:root {
+  /* ── Surfaces ── */
+  --background: #e8e0d0; /* warm cream — from poster canvas */
+  --background-alt: #ddd6c4; /* slightly deeper for cards / strips */
+  --card: #f2ede3; /* soft warm white card surface */
+
+  /* ── Text ── */
+  --foreground: #1a1a1a; /* near-black — poster ink */
+  --foreground-muted: #5a5248; /* warm mid-tone for body copy */
+
+  /* ── Borders ── */
+  --border: #c8c0b0; /* muted warm taupe */
+
+  /* ── Brand accents (from poster palette) ── */
+  --accent-hex: #e8552a; /* orange-red — primary interactive accent */
+  --accent-hover: #c43e18; /* darker orange on hover */
+  --secondary-hex: #2d4a3e; /* deep forest green — secondary accent */
+  --accent-green: #6b9e6b; /* sage green — live pulse, positive states */
+  --accent-mauve: #7d6b8a; /* dusty mauve — tags, badges, category pills */
+
+  /* ── Overlay tints ── */
+  --overlay-light: rgba(232, 224, 208, 0.8);
+  --card-tint: rgba(242, 237, 227, 0.7);
 }
