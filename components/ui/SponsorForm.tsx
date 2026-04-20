@@ -1,13 +1,3 @@
-// LIGHT-THEME SUBSTITUTIONS:
-// - bg-background/30 → bg-[color-mix(in_srgb,var(--background-alt)_60%,transparent)]
-// - text-foreground → text-[var(--foreground)]
-// - text-muted-foreground → text-[var(--foreground-muted)]
-// - text-red-400 → text-[color-mix(in_srgb,#ef4444_80%,var(--foreground))]
-//   (desaturated error red that reads on light bg without clashing)
-// - Input label eyebrows: added font-mono + uppercase tracking per design language
-// - focus ring: focus:ring-(--accent-hex)/30 kept; works with light bg
-// - No logic/animation/data changes
-
 "use client";
 
 import { useState } from "react";
@@ -53,15 +43,22 @@ export function SponsorForm() {
     },
   });
 
-  // Shared input class — light-theme safe
+  // Cream-tier input — warm background, dark text
   const inputCls =
-    "h-10 w-full rounded-none border border-border bg-[color-mix(in_srgb,var(--background-alt)_60%,transparent)] px-3 font-mono text-sm text-[var(--foreground)] placeholder:text-[var(--foreground-muted)] outline-none ring-0 transition-colors focus:border-[var(--accent-hex)] focus:ring-1 focus:ring-[color-mix(in_srgb,var(--accent-hex)_30%,transparent)]";
+    "h-10 w-full rounded-none border px-3 font-mono text-sm outline-none ring-0 transition-colors focus:ring-1" +
+    " [border-color:var(--border-cream)]" +
+    " [background:color-mix(in_srgb,var(--background-cream)_80%,transparent)]" +
+    " [color:var(--foreground-dark)]" +
+    " placeholder:[color:var(--foreground-dark-muted)]" +
+    " focus:[border-color:var(--accent-hex)]" +
+    " focus:[ring-color:color-mix(in_srgb,var(--accent-hex)_25%,transparent)]";
 
   const labelSpanCls =
-    "font-mono text-[10px] tracking-[0.3em] uppercase text-[var(--foreground-muted)]";
+    "font-mono text-[10px] tracking-[0.3em] uppercase [color:var(--foreground-dark-muted)]";
 
+  // Error red desaturated for cream bg
   const errorCls =
-    "font-mono text-[10px] text-[color-mix(in_srgb,#ef4444_70%,var(--foreground))]";
+    "font-mono text-[10px] [color:color-mix(in_srgb,#c0392b_85%,var(--foreground-dark))]";
 
   return (
     <form

@@ -27,7 +27,7 @@ export function Footer() {
       className="mt-auto border-t"
       style={{
         borderColor: "var(--border)",
-        background: "var(--background-alt)",
+        background: "var(--background)",
       }}
     >
       <SectionWrapper id="contact" className="pt-14 pb-0">

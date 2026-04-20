@@ -1,9 +1,5 @@
 "use client";
 
-// LocationMapInner — rendered client-only via dynamic import
-// Tile fix: inline style object using Stadia Maps raster tiles
-// (no external style JSON fetch, no CORS, confirmed to work)
-
 import { useRef, useState, useCallback } from "react";
 import {
   Map,
@@ -13,13 +9,13 @@ import {
   MapControls,
   type MapRef,
 } from "@/components/ui/map";
-import { bebas, ibmPlexMono } from "@/font";
+import { bebas, ibmPlexMono, instrumentSerif } from "@/font";
 import { mapLocations, PIN_COLORS, TYPE_LABEL } from "@/utils/map-locations";
 import type { MapLocation } from "@/utils/map-locations";
-import { instrumentSerif } from "@/font";
 
 const CENTER: [number, number] = [83.4601, 27.6974];
 
+// Map tiles stay neutral — only slight desaturation to blend with cream palette
 const INLINE_STYLE = {
   version: 8 as const,
   glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
@@ -40,8 +36,8 @@ const INLINE_STYLE = {
       type: "raster" as const,
       source: "stadia",
       paint: {
-        "raster-saturation": -0.35 as const,
-        "raster-brightness-min": 0.04 as const,
+        "raster-saturation": -0.2 as const, // less desaturated on cream
+        "raster-brightness-min": 0.06 as const,
       },
     },
   ],
@@ -64,9 +60,9 @@ export function LocationMapInner() {
   return (
     <div
       className="grid border lg:grid-cols-[1fr_300px]"
-      style={{ borderColor: "var(--border)" }}
+      style={{ borderColor: "var(--border-cream)" }}
     >
-      {/* Map wrapper — explicit height required by mapcn */}
+      {/* Map */}
       <div className="h-[380px] sm:h-[460px] lg:h-[520px]">
         <Map ref={mapRef} center={CENTER} zoom={13} className="h-full w-full">
           <MapControls showZoom showCompass={false} position="bottom-right" />
@@ -118,16 +114,19 @@ export function LocationMapInner() {
         </Map>
       </div>
 
-      {/* Info card */}
+      {/* Info card — cream-alt so it steps back from the map */}
       <div
         className="flex flex-col border-t lg:border-l lg:border-t-0"
         style={{
-          borderColor: "var(--border)",
-          background: "var(--background)",
+          borderColor: "var(--border-cream)",
+          background: "var(--background-cream-alt)",
         }}
       >
         {/* Pin list */}
-        <div className="border-b" style={{ borderColor: "var(--border)" }}>
+        <div
+          className="border-b"
+          style={{ borderColor: "var(--border-cream)" }}
+        >
           {mapLocations.map((loc) => {
             const isActive = selected?.id === loc.id;
             const color = PIN_COLORS[loc.type];
@@ -138,7 +137,7 @@ export function LocationMapInner() {
                 className="flex w-full items-center gap-3 px-5 py-3.5 text-left transition-colors"
                 style={{
                   background: isActive
-                    ? "var(--background-alt)"
+                    ? "var(--background-cream)"
                     : "transparent",
                   borderLeft: isActive
                     ? `2px solid ${color}`
@@ -147,7 +146,7 @@ export function LocationMapInner() {
                 onMouseEnter={(e) => {
                   if (!isActive)
                     (e.currentTarget as HTMLElement).style.background =
-                      "var(--background-alt)";
+                      "var(--background-cream)";
                 }}
                 onMouseLeave={(e) => {
                   if (!isActive)
@@ -163,8 +162,8 @@ export function LocationMapInner() {
                   className={`${ibmPlexMono.className} flex-1 truncate text-[11px] tracking-[0.12em]`}
                   style={{
                     color: isActive
-                      ? "var(--foreground)"
-                      : "var(--foreground-muted)",
+                      ? "var(--foreground-dark)"
+                      : "var(--foreground-dark-muted)",
                   }}
                 >
                   {loc.name}
@@ -191,7 +190,7 @@ export function LocationMapInner() {
             </p>
             <h3
               className={`${bebas.className} text-3xl leading-none tracking-wide`}
-              style={{ color: "var(--foreground)" }}
+              style={{ color: "var(--foreground-dark)" }}
             >
               {selected.name}
             </h3>
@@ -200,7 +199,7 @@ export function LocationMapInner() {
           {selected.address && (
             <p
               className={`${ibmPlexMono.className} text-[10px] leading-relaxed tracking-[0.12em]`}
-              style={{ color: "var(--foreground-muted)" }}
+              style={{ color: "var(--foreground-dark-muted)" }}
             >
               {selected.address}
             </p>
@@ -209,17 +208,17 @@ export function LocationMapInner() {
           {selected.date && (
             <div
               className="flex items-baseline gap-3 border-t pt-3"
-              style={{ borderColor: "var(--border)" }}
+              style={{ borderColor: "var(--border-cream)" }}
             >
               <span
                 className={`${ibmPlexMono.className} w-10 shrink-0 text-[9px] tracking-[0.24em] uppercase`}
-                style={{ color: "var(--foreground-muted)" }}
+                style={{ color: "var(--foreground-dark-muted)" }}
               >
                 Date
               </span>
               <span
                 className={`${ibmPlexMono.className} text-[11px] tracking-[0.1em]`}
-                style={{ color: "var(--foreground)" }}
+                style={{ color: "var(--foreground-dark)" }}
               >
                 {selected.date}
               </span>
@@ -229,7 +228,7 @@ export function LocationMapInner() {
           {selected.description && (
             <p
               className={`${instrumentSerif.className} text-[14px] leading-[1.75]`}
-              style={{ color: "var(--foreground-muted)" }}
+              style={{ color: "var(--foreground-dark-muted)" }}
             >
               {selected.description}
             </p>
@@ -238,7 +237,7 @@ export function LocationMapInner() {
           {/* Legend */}
           <div
             className="mt-auto flex flex-wrap gap-4 border-t pt-4"
-            style={{ borderColor: "var(--border)" }}
+            style={{ borderColor: "var(--border-cream)" }}
           >
             {(
               Object.entries(PIN_COLORS) as [MapLocation["type"], string][]
@@ -247,7 +246,7 @@ export function LocationMapInner() {
                 <span className="h-2 w-2" style={{ background: color }} />
                 <span
                   className={`${ibmPlexMono.className} text-[9px] tracking-[0.18em] uppercase`}
-                  style={{ color: "var(--foreground-muted)" }}
+                  style={{ color: "var(--foreground-dark-muted)" }}
                 >
                   {TYPE_LABEL[type]}
                 </span>

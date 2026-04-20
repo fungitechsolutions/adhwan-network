@@ -270,7 +270,7 @@ export default function GallerySection() {
     <section
       id="gallery"
       className="relative py-16 sm:py-20"
-      style={{ background: "var(--background-alt)" }}
+      style={{ background: "var(--background)" }}
     >
       <div
         className="absolute left-0 right-0 top-0 h-px"

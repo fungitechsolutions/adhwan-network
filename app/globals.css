@@ -254,26 +254,37 @@ html {
 }
 
 :root {
-  /* ── Surfaces ── */
-  --background: #e8e0d0; /* warm cream — from poster canvas */
-  --background-alt: #ddd6c4; /* slightly deeper for cards / strips */
-  --card: #f2ede3; /* soft warm white card surface */
+  /* ── Dark tier ── */
+  --background: #120e06;
+  --background-alt: #1e1810;
+  --card: #2a2014;
 
-  /* ── Text ── */
-  --foreground: #1a1a1a; /* near-black — poster ink */
-  --foreground-muted: #5a5248; /* warm mid-tone for body copy */
+  /* ── Cream tier ── */
+  --background-cream: #d6cbb8;
+  --background-cream-alt: #c9bba5;
+  --card-cream: #e8dfd0;
+
+  /* ── Text: dark sections ── */
+  --foreground: #f0ead8;
+  --foreground-muted: #a89878;
+
+  /* ── Text: cream sections ── */
+  --foreground-dark: #1a1208;
+  --foreground-dark-muted: #5a5248;
 
   /* ── Borders ── */
-  --border: #c8c0b0; /* muted warm taupe */
+  --border: #2e2820;
+  --border-cream: #c0b4a0;
 
-  /* ── Brand accents (from poster palette) ── */
-  --accent-hex: #e8552a; /* orange-red — primary interactive accent */
-  --accent-hover: #c43e18; /* darker orange on hover */
-  --secondary-hex: #2d4a3e; /* deep forest green — secondary accent */
-  --accent-green: #6b9e6b; /* sage green — live pulse, positive states */
-  --accent-mauve: #7d6b8a; /* dusty mauve — tags, badges, category pills */
+  /* ── Accents ── */
+  --accent-hex: #e8552a;
+  --accent-hover: #c43e18;
+  --secondary-hex: #2d4a3e;
+  --accent-green: #6b9e6b;
+  --accent-mauve: #7d6b8a;
 
-  /* ── Overlay tints ── */
-  --overlay-light: rgba(232, 224, 208, 0.8);
-  --card-tint: rgba(242, 237, 227, 0.7);
+  /* ── Overlays ── */
+  --overlay-dark: rgba(18, 14, 6, 0.85);
+  --overlay-light: rgba(214, 203, 184, 0.8);
+  --card-tint: rgba(42, 32, 20, 0.75);
 }

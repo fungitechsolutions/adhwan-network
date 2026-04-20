@@ -1,6 +1,4 @@
 "use client";
-// Dynamically imported — never SSR'd, kills the hydration mismatch entirely
-
 import dynamic from "next/dynamic";
 
 export const MapClientOnly = dynamic(
@@ -12,8 +10,11 @@ export const MapClientOnly = dynamic(
     ssr: false,
     loading: () => (
       <div
-        className="flex h-full w-full items-center justify-center"
-        style={{ background: "var(--background-alt)" }}
+        className="flex h-[380px] items-center justify-center border"
+        style={{
+          background: "var(--background-cream)",
+          borderColor: "var(--border-cream)",
+        }}
       >
         <p
           style={{
@@ -21,7 +22,7 @@ export const MapClientOnly = dynamic(
             fontSize: 10,
             letterSpacing: "0.3em",
             textTransform: "uppercase",
-            color: "var(--foreground-muted)",
+            color: "var(--foreground-dark-muted)",
           }}
         >
           Loading map…

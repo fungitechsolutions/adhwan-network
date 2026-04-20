@@ -50,29 +50,29 @@ export default function FounderSection() {
     <section
       id="founder"
       className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-12"
-      style={{ background: "var(--background-alt)" }}
+      style={{ background: "var(--background-cream-alt)" }}
     >
       {/* Top rule */}
       <div
         className="absolute left-0 right-0 top-0 h-px"
-        style={{ background: "var(--border)" }}
+        style={{ background: "var(--border-cream)" }}
       />
 
-      {/* Faint cyan glow — bottom left */}
+      {/* Faint orange glow — bottom left */}
       <div
         className="pointer-events-none absolute bottom-0 left-0 h-80 w-[480px]"
         style={{
           background:
-            "radial-gradient(ellipse at bottom left, color-mix(in srgb, var(--accent-hex) 10%, transparent) 0%, transparent 65%)",
+            "radial-gradient(ellipse at bottom left, color-mix(in srgb, var(--accent-hex) 7%, transparent) 0%, transparent 65%)",
         }}
       />
 
       {/* Subtle grid */}
       <div
-        className="absolute inset-0 opacity-[0.45]"
+        className="absolute inset-0 opacity-[0.25]"
         style={{
-          backgroundImage: `linear-gradient(var(--border) 1px, transparent 1px),
-            linear-gradient(90deg, var(--border) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(var(--border-cream) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border-cream) 1px, transparent 1px)`,
           backgroundSize: "80px 80px",
         }}
       />
@@ -102,11 +102,11 @@ export default function FounderSection() {
             variants={fadeUp}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="mb-10 border-b pb-8"
-            style={{ borderColor: "var(--border)" }}
+            style={{ borderColor: "var(--border-cream)" }}
           >
             <h2
               className={`${bebas.className} text-[clamp(3.5rem,8vw,6rem)] leading-none tracking-wide`}
-              style={{ color: "var(--foreground)" }}
+              style={{ color: "var(--foreground-dark)" }}
             >
               {founder.name}
             </h2>
@@ -117,19 +117,19 @@ export default function FounderSection() {
               />
               <p
                 className={`${ibmPlexMono.className} text-[11px] tracking-[0.2em] uppercase`}
-                style={{ color: "var(--foreground-muted)" }}
+                style={{ color: "var(--foreground-dark-muted)" }}
               >
                 {founder.title}
               </p>
               <span
                 className={`${ibmPlexMono.className} text-[11px] tracking-[0.2em]`}
-                style={{ color: "var(--border)" }}
+                style={{ color: "var(--border-cream)" }}
               >
                 /
               </span>
               <p
                 className={`${ibmPlexMono.className} text-[11px] tracking-[0.2em] uppercase`}
-                style={{ color: "var(--foreground-muted)" }}
+                style={{ color: "var(--foreground-dark-muted)" }}
               >
                 {founder.company}
               </p>
@@ -145,7 +145,7 @@ export default function FounderSection() {
           >
             <p
               className={`${instrumentSerif.className} text-[clamp(1.05rem,2.5vw,1.25rem)] italic leading-[1.65]`}
-              style={{ color: "var(--foreground)" }}
+              style={{ color: "var(--foreground-dark)" }}
             >
               &ldquo;{founder.quote}&rdquo;
             </p>
@@ -159,7 +159,7 @@ export default function FounderSection() {
                 variants={fadeUp}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className={`${instrumentSerif.className} text-[clamp(0.9rem,2vw,1rem)] leading-[1.8]`}
-                style={{ color: "var(--foreground-muted)" }}
+                style={{ color: "var(--foreground-dark-muted)" }}
               >
                 {para}
               </motion.p>
@@ -171,13 +171,13 @@ export default function FounderSection() {
             variants={fadeUp}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-2 gap-px sm:grid-cols-4"
-            style={{ background: "var(--border)" }}
+            style={{ background: "var(--border-cream)" }}
           >
             {founder.facts.map(({ value, label }) => (
               <div
                 key={label}
                 className="flex flex-col px-5 py-4"
-                style={{ background: "var(--background)" }}
+                style={{ background: "var(--card-cream)" }}
               >
                 <p
                   className={`${bebas.className} mb-1.5 text-[2rem] leading-none tracking-wide`}
@@ -187,7 +187,7 @@ export default function FounderSection() {
                 </p>
                 <p
                   className={`${ibmPlexMono.className} text-[9px] tracking-[0.2em] uppercase`}
-                  style={{ color: "var(--foreground-muted)" }}
+                  style={{ color: "var(--foreground-dark-muted)" }}
                 >
                   {label}
                 </p>

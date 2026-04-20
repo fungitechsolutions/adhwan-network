@@ -1,14 +1,5 @@
 "use client";
 
-// REFACTOR NOTES:
-// - Thumbnail now visible on all screen sizes (was hidden sm:block → always shown)
-// - intro[] field added — revealed via a side drawer on click
-// - Drawer slides in from the right using framer-motion AnimatePresence
-// - Drawer closes on backdrop click, Escape key, or its own close button
-// - darkThumbBg flag drives thumbnail background (unchanged logic)
-// - Accent bar on hover unchanged
-// - All colours from site-theme tokens
-
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -26,7 +17,6 @@ export function BandCard({ band, index, className }: BandCardProps) {
   const paddedIndex = String(index).padStart(2, "0");
   const [open, setOpen] = useState(false);
 
-  // Close on Escape
   useEffect(() => {
     if (!open) return;
     const handler = (e: KeyboardEvent) => {
@@ -36,7 +26,6 @@ export function BandCard({ band, index, className }: BandCardProps) {
     return () => window.removeEventListener("keydown", handler);
   }, [open]);
 
-  // Prevent body scroll while drawer is open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -48,7 +37,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
 
   return (
     <>
-      {/* ── Row ── */}
+      {/* ── Row — cream tier ── */}
       <article
         role="button"
         tabIndex={0}
@@ -62,10 +51,10 @@ export function BandCard({ band, index, className }: BandCardProps) {
           "focus-visible:ring-1 focus-visible:ring-[var(--accent-hex)]",
           className,
         )}
-        style={{ borderColor: "var(--border)" }}
+        style={{ borderColor: "var(--border-cream)" }}
         onMouseEnter={(e) =>
           ((e.currentTarget as HTMLElement).style.background =
-            "var(--background-alt)")
+            "var(--background-cream)")
         }
         onMouseLeave={(e) =>
           ((e.currentTarget as HTMLElement).style.background = "transparent")
@@ -74,22 +63,22 @@ export function BandCard({ band, index, className }: BandCardProps) {
         {/* Index */}
         <span
           className={`${ibmPlexMono.className} w-6 shrink-0 text-right text-[11px] tracking-[0.15em]`}
-          style={{ color: "var(--foreground-muted)" }}
+          style={{ color: "var(--foreground-dark-muted)" }}
           aria-hidden="true"
         >
           {paddedIndex}
         </span>
 
-        {/* Thumbnail — always visible now */}
+        {/* Thumbnail */}
         <div
           className="relative shrink-0 overflow-hidden"
           style={{
             width: 44,
             height: 44,
-            border: "1px solid var(--border)",
+            border: "1px solid var(--border-cream)",
             background: band.darkThumbBg
-              ? "var(--foreground)"
-              : "var(--background-alt)",
+              ? "var(--foreground-dark)"
+              : "var(--background-cream-alt)",
             padding: 5,
           }}
         >
@@ -106,7 +95,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
         <div className="min-w-0 flex-1">
           <h3
             className={`${bebas.className} text-[1.55rem] leading-none tracking-wide sm:text-[1.85rem]`}
-            style={{ color: "var(--foreground)" }}
+            style={{ color: "var(--foreground-dark)" }}
           >
             {band.name}
           </h3>
@@ -117,9 +106,9 @@ export function BandCard({ band, index, className }: BandCardProps) {
                   key={t}
                   className={`${ibmPlexMono.className} px-2 py-0.5 text-[9px] tracking-[0.2em] uppercase`}
                   style={{
-                    border: "1px solid var(--border)",
-                    color: "var(--foreground-muted)",
-                    background: "var(--background-alt)",
+                    border: "1px solid var(--border-cream)",
+                    color: "var(--foreground-dark-muted)",
+                    background: "var(--background-cream)",
                   }}
                 >
                   {t}
@@ -133,7 +122,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
         <div className="hidden w-64 shrink-0 lg:block">
           <p
             className={`${instrumentSerif.className} line-clamp-2 text-[13px] leading-[1.7]`}
-            style={{ color: "var(--foreground-muted)" }}
+            style={{ color: "var(--foreground-dark-muted)" }}
           >
             {band.bio}
           </p>
@@ -172,7 +161,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
         />
       </article>
 
-      {/* ── Drawer ── */}
+      {/* ── Drawer — intentionally stays DARK tier ── */}
       <AnimatePresence>
         {open && (
           <>
@@ -184,10 +173,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               className="fixed inset-0 z-40"
-              style={{
-                background:
-                  "color-mix(in srgb, var(--foreground) 40%, transparent)",
-              }}
+              style={{ background: "var(--overlay-dark)" }}
               onClick={close}
               aria-hidden="true"
             />
@@ -220,7 +206,6 @@ export function BandCard({ band, index, className }: BandCardProps) {
                 style={{ borderColor: "var(--border)" }}
               >
                 <div className="flex items-center gap-4">
-                  {/* Logo — larger in drawer */}
                   <div
                     className="relative shrink-0 overflow-hidden"
                     style={{
@@ -269,7 +254,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
                   </div>
                 </div>
 
-                {/* Close */}
+                {/* Close button */}
                 <button
                   onClick={close}
                   aria-label="Close panel"

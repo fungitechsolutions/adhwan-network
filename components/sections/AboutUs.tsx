@@ -6,8 +6,20 @@ import { bebas, instrumentSerif, ibmPlexMono } from "../../font";
 import { companyInfo } from "@/utils/company-info";
 
 /**
- * All colours reference CSS variables from site-theme.ts / globals.css.
- * To change the palette, edit site-theme.ts only.
+ * CREAM SECTION — tokens used:
+ *   bg:     var(--background-cream)
+ *   text:   var(--foreground-dark) / var(--foreground-dark-muted)
+ *   border: var(--border-cream)
+ *   stats:  var(--background-cream-alt) cells, var(--secondary-hex) numbers
+ *   accent: var(--accent-hex) orange — eyebrow, headline word, accent bar
+ *
+ * Changed from previous version:
+ *   var(--foreground)       → var(--foreground-dark)
+ *   var(--foreground-muted) → var(--foreground-dark-muted)
+ *   var(--border)           → var(--border-cream)
+ *   var(--background-alt)   → var(--background-cream-alt)  (stat cells)
+ *   var(--accent-green)     → var(--secondary-hex)  (partner callout border)
+ *   grid texture opacity    → 0.18 (border-cream is subtle, needs more opacity)
  */
 
 const stats = [
@@ -27,26 +39,27 @@ export function AboutUs() {
   return (
     <SectionWrapper
       id="about"
-      className="relative overflow-hidden py-24 sm:py-28 bg-[var(--background)]"
+      className="relative overflow-hidden py-24 sm:py-28"
+      style={{ background: "var(--background-cream)" }}
     >
-      {/* Subtle grid texture — darker lines on light bg */}
+      {/* Subtle grid texture */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        className="pointer-events-none absolute inset-0 opacity-[0.18]"
         style={{
-          backgroundImage: `linear-gradient(var(--border) 1px, transparent 1px),
-            linear-gradient(90deg, var(--border) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(var(--border-cream) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border-cream) 1px, transparent 1px)`,
           backgroundSize: "80px 80px",
         }}
       />
 
-      {/* Faint cyan glow — top right */}
+      {/* Faint orange glow — top right */}
       <div
         aria-hidden
         className="pointer-events-none absolute right-0 top-0 h-96 w-[500px]"
         style={{
           background:
-            "radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent-hex) 12%, transparent) 0%, transparent 65%)",
+            "radial-gradient(ellipse at top right, color-mix(in srgb, var(--accent-hex) 10%, transparent) 0%, transparent 65%)",
         }}
       />
 
@@ -61,15 +74,14 @@ export function AboutUs() {
           </p>
         </Reveal>
 
-        {/* ── Main layout: headline left / body right ── */}
+        {/* ── Main layout ── */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
-          {/* Left — display headline + word-mark */}
+          {/* Left — headline */}
           <Reveal>
             <div className="lg:sticky lg:top-28 lg:self-start">
-              {/* Large headline */}
               <h2
                 className={`${bebas.className} text-[clamp(3.5rem,7vw,6rem)] leading-[0.88] tracking-wide`}
-                style={{ color: "var(--foreground)" }}
+                style={{ color: "var(--foreground-dark)" }}
               >
                 The
                 <br />
@@ -81,7 +93,7 @@ export function AboutUs() {
               {/* Divider + Sanskrit note */}
               <div
                 className="mt-7 flex items-center gap-4 border-t pt-6"
-                style={{ borderColor: "var(--border)" }}
+                style={{ borderColor: "var(--border-cream)" }}
               >
                 <div
                   className="h-px w-6 shrink-0"
@@ -89,7 +101,7 @@ export function AboutUs() {
                 />
                 <p
                   className={`${ibmPlexMono.className} text-[10px] tracking-[0.18em] uppercase`}
-                  style={{ color: "var(--foreground-muted)" }}
+                  style={{ color: "var(--foreground-dark-muted)" }}
                 >
                   Adhwan — &ldquo;Journey&rdquo; in Sanskrit
                 </p>
@@ -108,14 +120,14 @@ export function AboutUs() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   className="mt-0.5 shrink-0"
-                  style={{ color: "var(--foreground-muted)" }}
+                  style={{ color: "var(--foreground-dark-muted)" }}
                 >
                   <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5Z" />
                   <circle cx="8" cy="6" r="1.5" />
                 </svg>
                 <div
                   className={`${ibmPlexMono.className} text-[10px] tracking-[0.12em] leading-relaxed`}
-                  style={{ color: "var(--foreground-muted)" }}
+                  style={{ color: "var(--foreground-dark-muted)" }}
                 >
                   <span className="whitespace-nowrap">
                     {companyInfo.addressLine1},
@@ -136,7 +148,7 @@ export function AboutUs() {
                 <Reveal key={i} delay={i * 0.06}>
                   <p
                     className={`${instrumentSerif.className} text-[15px] sm:text-[16px] leading-[1.78]`}
-                    style={{ color: "var(--foreground-muted)" }}
+                    style={{ color: "var(--foreground-dark-muted)" }}
                   >
                     {para}
                   </p>
@@ -148,7 +160,7 @@ export function AboutUs() {
             <Reveal delay={0.18}>
               <div
                 className="flex items-start gap-4 border-l-2 pl-5"
-                style={{ borderColor: "var(--accent-green)" }}
+                style={{ borderColor: "var(--secondary-hex)" }}
               >
                 <svg
                   aria-hidden="true"
@@ -168,13 +180,13 @@ export function AboutUs() {
                 <div>
                   <p
                     className={`${ibmPlexMono.className} text-[10px] tracking-[0.2em] uppercase mb-1`}
-                    style={{ color: "var(--foreground-muted)" }}
+                    style={{ color: "var(--foreground-dark-muted)" }}
                   >
                     Official Partners
                   </p>
                   <p
                     className={`${instrumentSerif.className} text-[14px] leading-snug`}
-                    style={{ color: "var(--foreground)" }}
+                    style={{ color: "var(--foreground-dark)" }}
                   >
                     Aafno Tickets · Butwal Sub-Metropolitan City · Lumbini
                     Province Tourism Council
@@ -190,16 +202,15 @@ export function AboutUs() {
           <div
             className="mt-14 grid grid-cols-2 gap-px sm:grid-cols-4 border-t pt-px"
             style={{
-              background:
-                "var(--border)" /* gap-px lines use this as the "grid colour" */,
-              borderColor: "var(--border)",
+              background: "var(--border-cream)" /* gap-px hairlines */,
+              borderColor: "var(--border-cream)",
             }}
           >
             {stats.map(({ value, label }) => (
               <div
                 key={label}
                 className="flex flex-col px-6 py-6"
-                style={{ background: "var(--background-alt)" }}
+                style={{ background: "var(--background-cream-alt)" }}
               >
                 <p
                   className={`${bebas.className} text-[2.4rem] leading-none tracking-wide mb-1.5`}
@@ -209,7 +220,7 @@ export function AboutUs() {
                 </p>
                 <p
                   className={`${ibmPlexMono.className} text-[9px] tracking-[0.22em] uppercase`}
-                  style={{ color: "var(--foreground-muted)" }}
+                  style={{ color: "var(--foreground-dark-muted)" }}
                 >
                   {label}
                 </p>

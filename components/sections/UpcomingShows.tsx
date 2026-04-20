@@ -80,7 +80,7 @@ const shows: Show[] = [
   },
 ];
 
-// "coming-soon" uses secondary-hex (blue) — cyan is primary accent for on-sale
+// "coming-soon" uses secondary-hex (green) — orange is primary accent for on-sale
 const statusConfig: Record<
   ShowStatus,
   { label: string; dotColor: string; labelColor: string }
@@ -97,8 +97,8 @@ const statusConfig: Record<
   },
   completed: {
     label: "Completed",
-    dotColor: "var(--border)",
-    labelColor: "var(--foreground-muted)",
+    dotColor: "var(--border-cream)",
+    labelColor: "var(--foreground-dark-muted)",
   },
 };
 
@@ -144,11 +144,11 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="relative group"
     >
-      {/* Row separator */}
+      {/* Row separator — cream border */}
       {index !== 0 && (
         <div
           className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: "var(--border)" }}
+          style={{ background: "var(--border-cream)" }}
         />
       )}
 
@@ -164,12 +164,12 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
         className={`
           flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8
           px-6 py-6 sm:py-5 transition-colors duration-200
-          ${!isCompleted ? "hover:bg-[var(--background-alt)]" : ""}
+          ${!isCompleted ? "hover:bg-[var(--background-cream-alt)]" : ""}
           ${isOnSale ? "pl-8" : ""}
         `}
         style={{
           filter: isCompleted ? "grayscale(0.4)" : "none",
-          opacity: isCompleted ? 0.5 : 1,
+          opacity: isCompleted ? 0.55 : 1,
         }}
       >
         {/* Date column */}
@@ -178,17 +178,17 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
             className={`${bebas.className} text-[2.2rem] sm:text-[2.6rem] leading-none tracking-wide`}
             style={{
               color: isCompleted
-                ? "var(--foreground-muted)"
+                ? "var(--foreground-dark-muted)"
                 : isOnSale
                   ? "var(--accent-hex)"
-                  : "var(--foreground)",
+                  : "var(--foreground-dark)",
             }}
           >
             {show.dateDisplay}
           </p>
           <p
             className={`${ibmPlexMono.className} text-[9px] tracking-[0.2em] mt-0.5`}
-            style={{ color: "var(--foreground-muted)" }}
+            style={{ color: "var(--foreground-dark-muted)" }}
           >
             {show.dateSub}
           </p>
@@ -210,7 +210,7 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
           {/* Title */}
           <h3
             className={`${instrumentSerif.className} text-[18px] sm:text-[20px] leading-snug mb-1`}
-            style={{ color: "var(--foreground)" }}
+            style={{ color: "var(--foreground-dark)" }}
           >
             {show.title}
           </h3>
@@ -218,12 +218,12 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
           {/* Location + detail */}
           <p
             className={`${ibmPlexMono.className} text-[10px] tracking-widest`}
-            style={{ color: "var(--foreground-muted)" }}
+            style={{ color: "var(--foreground-dark-muted)" }}
           >
             {show.location}
             {show.detail && (
               <>
-                <span className="mx-2" style={{ color: "var(--border)" }}>
+                <span className="mx-2" style={{ color: "var(--border-cream)" }}>
                   |
                 </span>
                 {show.detail}
@@ -237,7 +237,7 @@ function ShowRow({ show, index }: { show: Show; index: number }) {
           {show.ctaType === "none" && (
             <div
               className={`${ibmPlexMono.className} flex items-center gap-2 text-[9px] tracking-[0.2em] uppercase`}
-              style={{ color: "var(--foreground-muted)" }}
+              style={{ color: "var(--foreground-dark-muted)" }}
             >
               <svg
                 width="11"
@@ -281,20 +281,20 @@ export default function UpcomingShows() {
       <section
         id="upcoming-shows"
         className="relative py-24 px-4 sm:px-6 lg:px-12 overflow-hidden"
-        style={{ background: "var(--background)" }}
+        style={{ background: "var(--background-cream)" }}
       >
-        {/* Top rule */}
+        {/* Top rule — cream border */}
         <div
           className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: "var(--border)" }}
+          style={{ background: "var(--border-cream)" }}
         />
 
-        {/* Faint blue glow — top right */}
+        {/* Faint green glow — top right */}
         <div
           className="absolute top-0 right-0 w-[500px] h-96 pointer-events-none"
           style={{
             background:
-              "radial-gradient(ellipse at top right, color-mix(in srgb, var(--secondary-hex) 8%, transparent) 0%, transparent 65%)",
+              "radial-gradient(ellipse at top right, color-mix(in srgb, var(--secondary-hex) 6%, transparent) 0%, transparent 65%)",
           }}
         />
 
@@ -311,7 +311,7 @@ export default function UpcomingShows() {
               variants={fadeUp}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className={`${ibmPlexMono.className} text-[10px] tracking-[0.3em] uppercase mb-3`}
-              style={{ color: "var(--secondary-hex)" }}
+              style={{ color: "var(--accent-hex)" }}
             >
               Live In
             </motion.p>
@@ -323,17 +323,17 @@ export default function UpcomingShows() {
             >
               <h2
                 className={`${bebas.className} text-[clamp(2.8rem,6vw,4.5rem)] leading-none tracking-wide`}
-                style={{ color: "var(--foreground)" }}
+                style={{ color: "var(--foreground-dark)" }}
               >
                 Upcoming Shows
               </h2>
               <div
                 className="mb-2 h-px flex-1 max-w-[100px]"
-                style={{ background: "var(--border)" }}
+                style={{ background: "var(--border-cream)" }}
               />
               <p
                 className={`${ibmPlexMono.className} mb-2 text-[10px] tracking-[0.2em] uppercase shrink-0`}
-                style={{ color: "var(--foreground-muted)" }}
+                style={{ color: "var(--foreground-dark-muted)" }}
               >
                 {upcoming.length} Upcoming · {past.length} Past
               </p>
@@ -347,30 +347,30 @@ export default function UpcomingShows() {
             animate={listInView ? "visible" : "hidden"}
             variants={stagger}
             className="border"
-            style={{ borderColor: "var(--border)" }}
+            style={{ borderColor: "var(--border-cream)" }}
           >
             {upcoming.map((show, i) => (
               <ShowRow key={show.id} show={show} index={i} />
             ))}
 
-            {/* Past events divider */}
+            {/* Past events divider — cream-alt strip */}
             <div
               className="flex items-center gap-4 px-6 py-3"
-              style={{ background: "var(--background-alt)" }}
+              style={{ background: "var(--background-cream-alt)" }}
             >
               <div
                 className="h-px flex-1"
-                style={{ background: "var(--border)" }}
+                style={{ background: "var(--border-cream)" }}
               />
               <p
                 className={`${ibmPlexMono.className} text-[9px] tracking-[0.25em] uppercase`}
-                style={{ color: "var(--foreground-muted)" }}
+                style={{ color: "var(--foreground-dark-muted)" }}
               >
                 Past Events
               </p>
               <div
                 className="h-px flex-1"
-                style={{ background: "var(--border)" }}
+                style={{ background: "var(--border-cream)" }}
               />
             </div>
 
@@ -390,7 +390,7 @@ export default function UpcomingShows() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.3 }}
             className={`${ibmPlexMono.className} text-[10px] tracking-[0.15em] mt-6 text-center`}
-            style={{ color: "var(--foreground-muted)" }}
+            style={{ color: "var(--foreground-dark-muted)" }}
           >
             More shows to be announced — follow @adhwannetwork for updates
           </motion.p>

@@ -1,106 +1,130 @@
 /**
  * site-theme.ts
  * ─────────────────────────────────────────────────────────────────
- * Single source of truth for the Adhwan Network colour palette.
+ * Adhwan Network — Heavy theme
  *
- * Palette sourced from: Event Exploration poster (uploaded Apr 2026)
- *  — bold orange-red, warm cream, forest green, sage, dusty mauve
+ * Strategy: triadic contrast — three tiers of weight
+ *   Tier 1 (dark):  #120E06 / #1E1810  — hero, navbar, timeline, footer
+ *   Tier 2 (cream): #D6CBB8 / #C9BBA5  — about, shows, artists (client image)
+ *   Tier 3 (accents): orange, forest green, sage, mauve
  *
- * HOW TO USE
- *  • Tailwind / inline styles  → import the `theme` object
- *  • CSS custom properties     → call injectTheme() once in your
- *                                root layout (or _app.tsx), which
- *                                writes all tokens to :root so every
- *                                component can reference var(--token).
+ * Sections alternate dark ↔ cream so every section feels distinct
+ * and the page has real visual weight rather than one flat mid-tone.
  *
  * HOW TO CHANGE THE THEME
- *  Edit the values below — everything else picks up the change
- *  automatically.  No need to touch individual components.
+ *  Edit values below — components reference CSS vars, nothing else
+ *  needs touching.
  * ─────────────────────────────────────────────────────────────────
  */
 
-// ── Logo brand colours ────────────────────────────────────────────
+// ── Brand / accent colours (from client palette image) ────────────
 export const brand = {
   orange: "#E8552A", // dominant accent — bold, energetic
   green: "#2D4A3E", // deep forest green — depth, trust
-  sage: "#6B9E6B", // medium sage — secondary highlights
-  mauve: "#7D6B8A", // dusty mauve/purple — creative contrast
-  grey: "#A8A89A", // warm grey — neutral / muted UI
+  sage: "#6B9E6B", // medium sage — live pulse, positive states
+  mauve: "#7D6B8A", // dusty mauve — tags, badges, category pills
+  cream: "#D6CBB8", // warm cream — light section base
 } as const;
 
 // ── Semantic colour tokens ────────────────────────────────────────
 export const theme = {
-  // Surfaces
-  background: "#E8E0D0", // warm cream — poster's main canvas
-  backgroundAlt: "#DDD6C4", // slightly deeper for cards / strips
-  card: "#F2EDE3", // soft warm white for card surfaces
+  // Dark tier (Tier 1) — heavy sections: hero, navbar, timeline, footer
+  backgroundDark: "#120E06",
+  backgroundDarkAlt: "#1E1810",
+  cardDark: "#2A2014",
 
-  // Text
-  foreground: "#1A1A1A", // near-black for headlines (poster ink)
-  foregroundMuted: "#5A5248", // warm mid-tone for body copy
+  // Cream tier (Tier 2) — editorial sections: about, shows, artists
+  backgroundCream: "#D6CBB8",
+  backgroundCreamAlt: "#C9BBA5",
+  cardCream: "#E8DFD0",
 
-  // Borders & dividers
-  border: "#C8C0B0", // muted warm taupe
+  // Text on dark backgrounds
+  foregroundLight: "#F0EAD8",
+  foregroundLightMuted: "#A89878",
 
-  // Accents — pulled from poster palette
-  accent: brand.orange, // primary interactive accent
-  accentHover: "#C43E18", // darker orange on hover
-  accentGreen: brand.sage, // positive states, live pulse
-  accentBlue: brand.green, // deep green — secondary links / depth
-  accentMauve: brand.mauve, // creative / tag highlights
+  // Text on cream backgrounds
+  foregroundDark: "#1A1208",
+  foregroundDarkMuted: "#5A5248",
 
-  // Overlay / blur tints
-  overlayLight: "rgba(232,224,208,0.80)",
-  cardTint: "rgba(242,237,227,0.70)",
+  // Borders
+  borderDark: "#2E2820",
+  borderCream: "#C0B4A0",
+
+  // Accents
+  accent: brand.orange,
+  accentHover: "#C43E18",
+  accentGreen: brand.sage,
+  secondary: brand.green,
+  accentMauve: brand.mauve,
+
+  // Overlays
+  overlayDark: "rgba(18,14,6,0.85)",
+  overlayLight: "rgba(214,203,184,0.80)",
+  cardTintDark: "rgba(42,32,20,0.75)",
 } as const;
 
 // ── CSS variable map ──────────────────────────────────────────────
+//
+// COMPONENT TOKEN GUIDE
+// ─────────────────────
+// Dark sections  → bg: var(--background) / var(--background-alt)
+//                  text: var(--foreground) / var(--foreground-muted)
+//                  border: var(--border)
+//
+// Cream sections → bg: var(--background-cream) / var(--background-cream-alt)
+//                  text: var(--foreground-dark) / var(--foreground-dark-muted)
+//                  border: var(--border-cream)
+//
+// Accents (universal):
+//   var(--accent-hex)    orange  — CTAs, eyebrows, active states
+//   var(--secondary-hex) green   — stat numbers, secondary links
+//   var(--accent-green)  sage    — live pulse dot only
+//   var(--accent-mauve)  mauve   — tags, badges
+//
 export const cssVars: Record<string, string> = {
-  // core
-  background: theme.background,
-  "background-alt": theme.backgroundAlt,
-  card: theme.card,
-  foreground: theme.foreground,
-  "foreground-muted": theme.foregroundMuted,
-  border: theme.border,
+  // Dark tier
+  background: theme.backgroundDark,
+  "background-alt": theme.backgroundDarkAlt,
+  card: theme.cardDark,
 
-  // accents
+  // Cream tier
+  "background-cream": theme.backgroundCream,
+  "background-cream-alt": theme.backgroundCreamAlt,
+  "card-cream": theme.cardCream,
+
+  // Text — dark sections
+  foreground: theme.foregroundLight,
+  "foreground-muted": theme.foregroundLightMuted,
+
+  // Text — cream sections
+  "foreground-dark": theme.foregroundDark,
+  "foreground-dark-muted": theme.foregroundDarkMuted,
+
+  // Borders
+  border: theme.borderDark,
+  "border-cream": theme.borderCream,
+
+  // Accents
   "accent-hex": theme.accent,
   "accent-hover": theme.accentHover,
-  "secondary-hex": theme.accentBlue,
+  "secondary-hex": theme.secondary,
   "accent-green": theme.accentGreen,
   "accent-mauve": theme.accentMauve,
 
-  // alias tokens components reference today
+  // Overlays
+  "overlay-dark": theme.overlayDark,
   "overlay-light": theme.overlayLight,
-  "card-tint": theme.cardTint,
+  "card-tint": theme.cardTintDark,
 };
 
-/**
- * injectTheme()
- * Call once in your root layout / _app.tsx:
- *
- *   import { injectTheme } from "@/constants/site-theme";
- *   injectTheme();            // or call inside a useEffect
- *
- * Writes every token in cssVars to document.documentElement as
- * a CSS custom property, e.g. --accent-hex: #E8552A
- */
 export function injectTheme(): void {
-  if (typeof document === "undefined") return; // SSR guard
+  if (typeof document === "undefined") return;
   const root = document.documentElement;
   Object.entries(cssVars).forEach(([key, value]) => {
     root.style.setProperty(`--${key}`, value);
   });
 }
 
-/**
- * getCssVarBlock()
- * Returns a plain string of CSS custom-property declarations
- * you can paste into globals.css inside :root { … }
- *
- * Usage:  console.log(getCssVarBlock())
- */
 export function getCssVarBlock(): string {
   return (
     ":root {\n" +

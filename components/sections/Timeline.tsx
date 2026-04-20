@@ -139,13 +139,13 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
           </span>
           <span
             className={`${ibmPlexMono.className} text-[11px] tracking-widest uppercase`}
-            style={{ color: "var(--border)" }}
+            style={{ color: "var(--border-cream)" }}
           >
             —
           </span>
           <span
             className={`${ibmPlexMono.className} text-[11px] tracking-[0.15em] uppercase`}
-            style={{ color: "var(--foreground-muted)" }}
+            style={{ color: "var(--foreground-dark-muted)" }}
           >
             {event.year}
           </span>
@@ -154,7 +154,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
         {/* Title */}
         <h2
           className={`${bebas.className} text-[clamp(3rem,7vw,5.5rem)] leading-[0.9] tracking-wide mb-4`}
-          style={{ color: "var(--foreground)" }}
+          style={{ color: "var(--foreground-dark)" }}
         >
           {event.title}
         </h2>
@@ -165,9 +165,9 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
           style={{
             color: "var(--accent-hex)",
             borderColor:
-              "color-mix(in srgb, var(--accent-green) 35%, transparent)",
+              "color-mix(in srgb, var(--secondary-hex) 30%, transparent)",
             background:
-              "color-mix(in srgb, var(--accent-green) 8%, transparent)",
+              "color-mix(in srgb, var(--secondary-hex) 8%, transparent)",
           }}
         >
           <span>{event.badgeIcon}</span>
@@ -177,7 +177,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
         {/* Meta row */}
         <div
           className="grid grid-cols-2 sm:grid-cols-3 gap-px mb-8"
-          style={{ background: "var(--border)" }} /* gap-px lines */
+          style={{ background: "var(--border-cream)" }}
         >
           {[
             { label: "Date", value: event.date, mono: true },
@@ -187,11 +187,11 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
             <div
               key={label}
               className="px-4 py-4"
-              style={{ background: "var(--background)" }}
+              style={{ background: "var(--background-cream)" }}
             >
               <p
                 className={`${ibmPlexMono.className} text-[10px] tracking-[0.2em] uppercase mb-2`}
-                style={{ color: "var(--foreground-muted)" }}
+                style={{ color: "var(--foreground-dark-muted)" }}
               >
                 {label}
               </p>
@@ -203,7 +203,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
                   {value}
                   <span
                     className={`${ibmPlexMono.className} text-[10px] tracking-widest ml-1`}
-                    style={{ color: "var(--foreground-muted)" }}
+                    style={{ color: "var(--foreground-dark-muted)" }}
                   >
                     Total Attendees
                   </span>
@@ -212,7 +212,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
                 <p
                   className={`${mono ? ibmPlexMono.className : instrumentSerif.className} ${mono ? "text-[13px]" : "text-[14px] italic"} leading-snug`}
                   style={{
-                    color: "var(--foreground)",
+                    color: "var(--foreground-dark)",
                     whiteSpace: "pre-line",
                   }}
                 >
@@ -231,7 +231,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
               variants={fadeUp}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className={`${instrumentSerif.className} text-[15px] sm:text-[16px] leading-relaxed`}
-              style={{ color: "var(--foreground-muted)" }}
+              style={{ color: "var(--foreground-dark-muted)" }}
               dangerouslySetInnerHTML={{ __html: para }}
             />
           ))}
@@ -241,7 +241,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
         <div>
           <p
             className={`${ibmPlexMono.className} text-[10px] tracking-[0.25em] uppercase mb-4`}
-            style={{ color: "var(--foreground-muted)" }}
+            style={{ color: "var(--foreground-dark-muted)" }}
           >
             {event.lineupLabel}
           </p>
@@ -253,8 +253,8 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
                 className="flex items-center gap-4 px-4 py-3 transition-colors duration-200"
                 style={{
                   background: artist.isHeadline
-                    ? "color-mix(in srgb, var(--accent-green) 8%, transparent)"
-                    : "var(--background-alt)",
+                    ? "color-mix(in srgb, var(--secondary-hex) 8%, transparent)"
+                    : "var(--background-cream-alt)",
                   borderLeft: artist.isHeadline
                     ? "2px solid var(--accent-hex)"
                     : "2px solid transparent",
@@ -265,7 +265,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
                   style={{
                     color: artist.isHeadline
                       ? "var(--accent-hex)"
-                      : "var(--foreground-muted)",
+                      : "var(--foreground-dark-muted)",
                   }}
                 >
                   {artist.number}
@@ -273,18 +273,14 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
                 <div className="flex-1 min-w-0">
                   <span
                     className={`${instrumentSerif.className} text-[15px]`}
-                    style={{
-                      color: artist.isHeadline
-                        ? "var(--foreground)"
-                        : "var(--foreground)",
-                    }}
+                    style={{ color: "var(--foreground-dark)" }}
                   >
                     {artist.name}
                   </span>
                   {artist.note && (
                     <span
                       className={`${ibmPlexMono.className} text-[10px] ml-2`}
-                      style={{ color: "var(--accent-green)" }}
+                      style={{ color: "var(--secondary-hex)" }}
                     >
                       · {artist.note}
                     </span>
@@ -292,7 +288,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
                 </div>
                 <span
                   className={`${ibmPlexMono.className} text-[11px] text-right shrink-0`}
-                  style={{ color: "var(--foreground-muted)" }}
+                  style={{ color: "var(--foreground-dark-muted)" }}
                 >
                   {artist.genre}
                 </span>
@@ -307,9 +303,9 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className={`${instrumentSerif.className} mt-8 text-[17px] italic leading-relaxed pl-4`}
               style={{
-                color: "var(--foreground-muted)",
+                color: "var(--foreground-dark-muted)",
                 borderLeft:
-                  "2px solid color-mix(in srgb, var(--accent-green) 40%, transparent)",
+                  "2px solid color-mix(in srgb, var(--secondary-hex) 35%, transparent)",
               }}
             >
               &ldquo;{event.quote}&rdquo;
@@ -357,7 +353,7 @@ function EventBlock({ event, index }: { event: TimelineEvent; index: number }) {
         <div className="pt-1">
           <p
             className={`${bebas.className} text-[clamp(4rem,6vw,7rem)] leading-none tracking-wide select-none`}
-            style={{ color: "var(--border)" }} /* very faint on light bg */
+            style={{ color: "var(--border-cream)" }}
           >
             {event.year}
           </p>
@@ -374,19 +370,19 @@ export default function Timeline() {
   return (
     <section
       className="relative min-h-screen py-24 px-4 sm:px-6 lg:px-12 overflow-hidden"
-      style={{ background: "var(--background-alt)" }}
+      style={{ background: "var(--background-cream-alt)" }}
     >
       {/* Subtle grid background */}
       <div
-        className="absolute inset-0 opacity-[0.5]"
+        className="absolute inset-0 opacity-[0.18]"
         style={{
-          backgroundImage: `linear-gradient(var(--border) 1px, transparent 1px),
-            linear-gradient(90deg, var(--border) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(var(--border-cream) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border-cream) 1px, transparent 1px)`,
           backgroundSize: "80px 80px",
         }}
       />
 
-      {/* Cyan glow — top centre */}
+      {/* Orange glow — top centre */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-72 pointer-events-none"
         style={{
@@ -419,13 +415,13 @@ export default function Timeline() {
           >
             <h1
               className={`${bebas.className} text-[clamp(2.5rem,6vw,4rem)] leading-none tracking-wide`}
-              style={{ color: "var(--foreground)" }}
+              style={{ color: "var(--foreground-dark)" }}
             >
               Our History
             </h1>
             <div
               className="mb-2 h-px flex-1 max-w-[120px]"
-              style={{ background: "var(--border)" }}
+              style={{ background: "var(--border-cream)" }}
             />
           </motion.div>
         </motion.div>
@@ -437,7 +433,7 @@ export default function Timeline() {
             className="lg:hidden absolute left-0 top-0 bottom-0 w-px"
             style={{
               background:
-                "color-mix(in srgb, var(--accent-green) 20%, transparent)",
+                "color-mix(in srgb, var(--accent-hex) 20%, transparent)",
             }}
           />
           {events.map((event, i) => (
@@ -452,12 +448,12 @@ export default function Timeline() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="mt-4 pt-12 border-t flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6"
-          style={{ borderColor: "var(--border)" }}
+          style={{ borderColor: "var(--border-cream)" }}
         >
           <div>
             <p
               className={`${ibmPlexMono.className} text-[10px] tracking-[0.25em] uppercase mb-1`}
-              style={{ color: "var(--foreground-muted)" }}
+              style={{ color: "var(--foreground-dark-muted)" }}
             >
               Combined Attendance
             </p>
@@ -471,13 +467,13 @@ export default function Timeline() {
           <div className="text-right">
             <p
               className={`${ibmPlexMono.className} text-[11px] tracking-[0.2em] uppercase`}
-              style={{ color: "var(--foreground-muted)" }}
+              style={{ color: "var(--foreground-dark-muted)" }}
             >
               Two festivals.
             </p>
             <p
               className={`${instrumentSerif.className} text-[15px] italic`}
-              style={{ color: "var(--foreground-muted)" }}
+              style={{ color: "var(--foreground-dark-muted)" }}
             >
               This is only the beginning.
             </p>
