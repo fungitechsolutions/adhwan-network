@@ -1,20 +1,10 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import { bebas, instrumentSerif, ibmPlexMono } from "../../font";
-
-/**
- * All colours reference CSS variables from site-theme.ts / globals.css.
- * To change the palette, edit site-theme.ts only.
- *
- * Key substitutions:
- *  #0a0a0a                    → var(--background)
- *  rgba(255,255,255,0.x)      → var(--foreground) / var(--foreground-muted) / var(--border)
- *  var(--tertiary-hex)        → var(--secondary-hex)  (cyan covers "coming soon"; blue for headers)
- *  rgba(255,255,255,0.07)     → var(--border)
- *  hover:bg-white/2           → hover:bg-[var(--background-alt)]
- */
+import { motion } from "motion/react";
+import { easeOutExpo } from "@/lib/motion";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { companyInfo } from "@/utils/company-info";
 
 type ShowStatus = "on-sale" | "coming-soon" | "completed";
 
@@ -26,7 +16,6 @@ interface Show {
   title: string;
   location: string;
   detail?: string;
-  ctaType: "book" | "notify" | "none";
 }
 
 const shows: Show[] = [
@@ -38,7 +27,6 @@ const shows: Show[] = [
     title: "Rewind Fest — The Sequel",
     location: "Kailash Path, Butwal-14, Rupandehi",
     detail: "Baisakh 5–6, 2083 B.S.",
-    ctaType: "book",
   },
   {
     id: "pokhara-chapter",
@@ -47,7 +35,6 @@ const shows: Show[] = [
     dateSub: "LATE 2026",
     title: "Adhwan Live — Pokhara Chapter",
     location: "Pokhara Metropolitan City, Gandaki Province",
-    ctaType: "notify",
   },
   {
     id: "heritage-live",
@@ -56,7 +43,6 @@ const shows: Show[] = [
     dateSub: "2026",
     title: "Heritage Live — Lumbini Zone",
     location: "Lumbini UNESCO Heritage Grounds, Rupandehi",
-    ctaType: "notify",
   },
   {
     id: "rewind-v1",
@@ -66,7 +52,6 @@ const shows: Show[] = [
     title: "Rewind Fest — Vol. 1",
     location: "Butwal, Rupandehi",
     detail: "2400+ Attendees · The Edge — 25th Anniversary",
-    ctaType: "none",
   },
   {
     id: "chill-music-fest",
@@ -76,326 +61,143 @@ const shows: Show[] = [
     title: "Chill Music Fest — Inaugural Edition",
     location: "Butwal, Rupandehi",
     detail: "2700+ Attendees · Kumar Saga, Axix, Chakra, Amadhyam",
-    ctaType: "none",
   },
 ];
 
-// "coming-soon" uses secondary-hex (green) — orange is primary accent for on-sale
-const statusConfig: Record<
-  ShowStatus,
-  { label: string; dotColor: string; labelColor: string }
-> = {
-  "on-sale": {
-    label: "On Sale Now",
-    dotColor: "var(--accent-hex)",
-    labelColor: "var(--accent-hex)",
-  },
-  "coming-soon": {
-    label: "Coming Soon",
-    dotColor: "var(--secondary-hex)",
-    labelColor: "var(--secondary-hex)",
-  },
-  completed: {
-    label: "Completed",
-    dotColor: "var(--border-cream)",
-    labelColor: "var(--foreground-dark-muted)",
-  },
+const statusLabel: Record<ShowStatus, string> = {
+  "on-sale": "On sale",
+  "coming-soon": "Coming soon",
+  completed: "Completed",
 };
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
-
-const stagger = {
-  visible: { transition: { staggerChildren: 0.07 } },
-};
-
-function StatusDot({ status }: { status: ShowStatus }) {
-  const cfg = statusConfig[status];
-  return (
-    <span className="relative inline-flex items-center justify-center w-4 h-4 shrink-0">
-      <span
-        className="absolute inline-flex w-full h-full rounded-full opacity-0"
-        style={{
-          background: cfg.dotColor,
-          animation:
-            status !== "completed"
-              ? "ping 2s cubic-bezier(0,0,0.2,1) infinite"
-              : "none",
-        }}
-      />
-      <span
-        className="relative inline-flex w-2 h-2 rounded-full"
-        style={{ background: cfg.dotColor }}
-      />
-    </span>
-  );
-}
-
-function ShowRow({ show, index }: { show: Show; index: number }) {
-  const isCompleted = show.status === "completed";
-  const isOnSale = show.status === "on-sale";
-  const cfg = statusConfig[show.status];
-
-  return (
-    <motion.div
-      variants={fadeUp}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-      className="relative group"
-    >
-      {/* Row separator — cream border */}
-      {index !== 0 && (
-        <div
-          className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: "var(--border-cream)" }}
-        />
-      )}
-
-      {/* On-sale left accent bar */}
-      {isOnSale && (
-        <div
-          className="absolute left-0 top-0 bottom-0 w-0.5"
-          style={{ background: "var(--accent-hex)" }}
-        />
-      )}
-
-      <div
-        className={`
-          flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8
-          px-6 py-6 sm:py-5 transition-colors duration-200
-          ${!isCompleted ? "hover:bg-[var(--background-cream-alt)]" : ""}
-          ${isOnSale ? "pl-8" : ""}
-        `}
-        style={{
-          filter: isCompleted ? "grayscale(0.4)" : "none",
-          opacity: isCompleted ? 0.55 : 1,
-        }}
-      >
-        {/* Date column */}
-        <div className="shrink-0 w-20 sm:w-24">
-          <p
-            className={`${bebas.className} text-[2.2rem] sm:text-[2.6rem] leading-none tracking-wide`}
-            style={{
-              color: isCompleted
-                ? "var(--foreground-dark-muted)"
-                : isOnSale
-                  ? "var(--accent-hex)"
-                  : "var(--foreground-dark)",
-            }}
-          >
-            {show.dateDisplay}
-          </p>
-          <p
-            className={`${ibmPlexMono.className} text-[9px] tracking-[0.2em] mt-0.5`}
-            style={{ color: "var(--foreground-dark-muted)" }}
-          >
-            {show.dateSub}
-          </p>
-        </div>
-
-        {/* Main info */}
-        <div className="flex-1 min-w-0">
-          {/* Status pill */}
-          <div className="flex items-center gap-2 mb-2">
-            <StatusDot status={show.status} />
-            <span
-              className={`${ibmPlexMono.className} text-[9px] tracking-[0.22em] uppercase`}
-              style={{ color: cfg.labelColor }}
-            >
-              {cfg.label}
-            </span>
-          </div>
-
-          {/* Title */}
-          <h3
-            className={`${instrumentSerif.className} text-[18px] sm:text-[20px] leading-snug mb-1`}
-            style={{ color: "var(--foreground-dark)" }}
-          >
-            {show.title}
-          </h3>
-
-          {/* Location + detail */}
-          <p
-            className={`${ibmPlexMono.className} text-[10px] tracking-widest`}
-            style={{ color: "var(--foreground-dark-muted)" }}
-          >
-            {show.location}
-            {show.detail && (
-              <>
-                <span className="mx-2" style={{ color: "var(--border-cream)" }}>
-                  |
-                </span>
-                {show.detail}
-              </>
-            )}
-          </p>
-        </div>
-
-        {/* CTA column */}
-        <div className="shrink-0">
-          {show.ctaType === "none" && (
-            <div
-              className={`${ibmPlexMono.className} flex items-center gap-2 text-[9px] tracking-[0.2em] uppercase`}
-              style={{ color: "var(--foreground-dark-muted)" }}
-            >
-              <svg
-                width="11"
-                height="11"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M2 8l4 4 8-8" />
-              </svg>
-              Completed
-            </div>
-          )}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function UpcomingShows() {
-  const headerRef = useRef<HTMLDivElement>(null);
-  const headerInView = useInView(headerRef, { once: true });
-  const listRef = useRef<HTMLDivElement>(null);
-  const listInView = useInView(listRef, { once: true, margin: "-60px" });
-
-  const upcoming = shows.filter((s) => s.status !== "completed");
-  const past = shows.filter((s) => s.status === "completed");
+  const featured =
+    shows.find((s) => s.status === "on-sale") ??
+    shows.find((s) => s.status === "coming-soon") ??
+    shows[0];
+  const rest = shows.filter((s) => s.id !== featured.id);
+  const upcomingCount = shows.filter((s) => s.status !== "completed").length;
+  const pastCount = shows.filter((s) => s.status === "completed").length;
 
   return (
-    <>
-      <style>{`
-        @keyframes ping {
-          75%, 100% { transform: scale(2); opacity: 0; }
-        }
-      `}</style>
-
-      <section
-        id="upcoming-shows"
-        className="relative py-24 px-4 sm:px-6 lg:px-12 overflow-hidden"
-        style={{ background: "var(--background-cream)" }}
-      >
-        {/* Top rule — cream border */}
-        <div
-          className="absolute top-0 left-0 right-0 h-px"
-          style={{ background: "var(--border-cream)" }}
+    <section
+      id="upcoming-shows"
+      className="scroll-mt-20 bg-[var(--canvas)] px-4 py-24 sm:px-6 sm:py-32 lg:px-8"
+    >
+      <div className="mx-auto max-w-[1200px]">
+        <SectionHeader
+          eyebrow="Live calendar"
+          title="Upcoming shows"
+          description="One night to watch — everything else stays on the rail."
+          action={
+            <p className="font-mono text-xs text-[var(--mute)]">
+              {upcomingCount} upcoming · {pastCount} past
+            </p>
+          }
         />
 
-        {/* Faint green glow — top right */}
-        <div
-          className="absolute top-0 right-0 w-[500px] h-96 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at top right, color-mix(in srgb, var(--secondary-hex) 6%, transparent) 0%, transparent 65%)",
-          }}
-        />
+        <motion.article
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55, ease: easeOutExpo }}
+          className="relative mt-12 overflow-hidden border-y border-[var(--hairline)] py-12 sm:py-16"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 opacity-40"
+            style={{
+              background:
+                "radial-gradient(ellipse 70% 80% at 0% 50%, color-mix(in oklab, var(--link) 18%, transparent), transparent 70%)",
+            }}
+            aria-hidden
+          />
 
-        <div className="relative max-w-6xl mx-auto">
-          {/* ── Header ── */}
-          <motion.div
-            ref={headerRef}
-            initial="hidden"
-            animate={headerInView ? "visible" : "hidden"}
-            variants={stagger}
-            className="mb-14"
-          >
-            <motion.p
-              variants={fadeUp}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className={`${ibmPlexMono.className} text-[10px] tracking-[0.3em] uppercase mb-3`}
-              style={{ color: "var(--accent-hex)" }}
-            >
-              Live In
-            </motion.p>
-
-            <motion.div
-              variants={fadeUp}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col items-start md:flex-row md:items-end md:gap-5"
-            >
-              <h2
-                className={`${bebas.className} text-[clamp(2.8rem,6vw,4.5rem)] leading-none tracking-wide`}
-                style={{ color: "var(--foreground-dark)" }}
-              >
-                Upcoming Shows
-              </h2>
-              <div
-                className="mb-2 h-px flex-1 max-w-[100px]"
-                style={{ background: "var(--border-cream)" }}
-              />
-              <p
-                className={`${ibmPlexMono.className} mb-2 text-[10px] tracking-[0.2em] uppercase shrink-0`}
-                style={{ color: "var(--foreground-dark-muted)" }}
-              >
-                {upcoming.length} Upcoming · {past.length} Past
+          <div className="relative grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-16">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wide text-[var(--link)]">
+                Next up · {statusLabel[featured.status]}
               </p>
-            </motion.div>
-          </motion.div>
-
-          {/* ── Show list ── */}
-          <motion.div
-            ref={listRef}
-            initial="hidden"
-            animate={listInView ? "visible" : "hidden"}
-            variants={stagger}
-            className="border"
-            style={{ borderColor: "var(--border-cream)" }}
-          >
-            {upcoming.map((show, i) => (
-              <ShowRow key={show.id} show={show} index={i} />
-            ))}
-
-            {/* Past events divider — cream-alt strip */}
-            <div
-              className="flex items-center gap-4 px-6 py-3"
-              style={{ background: "var(--background-cream-alt)" }}
-            >
-              <div
-                className="h-px flex-1"
-                style={{ background: "var(--border-cream)" }}
-              />
-              <p
-                className={`${ibmPlexMono.className} text-[9px] tracking-[0.25em] uppercase`}
-                style={{ color: "var(--foreground-dark-muted)" }}
-              >
-                Past Events
+              <p className="mt-5 text-[clamp(4.5rem,14vw,8rem)] font-semibold leading-none tracking-[-4px] text-[var(--ink)]">
+                {featured.dateDisplay}
               </p>
-              <div
-                className="h-px flex-1"
-                style={{ background: "var(--border-cream)" }}
-              />
+              <p className="mt-3 font-mono text-sm uppercase tracking-wide text-[var(--mute)]">
+                {featured.dateSub}
+              </p>
             </div>
 
-            {past.map((show, i) => (
-              <ShowRow
-                key={show.id}
-                show={show}
-                index={upcoming.length + 1 + i}
-              />
-            ))}
-          </motion.div>
+            <div className="max-w-xl lg:justify-self-end">
+              <h3 className="text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-1.2px] text-[var(--ink)]">
+                {featured.title}
+              </h3>
+              <p className="mt-4 text-base leading-6 text-[var(--body)]">
+                {featured.location}
+                {featured.detail ? (
+                  <>
+                    <br />
+                    <span className="text-[var(--mute)]">{featured.detail}</span>
+                  </>
+                ) : null}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                {featured.status === "on-sale" && companyInfo.facebookLink ? (
+                  <InteractiveHoverButton href={companyInfo.facebookLink}>
+                    Get tickets
+                  </InteractiveHoverButton>
+                ) : (
+                  <InteractiveHoverButton href="#sponsor">
+                    Partner for this night
+                  </InteractiveHoverButton>
+                )}
+              </div>
+            </div>
+          </div>
+        </motion.article>
 
-          {/* ── Footer note ── */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className={`${ibmPlexMono.className} text-[10px] tracking-[0.15em] mt-6 text-center`}
-            style={{ color: "var(--foreground-dark-muted)" }}
-          >
-            More shows to be announced — follow @adhwannetwork for updates
-          </motion.p>
-        </div>
-      </section>
-    </>
+        <ul className="mt-4">
+          {rest.map((show, i) => {
+            const done = show.status === "completed";
+            return (
+              <motion.li
+                key={show.id}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.04 * i,
+                  ease: easeOutExpo,
+                }}
+                className={`grid grid-cols-[4.5rem_1fr] gap-4 border-b border-[var(--hairline)] py-5 sm:grid-cols-[6rem_1fr_auto] sm:items-baseline sm:gap-8 ${
+                  done ? "opacity-50" : ""
+                }`}
+              >
+                <div>
+                  <p className="text-lg font-semibold leading-none tracking-[-0.6px] text-[var(--ink)]">
+                    {show.dateDisplay}
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-wide text-[var(--mute)]">
+                    {show.dateSub}
+                  </p>
+                </div>
+
+                <div className="min-w-0">
+                  <h4 className="text-base font-semibold tracking-[-0.3px] text-[var(--ink)]">
+                    {show.title}
+                  </h4>
+                  <p className="mt-1 text-sm text-[var(--body)]">
+                    {show.location}
+                    {show.detail ? ` · ${show.detail}` : ""}
+                  </p>
+                </div>
+
+                <p className="col-span-2 font-mono text-[10px] uppercase tracking-wide text-[var(--mute)] sm:col-span-1 sm:text-right">
+                  {statusLabel[show.status]}
+                </p>
+              </motion.li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
   );
 }

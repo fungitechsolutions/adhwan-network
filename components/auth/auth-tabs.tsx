@@ -70,28 +70,25 @@ export default function AuthTabs(): React.JSX.Element {
   return (
     <main
       inert={isLoggingIn || isSigningUP}
-      className="relative min-h-screen flex items-center justify-center bg-background px-4 py-10 sm:px-6 lg:px-8"
+      className="hero-mesh relative flex min-h-dvh items-center justify-center px-4 py-16 sm:px-6 lg:px-8"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-[0.05] bg-[radial-gradient(circle_at_1px_1px,rgba(240,237,232,0.85)_1px,transparent_0)] bg-size-[18px_18px]" />
-      <div className="pointer-events-none absolute left-1/2 top-[-120px] h-[420px] w-[740px] -translate-x-1/2 rounded-full bg-(--secondary-hex)/10 blur-[120px]" />
-
-      <div className="relative mx-auto flex w-full max-w-md flex-col border border-border bg-card/70 p-5 backdrop-blur-sm sm:p-6">
-        <div className="mb-5 flex items-center gap-3 border-b border-border pb-4">
-          <div className="relative size-14 shrink-0 overflow-hidden border border-border bg-background/20">
+      <div className="relative mx-auto flex w-full max-w-md flex-col rounded-xl border border-[var(--hairline)] bg-[var(--canvas-elevated)] p-6 shadow-[var(--shadow-float)] sm:p-8">
+        <div className="mb-6 flex items-center gap-3 border-b border-[var(--hairline)] pb-5">
+          <div className="relative size-12 shrink-0 overflow-hidden rounded-md border border-[var(--hairline)] bg-[var(--canvas)]">
             <Image
               src="/assets/adhwan-network.PNG"
               alt="Adhwan Network logo"
               fill
-              className="object-contain p-1"
-              sizes="56px"
+              className="object-contain p-1 brightness-0 invert"
+              sizes="48px"
               priority
             />
           </div>
           <div>
-            <p className="text-xs tracking-[0.28em] text-muted-foreground">
-              WELCOME
+            <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-[var(--mute)]">
+              Welcome
             </p>
-            <h1 className="font-heading text-4xl leading-none tracking-[0.08em]">
+            <h1 className="text-xl font-semibold tracking-[-0.4px] text-[var(--ink)]">
               Adhwan Network
             </h1>
           </div>
@@ -102,25 +99,23 @@ export default function AuthTabs(): React.JSX.Element {
             type="button"
             onClick={() => setTab("login")}
             className={cn(
-              "h-10 rounded-none border text-xs tracking-[0.24em] uppercase transition-colors",
-              tab === "login"
-                ? "border-(--accent-hex) bg-background/40 text-foreground"
-                : "border-border bg-background/20 text-muted-foreground hover:text-foreground",
+              "btn-ghost-sm h-9",
+              tab === "login" &&
+                "!border-[var(--ink)] !bg-[var(--primary)] !text-[var(--on-primary)]",
             )}
           >
-            Login
+            Log In
           </button>
           <button
             type="button"
             onClick={() => setTab("signup")}
             className={cn(
-              "h-10 rounded-none border text-xs tracking-[0.24em] uppercase transition-colors",
-              tab === "signup"
-                ? "border-(--accent-hex) bg-background/40 text-foreground"
-                : "border-border bg-background/20 text-muted-foreground hover:text-foreground",
+              "btn-ghost-sm h-9",
+              tab === "signup" &&
+                "!border-[var(--ink)] !bg-[var(--primary)] !text-[var(--on-primary)]",
             )}
           >
-            Signup
+            Sign Up
           </button>
         </div>
 
@@ -145,7 +140,9 @@ export default function AuthTabs(): React.JSX.Element {
                       onChange={(v) => field.handleChange(v)}
                     />
                     {err && (
-                      <FieldError className="text-red-400">{err}</FieldError>
+                      <FieldError className="text-[var(--destructive)]">
+                        {err}
+                      </FieldError>
                     )}
                   </>
                 );
@@ -164,7 +161,9 @@ export default function AuthTabs(): React.JSX.Element {
                       onChange={(v) => field.handleChange(v)}
                     />
                     {err && (
-                      <FieldError className="text-red-400">{err}</FieldError>
+                      <FieldError className="text-[var(--destructive)]">
+                        {err}
+                      </FieldError>
                     )}
                   </>
                 );
@@ -174,9 +173,9 @@ export default function AuthTabs(): React.JSX.Element {
             <Button
               disabled={isLoggingIn}
               type="submit"
-              className="w-full rounded-none"
+              className="btn-nav h-9 w-full"
             >
-              {isLoggingIn ? <SpinnerIcon /> : "Login"}
+              {isLoggingIn ? <SpinnerIcon className="animate-spin" /> : "Log In"}
             </Button>
           </form>
         ) : (
@@ -199,7 +198,9 @@ export default function AuthTabs(): React.JSX.Element {
                       onChange={(v) => field.handleChange(v)}
                     />
                     {err && (
-                      <FieldError className="text-red-400">{err}</FieldError>
+                      <FieldError className="text-[var(--destructive)]">
+                        {err}
+                      </FieldError>
                     )}
                   </>
                 );
@@ -218,7 +219,9 @@ export default function AuthTabs(): React.JSX.Element {
                       onChange={(v) => field.handleChange(v)}
                     />
                     {err && (
-                      <FieldError className="text-red-400">{err}</FieldError>
+                      <FieldError className="text-[var(--destructive)]">
+                        {err}
+                      </FieldError>
                     )}
                   </>
                 );
@@ -237,7 +240,9 @@ export default function AuthTabs(): React.JSX.Element {
                       onChange={(v) => field.handleChange(v)}
                     />
                     {err && (
-                      <FieldError className="text-red-400">{err}</FieldError>
+                      <FieldError className="text-[var(--destructive)]">
+                        {err}
+                      </FieldError>
                     )}
                   </>
                 );
@@ -247,9 +252,13 @@ export default function AuthTabs(): React.JSX.Element {
             <Button
               disabled={isSigningUP}
               type="submit"
-              className="w-full rounded-none"
+              className="btn-nav h-9 w-full"
             >
-              {isSigningUP ? <SpinnerIcon /> : "Signup"}
+              {isSigningUP ? (
+                <SpinnerIcon className="animate-spin" />
+              ) : (
+                "Sign Up"
+              )}
             </Button>
           </form>
         )}
@@ -272,8 +281,8 @@ function Field({
   type?: React.HTMLInputTypeAttribute;
 }) {
   return (
-    <label htmlFor={id} className="grid gap-2">
-      <span className="text-xs tracking-[0.24em] uppercase text-muted-foreground">
+    <label htmlFor={id} className="grid gap-1.5">
+      <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-[var(--mute)]">
         {label}
       </span>
       <input
@@ -281,7 +290,7 @@ function Field({
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-11 w-full rounded-none border border-border bg-background/30 px-3 text-sm text-foreground outline-none ring-0 focus:border-(--accent-hex) focus:ring-1 focus:ring-(--accent-hex)/30"
+        className="text-input"
       />
     </label>
   );

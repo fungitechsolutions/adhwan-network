@@ -1,120 +1,101 @@
 /**
- * site-theme.ts
- * ─────────────────────────────────────────────────────────────────
- * Adhwan Network — Heavy theme
- *
- * Strategy: triadic contrast — three tiers of weight
- *   Tier 1 (dark):  #120E06 / #1E1810  — hero, navbar, timeline, footer
- *   Tier 2 (cream): #D6CBB8 / #C9BBA5  — about, shows, artists (client image)
- *   Tier 3 (accents): orange, forest green, sage, mauve
- *
- * Sections alternate dark ↔ cream so every section feels distinct
- * and the page has real visual weight rather than one flat mid-tone.
- *
- * HOW TO CHANGE THE THEME
- *  Edit values below — components reference CSS vars, nothing else
- *  needs touching.
- * ─────────────────────────────────────────────────────────────────
+ * Dark Geist system — Adhwan Network
+ * Near-black canvas, near-white ink, mesh gradient as the only flourish.
  */
 
-// ── Brand / accent colours (from client palette image) ────────────
 export const brand = {
-  orange: "#E8552A", // dominant accent — bold, energetic
-  green: "#2D4A3E", // deep forest green — depth, trust
-  sage: "#6B9E6B", // medium sage — live pulse, positive states
-  mauve: "#7D6B8A", // dusty mauve — tags, badges, category pills
-  cream: "#D6CBB8", // warm cream — light section base
+  ink: "#ededed",
+  body: "#a1a1a1",
+  mute: "#8f8f8f",
+  faint: "#666666",
+  canvas: "#0a0a0a",
+  canvasElevated: "#111111",
+  hairlineSoft: "#161616",
+  hairline: "#2e2e2e",
+  primary: "#ededed",
+  onPrimary: "#0a0a0a",
+  link: "#0070f3",
+  linkDeep: "#0761d1",
+  linkSoft: "#0c2545",
+  violet: "#7928ca",
+  cyan: "#50e3c2",
+  pink: "#ff0080",
+  magenta: "#eb367f",
+  error: "#ee0000",
+  warning: "#f5a623",
+  gradientDevelopStart: "#007cf0",
+  gradientDevelopEnd: "#00dfd8",
+  gradientPreviewStart: "#7928ca",
+  gradientPreviewEnd: "#ff0080",
+  gradientShipStart: "#ff4d4d",
+  gradientShipEnd: "#f9cb28",
 } as const;
 
-// ── Semantic colour tokens ────────────────────────────────────────
 export const theme = {
-  // Dark tier (Tier 1) — heavy sections: hero, navbar, timeline, footer
-  backgroundDark: "#120E06",
-  backgroundDarkAlt: "#1E1810",
-  cardDark: "#2A2014",
-
-  // Cream tier (Tier 2) — editorial sections: about, shows, artists
-  backgroundCream: "#D6CBB8",
-  backgroundCreamAlt: "#C9BBA5",
-  cardCream: "#E8DFD0",
-
-  // Text on dark backgrounds
-  foregroundLight: "#F0EAD8",
-  foregroundLightMuted: "#A89878",
-
-  // Text on cream backgrounds
-  foregroundDark: "#1A1208",
-  foregroundDarkMuted: "#5A5248",
-
-  // Borders
-  borderDark: "#2E2820",
-  borderCream: "#C0B4A0",
-
-  // Accents
-  accent: brand.orange,
-  accentHover: "#C43E18",
-  accentGreen: brand.sage,
-  secondary: brand.green,
-  accentMauve: brand.mauve,
-
-  // Overlays
-  overlayDark: "rgba(18,14,6,0.85)",
-  overlayLight: "rgba(214,203,184,0.80)",
-  cardTintDark: "rgba(42,32,20,0.75)",
+  background: brand.canvas,
+  backgroundAlt: brand.canvasElevated,
+  foreground: brand.ink,
+  foregroundMuted: brand.body,
+  mute: brand.mute,
+  accent: brand.link,
+  accentHover: brand.linkDeep,
+  card: brand.canvasElevated,
+  border: brand.hairline,
+  backgroundDark: brand.canvas,
+  backgroundDarkAlt: brand.canvasElevated,
+  backgroundCream: brand.canvas,
+  backgroundCreamAlt: brand.hairlineSoft,
+  foregroundLight: brand.ink,
+  foregroundLightMuted: brand.body,
+  foregroundDark: brand.ink,
+  foregroundDarkMuted: brand.body,
+  borderDark: brand.hairline,
+  borderCream: brand.hairline,
+  accentGreen: brand.cyan,
+  secondary: brand.link,
+  accentMauve: brand.violet,
+  overlayDark: "rgba(0,0,0,0.72)",
+  overlayLight: "rgba(17,17,17,0.85)",
+  cardTintDark: "rgba(17,17,17,0.92)",
 } as const;
 
-// ── CSS variable map ──────────────────────────────────────────────
-//
-// COMPONENT TOKEN GUIDE
-// ─────────────────────
-// Dark sections  → bg: var(--background) / var(--background-alt)
-//                  text: var(--foreground) / var(--foreground-muted)
-//                  border: var(--border)
-//
-// Cream sections → bg: var(--background-cream) / var(--background-cream-alt)
-//                  text: var(--foreground-dark) / var(--foreground-dark-muted)
-//                  border: var(--border-cream)
-//
-// Accents (universal):
-//   var(--accent-hex)    orange  — CTAs, eyebrows, active states
-//   var(--secondary-hex) green   — stat numbers, secondary links
-//   var(--accent-green)  sage    — live pulse dot only
-//   var(--accent-mauve)  mauve   — tags, badges
-//
 export const cssVars: Record<string, string> = {
-  // Dark tier
-  background: theme.backgroundDark,
-  "background-alt": theme.backgroundDarkAlt,
-  card: theme.cardDark,
-
-  // Cream tier
+  background: theme.background,
+  "background-alt": theme.backgroundAlt,
+  card: theme.card,
   "background-cream": theme.backgroundCream,
   "background-cream-alt": theme.backgroundCreamAlt,
-  "card-cream": theme.cardCream,
-
-  // Text — dark sections
-  foreground: theme.foregroundLight,
-  "foreground-muted": theme.foregroundLightMuted,
-
-  // Text — cream sections
+  "card-cream": theme.card,
+  foreground: theme.foreground,
+  "foreground-muted": theme.foregroundMuted,
   "foreground-dark": theme.foregroundDark,
   "foreground-dark-muted": theme.foregroundDarkMuted,
-
-  // Borders
-  border: theme.borderDark,
+  border: theme.border,
   "border-cream": theme.borderCream,
-
-  // Accents
   "accent-hex": theme.accent,
   "accent-hover": theme.accentHover,
   "secondary-hex": theme.secondary,
   "accent-green": theme.accentGreen,
   "accent-mauve": theme.accentMauve,
-
-  // Overlays
   "overlay-dark": theme.overlayDark,
   "overlay-light": theme.overlayLight,
   "card-tint": theme.cardTintDark,
+  ink: brand.ink,
+  body: brand.body,
+  mute: brand.mute,
+  faint: brand.faint,
+  canvas: brand.canvas,
+  "canvas-elevated": brand.canvasElevated,
+  "canvas-soft": brand.hairlineSoft,
+  "hairline": brand.hairline,
+  "hairline-soft": brand.hairlineSoft,
+  primary: brand.primary,
+  "on-primary": brand.onPrimary,
+  "primary-pale": brand.linkSoft,
+  "primary-active": "#ffffff",
+  link: brand.link,
+  "link-deep": brand.linkDeep,
+  "link-soft": brand.linkSoft,
 };
 
 export function injectTheme(): void {
@@ -123,14 +104,4 @@ export function injectTheme(): void {
   Object.entries(cssVars).forEach(([key, value]) => {
     root.style.setProperty(`--${key}`, value);
   });
-}
-
-export function getCssVarBlock(): string {
-  return (
-    ":root {\n" +
-    Object.entries(cssVars)
-      .map(([k, v]) => `  --${k}: ${v};`)
-      .join("\n") +
-    "\n}"
-  );
 }

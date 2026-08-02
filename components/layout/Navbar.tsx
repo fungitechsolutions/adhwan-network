@@ -2,20 +2,26 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/constants/nav";
-
-/**
- * All colours come from CSS variables declared in globals.css (or written
- * at runtime by injectTheme() from @/constants/site-theme).
- * To change the palette, edit site-theme.ts — no changes needed here.
- */
+import {
+  RippleButton,
+  RippleButtonRipples,
+} from "@/components/animate-ui/components/buttons/ripple";
+import { LiquidButton } from "@/components/ui/liquid-button";
+import { AuroraButton } from "@/components/ui/aurora-button";
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
-  if (!el) return;
+  if (!el) {
+    if (typeof window !== "undefined" && window.location.pathname !== "/") {
+      window.location.href = id === "top" ? "/" : `/#${id}`;
+    }
+    return;
+  }
   el.scrollIntoView({ behavior: "smooth", block: "start" });
   if (id === "top") {
     history.replaceState(null, "", " ");
@@ -29,11 +35,11 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const links = useMemo(() => navLinks, []);
+  const links = useMemo(() => navLinks.filter((l) => l.id !== "top"), []);
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 12);
+      setScrolled(window.scrollY > 8);
     }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -41,11 +47,9 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = links.map((l) => l.id).filter((id) => id !== "top");
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
+    const sections = links
+      .map((l) => document.getElementById(l.id))
       .filter((x): x is HTMLElement => Boolean(x));
-
     if (sections.length === 0) return;
 
     function computeActive() {
@@ -53,11 +57,9 @@ export function Navbar() {
         setActiveId("top");
         return;
       }
-
       const targetY = 96;
       let bestId = sections[0]?.id ?? "top";
       let bestDist = Number.POSITIVE_INFINITY;
-
       for (const el of sections) {
         const rect = el.getBoundingClientRect();
         const dist = Math.abs(rect.top - targetY);
@@ -66,7 +68,6 @@ export function Navbar() {
           bestId = el.id;
         }
       }
-
       setActiveId(bestId);
     }
 
@@ -76,7 +77,6 @@ export function Navbar() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(computeActive);
     }
-
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -89,78 +89,87 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b border-transparent transition-all duration-300",
-        scrolled &&
-          "border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-lg",
+        "fixed top-0 right-0 left-0 z-50 border-b transition-colors duration-200",
+        open
+          ? "border-[var(--hairline)] bg-[var(--canvas)]"
+          : scrolled
+            ? "border-[var(--hairline)] bg-[var(--canvas)]/90 backdrop-blur-md"
+            : "border-transparent bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo / home button */}
-        <button
-          type="button"
+      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-6 lg:px-8">
+        <Link
+          href="/"
           onClick={() => {
             setOpen(false);
             scrollToId("top");
           }}
-          className={cn(
-            "group inline-flex items-center gap-2 rounded-none border border-transparent px-1 py-1 text-left outline-none",
-            "focus-visible:border-[var(--border)] focus-visible:ring-1 focus-visible:ring-[var(--accent-hex)]/30",
-          )}
-          aria-label="Go to top"
+          className="inline-flex items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[var(--link)]"
+          aria-label="Adhwan Network home"
         >
-          <span className="relative size-36 shrink-0 overflow-hidden bg-transparent">
+          <span className="relative h-11 w-40 shrink-0 sm:h-12 sm:w-44">
             <Image
               src="/assets/adhwan-network.PNG"
-              alt="Adhwan Network logo"
+              alt="Adhwan Network"
               fill
-              className="object-contain p-1"
-              sizes="170px"
+              className="object-contain object-left brightness-0 invert"
+              sizes="176px"
               priority
             />
           </span>
-        </button>
+        </Link>
 
-        {/* Menu toggle — always visible */}
-        <button
-          type="button"
-          className={cn(
-            "relative flex size-12 items-center justify-center transition-colors duration-200",
-            open
-              ? "text-[var(--accent-hex)]"
-              : "text-[var(--foreground)] hover:text-[var(--accent-hex)]",
-          )}
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((o) => !o)}
+        <nav
+          className="hidden items-center gap-1 lg:flex"
+          aria-label="Primary"
         >
-          <AnimatePresence mode="wait" initial={false}>
+          {links.slice(0, 6).map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              onClick={() => scrollToId(l.id)}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-sm font-normal text-[var(--body)] transition-colors",
+                activeId === l.id
+                  ? "bg-[var(--canvas-soft)] text-[var(--ink)]"
+                  : "hover:text-[var(--ink)]",
+              )}
+            >
+              {l.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <LiquidButton
+            size="sm"
+            aria-label="Partner with us"
+            onClick={() => scrollToId("sponsor")}
+            className="hidden sm:inline-block"
+          >
+            Partner with us
+          </LiquidButton>
+
+          <RippleButton
+            type="button"
+            variant="outline"
+            size="icon"
+            hoverScale={1.04}
+            tapScale={0.96}
+            className="size-9 rounded-full border-[var(--hairline)] bg-[var(--canvas-elevated)] text-[var(--ink)] lg:hidden [--ripple-button-ripple-color:var(--ink)]"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((o) => !o)}
+          >
             {open ? (
-              <motion.span
-                key="close"
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.15 }}
-                className="absolute"
-              >
-                <XIcon weight="bold" size={26} />
-              </motion.span>
+              <XIcon weight="bold" size={18} />
             ) : (
-              <motion.span
-                key="open"
-                initial={{ rotate: 90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: -90, opacity: 0 }}
-                transition={{ duration: 0.15 }}
-                className="absolute"
-              >
-                <ListIcon weight="bold" size={26} />
-              </motion.span>
+              <ListIcon weight="bold" size={18} />
             )}
-          </AnimatePresence>
-        </button>
+            <RippleButtonRipples />
+          </RippleButton>
+        </div>
       </div>
 
-      {/* Full-width drawer menu */}
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -168,52 +177,45 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-xl"
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-visible border-t border-[var(--hairline)] bg-[var(--canvas)] lg:hidden"
           >
-            <motion.nav
-              initial={{ y: -12, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -12, opacity: 0 }}
-              transition={{
-                duration: 0.3,
-                ease: [0.22, 1, 0.36, 1],
-                delay: 0.05,
-              }}
-              className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8"
-              aria-label="Navigation"
+            <nav
+              className="mx-auto max-w-[1200px] px-4 py-4 sm:px-6"
+              aria-label="Mobile"
             >
-              <div className="grid gap-1.5">
-                {links.map((l, i) => (
-                  <motion.button
+              <div className="grid gap-1">
+                {links.map((l) => (
+                  <button
                     key={l.id}
                     type="button"
-                    initial={{ x: -16, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{
-                      duration: 0.25,
-                      ease: [0.22, 1, 0.36, 1],
-                      delay: 0.06 * i,
-                    }}
                     onClick={() => {
                       setOpen(false);
                       scrollToId(l.id);
                     }}
                     className={cn(
-                      "group flex min-h-[3rem] sm:min-h-[3.25rem] w-full items-center gap-3 rounded-none border-l-2 px-4 text-left text-[clamp(0.85rem,2vw,1.1rem)] font-semibold tracking-[0.22em] transition-all duration-200",
+                      "rounded-md px-3 py-2.5 text-left text-sm font-medium transition-colors",
                       activeId === l.id
-                        ? "border-l-[var(--accent-hex)] bg-[var(--accent-hex)]/8 text-[var(--accent-hex)]"
-                        : "border-l-transparent text-[var(--foreground-muted)] hover:border-l-[var(--accent-hex)]/40 hover:bg-[var(--background-alt)] hover:text-[var(--foreground)]",
+                        ? "bg-[var(--canvas-soft)] text-[var(--ink)]"
+                        : "text-[var(--body)] hover:text-[var(--ink)]",
                     )}
                   >
-                    <span className="inline-block w-6 text-[11px] sm:text-xs tabular-nums opacity-40 group-hover:opacity-70 transition-opacity">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {l.label.toUpperCase()}
-                  </motion.button>
+                    {l.label}
+                  </button>
                 ))}
               </div>
-            </motion.nav>
+              <div className="mt-3 pb-1">
+                <AuroraButton
+                  aria-label="Partner with us"
+                  onClick={() => {
+                    setOpen(false);
+                    scrollToId("sponsor");
+                  }}
+                >
+                  Partner with us
+                </AuroraButton>
+              </div>
+            </nav>
           </motion.div>
         ) : null}
       </AnimatePresence>

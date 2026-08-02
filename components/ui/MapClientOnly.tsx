@@ -12,8 +12,8 @@ export const MapClientOnly = dynamic(
       <div
         className="flex h-[380px] items-center justify-center border"
         style={{
-          background: "var(--background-cream)",
-          borderColor: "var(--border-cream)",
+          background: "var(--background)",
+          borderColor: "var(--border)",
         }}
       >
         <p
@@ -22,7 +22,7 @@ export const MapClientOnly = dynamic(
             fontSize: 10,
             letterSpacing: "0.3em",
             textTransform: "uppercase",
-            color: "var(--foreground-dark-muted)",
+            color: "var(--foreground-muted)",
           }}
         >
           Loading map…

@@ -9,36 +9,32 @@ import {
   MapControls,
   type MapRef,
 } from "@/components/ui/map";
-import { bebas, ibmPlexMono, instrumentSerif } from "@/font";
 import { mapLocations, PIN_COLORS, TYPE_LABEL } from "@/utils/map-locations";
 import type { MapLocation } from "@/utils/map-locations";
 
 const CENTER: [number, number] = [83.4601, 27.6974];
 
-// Map tiles stay neutral — only slight desaturation to blend with cream palette
-const INLINE_STYLE = {
+/** Carto dark raster — free, CORS-open, no API key. */
+const DARK_STYLE = {
   version: 8 as const,
-  glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
   sources: {
-    stadia: {
+    carto: {
       type: "raster" as const,
       tiles: [
-        "https://tiles.stadiamaps.com/tiles/alidade_smooth/{z}/{x}/{y}.png",
+        "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+        "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+        "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
       ],
       tileSize: 256,
-      attribution: "© Stadia Maps © OpenMapTiles © OpenStreetMap contributors",
+      attribution: "© CARTO © OpenStreetMap contributors",
       maxzoom: 20,
     },
   },
   layers: [
     {
-      id: "stadia-layer",
+      id: "carto-dark",
       type: "raster" as const,
-      source: "stadia",
-      paint: {
-        "raster-saturation": -0.2 as const, // less desaturated on cream
-        "raster-brightness-min": 0.06 as const,
-      },
+      source: "carto",
     },
   ],
 };
@@ -58,13 +54,16 @@ export function LocationMapInner() {
   }, []);
 
   return (
-    <div
-      className="grid border lg:grid-cols-[1fr_300px]"
-      style={{ borderColor: "var(--border-cream)" }}
-    >
-      {/* Map */}
+    <div className="grid border-[var(--hairline)] lg:grid-cols-[1fr_300px]">
       <div className="h-[380px] sm:h-[460px] lg:h-[520px]">
-        <Map ref={mapRef} center={CENTER} zoom={13} className="h-full w-full">
+        <Map
+          ref={mapRef}
+          center={CENTER}
+          zoom={13}
+          className="h-full w-full"
+          theme="dark"
+          styles={{ dark: DARK_STYLE, light: DARK_STYLE }}
+        >
           <MapControls showZoom showCompass={false} position="bottom-right" />
 
           {mapLocations.map((loc) => {
@@ -114,19 +113,8 @@ export function LocationMapInner() {
         </Map>
       </div>
 
-      {/* Info card — cream-alt so it steps back from the map */}
-      <div
-        className="flex flex-col border-t lg:border-l lg:border-t-0"
-        style={{
-          borderColor: "var(--border-cream)",
-          background: "var(--background-cream-alt)",
-        }}
-      >
-        {/* Pin list */}
-        <div
-          className="border-b"
-          style={{ borderColor: "var(--border-cream)" }}
-        >
+      <div className="flex flex-col border-t border-[var(--hairline)] bg-[var(--canvas-elevated)] lg:border-t-0 lg:border-l">
+        <div className="border-b border-[var(--hairline)]">
           {mapLocations.map((loc) => {
             const isActive = selected?.id === loc.id;
             const color = PIN_COLORS[loc.type];
@@ -136,40 +124,25 @@ export function LocationMapInner() {
                 onClick={() => handleSelect(loc)}
                 className="flex w-full items-center gap-3 px-5 py-3.5 text-left transition-colors"
                 style={{
-                  background: isActive
-                    ? "var(--background-cream)"
-                    : "transparent",
+                  background: isActive ? "var(--canvas)" : "transparent",
                   borderLeft: isActive
                     ? `2px solid ${color}`
                     : "2px solid transparent",
                 }}
-                onMouseEnter={(e) => {
-                  if (!isActive)
-                    (e.currentTarget as HTMLElement).style.background =
-                      "var(--background-cream)";
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive)
-                    (e.currentTarget as HTMLElement).style.background =
-                      "transparent";
-                }}
               >
                 <span
-                  className="h-2 w-2 shrink-0"
+                  className="size-2 shrink-0 rounded-full"
                   style={{ background: color }}
                 />
                 <span
-                  className={`${ibmPlexMono.className} flex-1 truncate text-[11px] tracking-[0.12em]`}
-                  style={{
-                    color: isActive
-                      ? "var(--foreground-dark)"
-                      : "var(--foreground-dark-muted)",
-                  }}
+                  className={`flex-1 truncate font-mono text-[11px] ${
+                    isActive ? "text-[var(--ink)]" : "text-[var(--body)]"
+                  }`}
                 >
                   {loc.name}
                 </span>
                 <span
-                  className={`${ibmPlexMono.className} shrink-0 text-[9px] tracking-[0.18em] uppercase`}
+                  className="shrink-0 font-mono text-[10px] uppercase tracking-wide"
                   style={{ color }}
                 >
                   {TYPE_LABEL[loc.type]}
@@ -179,75 +152,52 @@ export function LocationMapInner() {
           })}
         </div>
 
-        {/* Selected detail */}
         <div className="flex flex-1 flex-col gap-4 p-5">
           <div>
             <p
-              className={`${ibmPlexMono.className} mb-1 text-[9px] tracking-[0.28em] uppercase`}
+              className="mb-1 font-mono text-[11px] uppercase tracking-wide"
               style={{ color: PIN_COLORS[selected.type] }}
             >
               {TYPE_LABEL[selected.type]}
             </p>
-            <h3
-              className={`${bebas.className} text-3xl leading-none tracking-wide`}
-              style={{ color: "var(--foreground-dark)" }}
-            >
+            <h3 className="text-2xl font-semibold tracking-[-0.4px] text-[var(--ink)]">
               {selected.name}
             </h3>
           </div>
 
           {selected.address && (
-            <p
-              className={`${ibmPlexMono.className} text-[10px] leading-relaxed tracking-[0.12em]`}
-              style={{ color: "var(--foreground-dark-muted)" }}
-            >
+            <p className="font-mono text-[11px] leading-relaxed text-[var(--body)]">
               {selected.address}
             </p>
           )}
 
           {selected.date && (
-            <div
-              className="flex items-baseline gap-3 border-t pt-3"
-              style={{ borderColor: "var(--border-cream)" }}
-            >
-              <span
-                className={`${ibmPlexMono.className} w-10 shrink-0 text-[9px] tracking-[0.24em] uppercase`}
-                style={{ color: "var(--foreground-dark-muted)" }}
-              >
+            <div className="flex items-baseline gap-3 border-t border-[var(--hairline)] pt-3">
+              <span className="w-10 shrink-0 font-mono text-[10px] uppercase tracking-wide text-[var(--mute)]">
                 Date
               </span>
-              <span
-                className={`${ibmPlexMono.className} text-[11px] tracking-[0.1em]`}
-                style={{ color: "var(--foreground-dark)" }}
-              >
+              <span className="font-mono text-[11px] text-[var(--ink)]">
                 {selected.date}
               </span>
             </div>
           )}
 
           {selected.description && (
-            <p
-              className={`${instrumentSerif.className} text-[14px] leading-[1.75]`}
-              style={{ color: "var(--foreground-dark-muted)" }}
-            >
+            <p className="text-sm leading-5 text-[var(--body)]">
               {selected.description}
             </p>
           )}
 
-          {/* Legend */}
-          <div
-            className="mt-auto flex flex-wrap gap-4 border-t pt-4"
-            style={{ borderColor: "var(--border-cream)" }}
-          >
+          <div className="mt-auto flex flex-wrap gap-4 border-t border-[var(--hairline)] pt-4">
             {(
               Object.entries(PIN_COLORS) as [MapLocation["type"], string][]
             ).map(([type, color]) => (
               <div key={type} className="flex items-center gap-1.5">
-                <span className="h-2 w-2" style={{ background: color }} />
                 <span
-                  className={`${ibmPlexMono.className} text-[9px] tracking-[0.18em] uppercase`}
-                  style={{ color: "var(--foreground-dark-muted)" }}
-                >
+                  className="size-2 rounded-full"
+                  style={{ background: color }}
+                />
+                <span className="font-mono text-[10px] uppercase tracking-wide text-[var(--mute)]">
                   {TYPE_LABEL[type]}
                 </span>
               </div>

@@ -1,21 +1,13 @@
-import { Bebas_Neue, IBM_Plex_Mono, Instrument_Serif } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google";
 
-export const bebas = Bebas_Neue({
+export const geistSans = Geist({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bebas",
-})
+  variable: "--font-geist-sans",
+  display: "swap",
+});
 
-export const instrumentSerif = Instrument_Serif({
+export const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-})
-
-export const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-mono",
-})
-
+  variable: "--font-geist-mono",
+  display: "swap",
+});

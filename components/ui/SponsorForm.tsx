@@ -43,22 +43,10 @@ export function SponsorForm() {
     },
   });
 
-  // Cream-tier input — warm background, dark text
-  const inputCls =
-    "h-10 w-full rounded-none border px-3 font-mono text-sm outline-none ring-0 transition-colors focus:ring-1" +
-    " [border-color:var(--border-cream)]" +
-    " [background:color-mix(in_srgb,var(--background-cream)_80%,transparent)]" +
-    " [color:var(--foreground-dark)]" +
-    " placeholder:[color:var(--foreground-dark-muted)]" +
-    " focus:[border-color:var(--accent-hex)]" +
-    " focus:[ring-color:color-mix(in_srgb,var(--accent-hex)_25%,transparent)]";
-
   const labelSpanCls =
-    "font-mono text-[10px] tracking-[0.3em] uppercase [color:var(--foreground-dark-muted)]";
+    "font-mono text-[11px] font-medium uppercase tracking-wide text-[var(--mute)]";
 
-  // Error red desaturated for cream bg
-  const errorCls =
-    "font-mono text-[10px] [color:color-mix(in_srgb,#c0392b_85%,var(--foreground-dark))]";
+  const errorCls = "text-xs font-medium text-[var(--destructive)]";
 
   return (
     <form
@@ -69,20 +57,19 @@ export function SponsorForm() {
       className="space-y-4"
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        {/* Name */}
         <form.Field name="name">
           {(field) => {
             const err = field.state.meta.errors?.[0]?.message;
             return (
               <label htmlFor="sponsor-name" className="grid gap-1.5">
-                <span className={labelSpanCls}>NAME</span>
+                <span className={labelSpanCls}>Name</span>
                 <input
                   id="sponsor-name"
                   type="text"
                   autoComplete="name"
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className={inputCls}
+                  className="text-input"
                 />
                 {err && <span className={errorCls}>{err}</span>}
               </label>
@@ -90,20 +77,19 @@ export function SponsorForm() {
           }}
         </form.Field>
 
-        {/* Email */}
         <form.Field name="email">
           {(field) => {
             const err = field.state.meta.errors?.[0]?.message;
             return (
               <label htmlFor="sponsor-email" className="grid gap-1.5">
-                <span className={labelSpanCls}>EMAIL</span>
+                <span className={labelSpanCls}>Email</span>
                 <input
                   id="sponsor-email"
                   type="email"
                   autoComplete="email"
                   value={field.state.value}
                   onChange={(e) => field.handleChange(e.target.value)}
-                  className={inputCls}
+                  className="text-input"
                 />
                 {err && <span className={errorCls}>{err}</span>}
               </label>
@@ -112,20 +98,19 @@ export function SponsorForm() {
         </form.Field>
       </div>
 
-      {/* Company */}
       <form.Field name="company">
         {(field) => {
           const err = field.state.meta.errors?.[0]?.message;
           return (
             <label htmlFor="sponsor-company" className="grid gap-1.5">
-              <span className={labelSpanCls}>COMPANY</span>
+              <span className={labelSpanCls}>Company</span>
               <input
                 id="sponsor-company"
                 type="text"
                 autoComplete="organization"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
-                className={inputCls}
+                className="text-input"
               />
               {err && <span className={errorCls}>{err}</span>}
             </label>
@@ -133,19 +118,18 @@ export function SponsorForm() {
         }}
       </form.Field>
 
-      {/* Message */}
       <form.Field name="message">
         {(field) => {
           const err = field.state.meta.errors?.[0]?.message;
           return (
             <label htmlFor="sponsor-message" className="grid gap-1.5">
-              <span className={labelSpanCls}>MESSAGE</span>
+              <span className={labelSpanCls}>Message</span>
               <textarea
                 id="sponsor-message"
                 value={field.state.value}
                 onChange={(e) => field.handleChange(e.target.value)}
                 rows={5}
-                className={`${inputCls} h-auto resize-none py-2`}
+                className="text-input h-auto resize-none py-2"
               />
               {err && <span className={errorCls}>{err}</span>}
             </label>
@@ -156,7 +140,7 @@ export function SponsorForm() {
       <Button
         disabled={isSubmitting}
         type="submit"
-        className="w-full rounded-none"
+        className="btn-primary h-10 w-full"
       >
         {isSubmitting ? (
           <>

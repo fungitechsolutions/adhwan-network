@@ -10,9 +10,9 @@ export interface MapLocation {
 }
 
 export const PIN_COLORS: Record<MapLocation["type"], string> = {
-  festival: "#20A8E0",
-  venue: "#0870B8",
-  landmark: "#88C040",
+  festival: "#0070f3",
+  venue: "#50e3c2",
+  landmark: "#7928ca",
 };
 
 export const TYPE_LABEL: Record<MapLocation["type"], string> = {

@@ -23,19 +23,24 @@ import { cn } from "@/lib/utils";
 const RASTER_STYLE: MapLibreGL.StyleSpecification = {
   version: 8,
   sources: {
-    "osm-tiles": {
+    "carto-tiles": {
       type: "raster",
-      tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      tiles: [
+        "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+        "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+        "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+        "https://d.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
+      ],
       tileSize: 256,
-      attribution: "© OpenStreetMap contributors",
-      maxzoom: 19,
+      attribution: "© CARTO © OpenStreetMap contributors",
+      maxzoom: 20,
     },
   },
   layers: [
     {
-      id: "osm-tiles-layer",
+      id: "carto-tiles-layer",
       type: "raster",
-      source: "osm-tiles",
+      source: "carto-tiles",
       minzoom: 0,
       maxzoom: 22,
     },

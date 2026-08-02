@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { ibmPlexMono, instrumentSerif, bebas } from "@/font";
 import type { Band } from "@/types";
 
 interface BandCardProps {
@@ -37,7 +36,6 @@ export function BandCard({ band, index, className }: BandCardProps) {
 
   return (
     <>
-      {/* ── Row — cream tier ── */}
       <article
         role="button"
         tabIndex={0}
@@ -46,42 +44,20 @@ export function BandCard({ band, index, className }: BandCardProps) {
         onKeyDown={(e) => e.key === "Enter" && setOpen(true)}
         className={cn(
           "group relative flex cursor-pointer items-center gap-4 sm:gap-6",
-          "border-b px-0 py-4 sm:py-5",
-          "transition-colors duration-200 outline-none",
-          "focus-visible:ring-1 focus-visible:ring-[var(--accent-hex)]",
+          "rounded-xl px-4 py-4 sm:px-5 sm:py-5",
+          "outline-none transition-colors duration-200",
+          "hover:bg-[var(--canvas)] focus-visible:ring-2 focus-visible:ring-[var(--link)]",
           className,
         )}
-        style={{ borderColor: "var(--border-cream)" }}
-        onMouseEnter={(e) =>
-          ((e.currentTarget as HTMLElement).style.background =
-            "var(--background-cream)")
-        }
-        onMouseLeave={(e) =>
-          ((e.currentTarget as HTMLElement).style.background = "transparent")
-        }
       >
-        {/* Index */}
         <span
-          className={`${ibmPlexMono.className} w-6 shrink-0 text-right text-[11px] tracking-[0.15em]`}
-          style={{ color: "var(--foreground-dark-muted)" }}
+          className="w-6 shrink-0 text-right font-mono text-[11px] text-[var(--mute)]"
           aria-hidden="true"
         >
           {paddedIndex}
         </span>
 
-        {/* Thumbnail */}
-        <div
-          className="relative shrink-0 overflow-hidden"
-          style={{
-            width: 44,
-            height: 44,
-            border: "1px solid var(--border-cream)",
-            background: band.darkThumbBg
-              ? "var(--foreground-dark)"
-              : "var(--background-cream-alt)",
-            padding: 5,
-          }}
-        >
+        <div className="relative size-11 shrink-0 overflow-hidden rounded-md border border-[var(--hairline)] bg-[var(--canvas)] p-1">
           <Image
             src={band.imageSrc}
             alt={band.name}
@@ -91,12 +67,8 @@ export function BandCard({ band, index, className }: BandCardProps) {
           />
         </div>
 
-        {/* Name + tags */}
         <div className="min-w-0 flex-1">
-          <h3
-            className={`${bebas.className} text-[1.55rem] leading-none tracking-wide sm:text-[1.85rem]`}
-            style={{ color: "var(--foreground-dark)" }}
-          >
+          <h3 className="text-xl font-semibold tracking-[-0.4px] text-[var(--ink)] sm:text-2xl">
             {band.name}
           </h3>
           {band.tags?.length ? (
@@ -104,12 +76,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
               {band.tags.map((t) => (
                 <li
                   key={t}
-                  className={`${ibmPlexMono.className} px-2 py-0.5 text-[9px] tracking-[0.2em] uppercase`}
-                  style={{
-                    border: "1px solid var(--border-cream)",
-                    color: "var(--foreground-dark-muted)",
-                    background: "var(--background-cream)",
-                  }}
+                  className="rounded-md border border-[var(--hairline)] bg-[var(--canvas)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[var(--mute)]"
                 >
                   {t}
                 </li>
@@ -118,22 +85,14 @@ export function BandCard({ band, index, className }: BandCardProps) {
           ) : null}
         </div>
 
-        {/* Bio — visible on lg+ */}
         <div className="hidden w-64 shrink-0 lg:block">
-          <p
-            className={`${instrumentSerif.className} line-clamp-2 text-[13px] leading-[1.7]`}
-            style={{ color: "var(--foreground-dark-muted)" }}
-          >
+          <p className="line-clamp-2 text-sm leading-5 text-[var(--body)]">
             {band.bio}
           </p>
         </div>
 
-        {/* Read more cue */}
-        <div className="ml-auto shrink-0 flex items-center gap-2 pr-1">
-          <span
-            className={`${ibmPlexMono.className} hidden text-[9px] tracking-[0.22em] uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block`}
-            style={{ color: "var(--accent-hex)" }}
-          >
+        <div className="ml-auto flex shrink-0 items-center gap-2 pr-1">
+          <span className="hidden font-mono text-[10px] uppercase tracking-wide text-[var(--link)] opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block">
             Read
           </span>
           <svg
@@ -145,40 +104,29 @@ export function BandCard({ band, index, className }: BandCardProps) {
           >
             <path
               d="M5 2L10 7L5 12"
-              stroke="var(--accent-hex)"
+              stroke="var(--link)"
               strokeWidth="1.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
         </div>
-
-        {/* Accent bar */}
-        <div
-          className="absolute bottom-0 left-0 top-0 w-0.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-          style={{ background: "var(--accent-hex)" }}
-          aria-hidden="true"
-        />
       </article>
 
-      {/* ── Drawer — intentionally stays DARK tier ── */}
       <AnimatePresence>
         {open && (
           <>
-            {/* Backdrop */}
             <motion.div
               key="backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="fixed inset-0 z-40"
-              style={{ background: "var(--overlay-dark)" }}
+              className="fixed inset-0 z-40 bg-black/70"
               onClick={close}
               aria-hidden="true"
             />
 
-            {/* Panel */}
             <motion.aside
               key="drawer"
               role="dialog"
@@ -193,31 +141,11 @@ export function BandCard({ band, index, className }: BandCardProps) {
                 damping: 36,
                 mass: 0.85,
               }}
-              className="fixed bottom-0 right-0 top-0 z-50 flex flex-col overflow-y-auto"
-              style={{
-                width: "min(480px, 100vw)",
-                background: "var(--background)",
-                borderLeft: "1px solid var(--border)",
-              }}
+              className="fixed top-0 right-0 bottom-0 z-50 flex w-[min(480px,100vw)] flex-col overflow-y-auto border-l border-[var(--hairline)] bg-[var(--canvas-elevated)] shadow-[var(--shadow-float)]"
             >
-              {/* Drawer header */}
-              <div
-                className="flex shrink-0 items-start justify-between gap-4 border-b p-6 sm:p-8"
-                style={{ borderColor: "var(--border)" }}
-              >
+              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--hairline)] p-6 sm:p-8">
                 <div className="flex items-center gap-4">
-                  <div
-                    className="relative shrink-0 overflow-hidden"
-                    style={{
-                      width: 64,
-                      height: 64,
-                      border: "1px solid var(--border)",
-                      background: band.darkThumbBg
-                        ? "var(--foreground)"
-                        : "var(--background-alt)",
-                      padding: 6,
-                    }}
-                  >
+                  <div className="relative size-16 shrink-0 overflow-hidden rounded-md border border-[var(--hairline)] bg-[var(--canvas)] p-1.5">
                     <Image
                       src={band.imageSrc}
                       alt={band.name}
@@ -228,10 +156,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
                   </div>
 
                   <div>
-                    <h2
-                      className={`${bebas.className} text-4xl leading-none tracking-wide`}
-                      style={{ color: "var(--foreground)" }}
-                    >
+                    <h2 className="text-3xl font-semibold tracking-[-1.28px] text-[var(--ink)]">
                       {band.name}
                     </h2>
                     {band.tags?.length ? (
@@ -239,12 +164,7 @@ export function BandCard({ band, index, className }: BandCardProps) {
                         {band.tags.map((t) => (
                           <li
                             key={t}
-                            className={`${ibmPlexMono.className} px-2 py-0.5 text-[9px] tracking-[0.2em] uppercase`}
-                            style={{
-                              border: "1px solid var(--border)",
-                              color: "var(--foreground-muted)",
-                              background: "var(--background-alt)",
-                            }}
+                            className="rounded-md border border-[var(--hairline)] bg-[var(--canvas)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[var(--mute)]"
                           >
                             {t}
                           </li>
@@ -254,23 +174,10 @@ export function BandCard({ band, index, className }: BandCardProps) {
                   </div>
                 </div>
 
-                {/* Close button */}
                 <button
                   onClick={close}
                   aria-label="Close panel"
-                  className="mt-1 shrink-0 flex h-8 w-8 items-center justify-center border transition-colors"
-                  style={{
-                    borderColor: "var(--border)",
-                    color: "var(--foreground-muted)",
-                  }}
-                  onMouseEnter={(e) =>
-                    ((e.currentTarget as HTMLElement).style.background =
-                      "var(--background-alt)")
-                  }
-                  onMouseLeave={(e) =>
-                    ((e.currentTarget as HTMLElement).style.background =
-                      "transparent")
-                  }
+                  className="mt-1 flex size-8 shrink-0 items-center justify-center rounded-md border border-[var(--hairline)] text-[var(--mute)] transition-colors hover:bg-[var(--canvas)] hover:text-[var(--ink)]"
                 >
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                     <path
@@ -283,32 +190,16 @@ export function BandCard({ band, index, className }: BandCardProps) {
                 </button>
               </div>
 
-              {/* Drawer body */}
               <div className="flex-1 space-y-5 p-6 sm:p-8">
                 {band.intro.map((para, i) => (
-                  <p
-                    key={i}
-                    className={`${instrumentSerif.className} text-[15px] leading-[1.8] sm:text-[16px]`}
-                    style={{ color: "var(--foreground-muted)" }}
-                  >
+                  <p key={i} className="text-sm leading-6 text-[var(--body)]">
                     {para}
                   </p>
                 ))}
               </div>
 
-              {/* Drawer footer */}
-              <div
-                className="shrink-0 border-t p-6 sm:p-8"
-                style={{ borderColor: "var(--border)" }}
-              >
-                <p
-                  className={`${ibmPlexMono.className} text-[9px] tracking-[0.26em] uppercase`}
-                  style={{
-                    borderLeft: "2px solid var(--accent-hex)",
-                    paddingLeft: 10,
-                    color: "var(--accent-hex)",
-                  }}
-                >
+              <div className="shrink-0 border-t border-[var(--hairline)] p-6 sm:p-8">
+                <p className="border-l-2 border-[var(--link)] pl-2.5 font-mono text-[11px] uppercase tracking-wide text-[var(--link)]">
                   Performing Live
                 </p>
               </div>

@@ -1,5 +1,12 @@
 import type { NextConfig } from "next";
 
+const CARTO_TILE_HOSTS = [
+  "https://a.basemaps.cartocdn.com",
+  "https://b.basemaps.cartocdn.com",
+  "https://c.basemaps.cartocdn.com",
+  "https://d.basemaps.cartocdn.com",
+].join(" ");
+
 const nextConfig: NextConfig = {
   async headers() {
     return [
@@ -15,8 +22,8 @@ const nextConfig: NextConfig = {
               "default-src 'self'",
               "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: blob: https://tile.openstreetmap.org https://images.unsplash.com",
-              "connect-src 'self' https://tile.openstreetmap.org",
+              `img-src 'self' data: blob: https://images.unsplash.com ${CARTO_TILE_HOSTS}`,
+              `connect-src 'self' ${CARTO_TILE_HOSTS}`,
               "worker-src 'self' blob:",
             ].join("; "),
           },
@@ -37,7 +44,7 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "connect-src 'self' https://tile.openstreetmap.org",
+              `connect-src 'self' ${CARTO_TILE_HOSTS}`,
               "script-src 'self'",
             ].join("; "),
           },
@@ -49,7 +56,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { hostname: "images.unsplash.com", protocol: "https" },
-      { hostname: "tile.openstreetmap.org", protocol: "https" },
+      { hostname: "a.basemaps.cartocdn.com", protocol: "https" },
+      { hostname: "b.basemaps.cartocdn.com", protocol: "https" },
+      { hostname: "c.basemaps.cartocdn.com", protocol: "https" },
+      { hostname: "d.basemaps.cartocdn.com", protocol: "https" },
     ],
   },
 };
