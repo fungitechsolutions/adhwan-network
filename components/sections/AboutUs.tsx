@@ -18,15 +18,19 @@ const MORPH_LINES = [
 
 function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true });
   const [n, setN] = useState(0);
+  const started = useRef(false);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || started.current) return;
+    started.current = true;
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setN(to);
       return;
     }
+
     const start = performance.now();
     const duration = 1400;
     let raf = 0;
@@ -51,14 +55,18 @@ export function AboutUs() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-20 overflow-hidden bg-[var(--canvas)] py-24 sm:py-32"
+      className="relative scroll-mt-20 overflow-x-clip bg-[var(--canvas)] py-20 sm:py-28"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
+      {/* Clip ripple only — not the section content */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden
+      >
         <Ripple
-          mainCircleSize={200}
-          mainCircleOpacity={0.16}
-          numCircles={8}
-          className="mask-[linear-gradient(to_bottom,white_35%,transparent_85%)] [--foreground:var(--ink)]"
+          mainCircleSize={160}
+          mainCircleOpacity={0.14}
+          numCircles={6}
+          className="mask-[linear-gradient(to_bottom,white_30%,transparent_80%)] [--foreground:var(--ink)]"
         />
       </div>
 
@@ -78,11 +86,11 @@ export function AboutUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.06, ease: easeOutExpo }}
-          className="mt-8"
+          className="mt-6 overflow-visible sm:mt-8"
         >
           <MorphingText
             texts={MORPH_LINES}
-            className="mx-0 h-14 max-w-none text-left text-[clamp(2rem,6vw,3.75rem)] font-semibold tracking-[-2px] text-[var(--ink)] md:h-20 lg:text-[clamp(2.5rem,5vw,4rem)]"
+            className="mx-0 h-[4.5rem] max-w-none overflow-visible text-left text-[clamp(1.75rem,7vw,3.75rem)] font-semibold tracking-[-1.6px] text-[var(--ink)] sm:h-20 md:h-24 lg:text-[clamp(2.5rem,5vw,4rem)]"
           />
         </motion.div>
 
@@ -91,18 +99,24 @@ export function AboutUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.12, ease: easeOutExpo }}
-          className="mt-8 max-w-3xl"
+          className="mt-6 overflow-visible sm:mt-8"
         >
-          <Text3DFlip
-            as="h2"
-            rotateDirection="top"
-            staggerDuration={0.03}
-            className="cursor-default text-[clamp(1.25rem,3vw,1.75rem)] font-semibold leading-snug tracking-[-0.8px] text-[var(--ink)]"
-            textClassName="bg-[var(--canvas)] text-[var(--ink)]"
-            flipTextClassName="bg-[var(--canvas)] text-[var(--ink)]"
-          >
+          {/* Plain headline on small screens — 3D flip clips / boxes badly when wrapping */}
+          <h2 className="max-w-3xl text-[clamp(1.25rem,5.5vw,1.75rem)] font-semibold leading-snug tracking-[-0.8px] text-[var(--ink)] sm:hidden">
             Designing the future of live experiences in western Nepal
-          </Text3DFlip>
+          </h2>
+          <div className="perspective-[800px] hidden max-w-3xl sm:block">
+            <Text3DFlip
+              as="h2"
+              rotateDirection="top"
+              staggerDuration={0.03}
+              className="cursor-default text-[clamp(1.35rem,3vw,1.75rem)] font-semibold leading-[1.35] tracking-[-0.8px] text-[var(--ink)]"
+              textClassName="bg-[var(--canvas)] text-[var(--ink)]"
+              flipTextClassName="bg-[var(--canvas)] text-[var(--ink)]"
+            >
+              Designing the future of live experiences in western Nepal
+            </Text3DFlip>
+          </div>
         </motion.div>
 
         <motion.p
@@ -110,7 +124,7 @@ export function AboutUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.18, ease: easeOutExpo }}
-          className="mt-6 max-w-xl text-base leading-6 text-[var(--body)]"
+          className="mt-5 max-w-xl text-base leading-6 text-[var(--body)] sm:mt-6"
         >
           Founded {companyInfo.foundedYear} in Butwal — a youth-driven
           production network for strategy, stages, and nights that linger.
@@ -121,12 +135,12 @@ export function AboutUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.24, ease: easeOutExpo }}
-          className="mt-12 border-t border-[var(--hairline)] pt-8"
+          className="mt-10 border-t border-[var(--hairline)] pt-8 sm:mt-12"
         >
           <p className="text-[clamp(2.5rem,6vw,3.75rem)] font-semibold leading-none tracking-[-2px] text-[var(--ink)]">
             <CountUp to={5100} suffix="+" />
           </p>
-          <p className="mt-2 text-sm text-[var(--body)]">
+          <p className="mt-2 pb-1 text-sm text-[var(--body)]">
             attendees across our festivals
           </p>
         </motion.div>

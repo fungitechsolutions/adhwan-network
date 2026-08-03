@@ -63,7 +63,7 @@ export function SponsorUs() {
                 </div>
               </div>
 
-              <div className="mt-8 grid grid-cols-3 gap-3">
+              <div className="mt-8 grid grid-cols-3 gap-1.5 sm:gap-3">
                 {[
                   { value: companyInfo.combinedAttendees, label: "Attendees" },
                   {
@@ -71,18 +71,18 @@ export function SponsorUs() {
                     label: "Festivals",
                   },
                   {
-                    value: companyInfo.founderExperience,
-                    label: "Experience",
+                    value: "10+",
+                    label: "Yrs exp.",
                   },
                 ].map(({ value, label }) => (
                   <div
                     key={label}
-                    className="rounded-xl border border-[var(--hairline)] bg-[var(--canvas)] p-4 text-center"
+                    className="rounded-lg border border-[var(--hairline)] bg-[var(--canvas)] px-1.5 py-2.5 text-center sm:rounded-xl sm:p-4"
                   >
-                    <p className="text-lg font-semibold tracking-[-0.4px] text-[var(--ink)]">
+                    <p className="whitespace-nowrap text-sm font-semibold tracking-[-0.3px] text-[var(--ink)] sm:text-lg sm:tracking-[-0.4px]">
                       {value}
                     </p>
-                    <p className="mt-1 font-mono text-[10px] uppercase tracking-wide text-[var(--mute)]">
+                    <p className="mt-0.5 font-mono text-[9px] uppercase tracking-wide text-[var(--mute)] sm:mt-1 sm:text-[10px]">
                       {label}
                     </p>
                   </div>
