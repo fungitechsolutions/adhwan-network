@@ -72,14 +72,23 @@ export function ClipReveal({
   delay?: number;
 }) {
   return (
+    // The outer box is watched: a fully clipped element never counts as in view.
     <motion.div
-      initial={{ clipPath: "inset(100% 0 0 0)" }}
-      whileInView={{ clipPath: "inset(0% 0 0 0)" }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 1.05, delay, ease: easeOutExpo }}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.2 }}
       className={cn("overflow-hidden", className)}
     >
-      {children}
+      <motion.div
+        variants={{
+          hidden: { clipPath: "inset(100% 0 0 0)" },
+          show: { clipPath: "inset(0% 0 0 0)" },
+        }}
+        transition={{ duration: 1.05, delay, ease: easeOutExpo }}
+        className="relative size-full motion-reduce:[clip-path:none]!"
+      >
+        {children}
+      </motion.div>
     </motion.div>
   );
 }

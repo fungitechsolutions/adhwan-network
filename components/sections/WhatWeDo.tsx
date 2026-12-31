@@ -1,86 +1,109 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { easeOutExpo } from "@/lib/motion";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { Spotlight, SpotLightItem } from "@/components/ui/spotlight";
+import Image from "next/image";
+import { useState } from "react";
+import { ArrowRightIcon } from "@phosphor-icons/react";
+import { cn } from "@/lib/utils";
 
-const practices = [
+const divisions = [
   {
-    title: "Live production",
-    body: "Full-stack show delivery — sound, lights, staging, and run-of-show.",
+    title: "Festivals",
+    line: "Rewind Fest, Chill Music Fest and next, Live for Life",
+    image: "/assets/events/rewind-the-sequel-cassette.jpg",
+    position: "object-[52%_50%]",
+    href: "#work",
+    cta: "See our work",
   },
   {
-    title: "Festival curation",
-    body: "Lineups and programming that feel local and still hit hard.",
+    title: "Concerts",
+    line: "Touring artists, brought to western Nepal",
+    image: "/assets/events/bimbaakash-riser.jpg",
+    position: "object-[48%_50%]",
+    href: "#artists",
+    cta: "See the artists",
   },
   {
-    title: "Artist booking",
-    body: "From regional acts to marquee names — booked clean, treated well.",
+    title: "Club nights",
+    line: "Rap, rock and tribute shows, up close",
+    image: "/assets/events/mc-flo-the-concept.jpg",
+    position: "object-[42%_50%]",
+    href: "#events",
+    cta: "See the dates",
   },
   {
-    title: "Sponsorship",
-    body: "Brand partnerships that sit inside the night, not on top of it.",
+    title: "Live sessions",
+    line: "Songs and workshops, filmed for our channel",
+    image: "/assets/events/amadhyam-yaad.jpg",
+    position: "object-[52%_50%]",
+    href: "#watch",
+    cta: "Watch them",
   },
-  {
-    title: "Ticketing partners",
-    body: "Smooth access paths so the crowd’s night starts before the first song.",
-  },
-  {
-    title: "Cultural programming",
-    body: "Community-first nights that give western Nepal a reason to gather.",
-  },
-] as const;
+];
 
+/** Panels side by side; the one you point at or tab to opens up. */
 export function WhatWeDo() {
-  return (
-    <section
-      id="practices"
-      className="scroll-mt-20 bg-[var(--canvas)] px-4 py-24 sm:px-6 sm:py-32 lg:px-8"
-    >
-      <div className="mx-auto max-w-[1200px]">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: easeOutExpo }}
-        >
-          <SectionHeader
-            eyebrow="What we do"
-            title="Six practices, one production engine"
-            description="Strategy, booking, and engineering under one roof — so every decision reinforces the last."
-          />
-        </motion.div>
+  const [open, setOpen] = useState(0);
 
-        <Spotlight className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {practices.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{
-                duration: 0.45,
-                delay: 0.05 * i,
-                ease: easeOutExpo,
-              }}
+  return (
+    <section id="what-we-do" className="relative scroll-mt-28 pb-28 sm:pb-40">
+      <div aria-hidden className="glow top-[18%] -left-[420px]" />
+      <div className="shell relative z-10">
+        <h2 className="display display-lg">Four kinds of night</h2>
+        <ul className="mt-10 flex flex-col gap-3 sm:mt-14 lg:h-[min(640px,78svh)] lg:flex-row">
+          {divisions.map((d, i) => (
+            <li
+              key={d.title}
+              className={cn(
+                "relative h-72 overflow-hidden transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none sm:h-80 lg:h-full lg:min-w-0 lg:basis-0",
+                open === i ? "lg:grow-[3.4]" : "lg:grow",
+              )}
             >
-              <SpotLightItem className="h-full">
-                <div className="relative z-10 h-full rounded-[11px] bg-[linear-gradient(180deg,var(--canvas-elevated)_0%,var(--canvas-soft)_100%)] p-6 sm:p-7">
-                  <p className="font-mono text-xs font-medium text-[var(--mute)]">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mt-3 text-xl font-semibold leading-7 tracking-[-0.4px] text-[var(--ink)]">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-5 text-[var(--body)]">
-                    {p.body}
-                  </p>
-                </div>
-              </SpotLightItem>
-            </motion.div>
+              <a
+                href={d.href}
+                onPointerEnter={() => setOpen(i)}
+                onFocus={() => setOpen(i)}
+                className="focus-ring group relative block h-full focus-visible:-outline-offset-4"
+              >
+                <Image
+                  src={d.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 720px, 100vw"
+                  className={cn(
+                    "object-cover transition-[filter] duration-700",
+                    d.position,
+                    open !== i && "lg:grayscale",
+                  )}
+                />
+                <span
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent"
+                />
+                <span className="absolute inset-x-0 bottom-0 block p-6 lg:p-7">
+                  <span className="display block text-4xl lg:text-[clamp(1.9rem,3vw,2.75rem)]">
+                    {d.title}
+                  </span>
+                  <span
+                    className={cn(
+                      "mt-3 block transition-opacity duration-300 lg:h-[92px] lg:w-[400px]",
+                      open === i ? "lg:opacity-100 lg:delay-200" : "lg:opacity-0",
+                    )}
+                  >
+                    <span className="block text-base leading-6">{d.line}</span>
+                    <span className="mt-4 inline-flex items-center gap-2 text-base font-semibold text-[var(--brand-green)]">
+                      {d.cta}
+                      <ArrowRightIcon
+                        size={18}
+                        aria-hidden
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    </span>
+                  </span>
+                </span>
+              </a>
+            </li>
           ))}
-        </Spotlight>
+        </ul>
       </div>
     </section>
   );

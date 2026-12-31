@@ -1,30 +1,24 @@
 export type NavLink = {
-  id: string;
+  href: string;
   label: string;
 };
 
-export type Event = {
+export type ShowEvent = {
   id: string;
-  name: string;
-  tagline: string;
-  date: string;
+  title: string;
+  kind: string;
+  /** Day and month. Leave out when only the year is confirmed. */
+  day?: string;
+  year: string;
+  nepaliDate?: string;
   venue: string;
-  city: string;
-  description: string;
-  imageSrc: string;
-};
-
-export type Band = {
-  id: string;
-  name: string;
-  bio: string;
-  intro: string[];
-  imageSrc: string;
-  tags?: string[];
-  darkThumbBg?: boolean;
-};
-
-export type SponsorLogo = {
-  id: string;
-  name: string;
+  summary: string;
+  lineup: string[];
+  partners?: string;
+  image: string;
+  imageAlt: string;
+  /** YouTube video id. */
+  videoId: string;
+  /** On the tape in the rewind section. */
+  featured?: boolean;
 };

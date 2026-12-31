@@ -1,120 +1,103 @@
-"use client";
-
 import Image from "next/image";
+import Link from "next/link";
+import { PageLights } from "@/components/ui/PageLights";
+import { ClipReveal } from "@/components/ui/Reveal";
+import { events, nextShow, youtubeUrl } from "@/constants/events";
 
-const IMAGES = [
+type Still = { src: string; alt: string; title: string; href: string };
+
+const EXTRA: Still[] = [
   {
-    id: "g1",
-    src: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1400&q=80",
-    alt: "Crowd at an outdoor festival",
-    title: "Festival nights",
-    tall: false,
+    src: "/assets/events/rewind-fest-street-promo.jpg",
+    alt: "Five people on a Butwal street filming a Rewind Fest promo",
+    title: "Rewind Fest street promo",
+    href: youtubeUrl("FV5fzRQmKvo"),
   },
   {
-    id: "g2",
-    src: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1400&q=80",
-    alt: "Performer on stage with dramatic backlight",
-    title: "Stage craft",
-    tall: true,
+    src: "/assets/events/bimbaakash-riser.jpg",
+    alt: "3D design of the drum riser and LED wall for Bartika Eam Rai's show",
+    title: "Bimbaakash stage design",
+    href: youtubeUrl("g_xgPHCw9AE"),
   },
   {
-    id: "g3",
-    src: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1400&q=80",
-    alt: "Dense crowd with hands raised",
-    title: "In the crowd",
-    tall: false,
+    src: "/assets/events/amadhyam-yaad.jpg",
+    alt: "Amadhyam sitting on temple steps with an acoustic guitar",
+    title: "Amadhyam, Yaad",
+    href: youtubeUrl("TPcNlOb4O4s"),
   },
   {
-    id: "g4",
-    src: "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=1400&q=80",
-    alt: "Stage rigging and lights",
-    title: "Rig & lights",
-    tall: true,
+    src: "/assets/events/chill-fest-manimukunda.jpg",
+    alt: "Students gathered for the Chill Music Fest visit to Manimukunda College",
+    title: "Chill Music Fest at Manimukunda College",
+    href: youtubeUrl("kwKh6O0-G5w"),
   },
+];
+
+const STILLS: Still[] = [
+  ...events.map((e) => ({
+    src: e.image,
+    alt: e.imageAlt,
+    title: `${e.title}, ${e.year}`,
+    href: `/events/${e.id}`,
+  })),
+  ...EXTRA,
   {
-    id: "g5",
-    src: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1400&q=80",
-    alt: "Guitar player in silhouette",
-    title: "Silhouette sets",
-    tall: false,
+    src: nextShow.image,
+    alt: nextShow.imageAlt,
+    title: `${nextShow.title}, coming next`,
+    href: youtubeUrl(nextShow.videoId),
   },
-  {
-    id: "g6",
-    src: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=1400&q=80",
-    alt: "Packed arena concert",
-    title: "Packed rooms",
-    tall: false,
-  },
-  {
-    id: "g7",
-    src: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1400&q=80",
-    alt: "Concert crowd under purple lights",
-    title: "Night heat",
-    tall: true,
-  },
-  {
-    id: "g8",
-    src: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1400&q=80",
-    alt: "Festival stage from afar",
-    title: "Wide open",
-    tall: false,
-  },
+];
+
+/** Wide and narrow frames in turn, two to a row. */
+const SPANS = [
+  "lg:col-span-4",
+  "lg:col-span-2",
+  "lg:col-span-3",
+  "lg:col-span-3",
+  "lg:col-span-2",
+  "lg:col-span-4",
 ];
 
 export function ImageGallery() {
   return (
-    <div
-      id="top"
-      className="relative min-h-dvh w-full bg-[var(--canvas)] px-4 pt-28 pb-20 sm:px-6 lg:px-8"
-    >
-      <div className="mx-auto mb-12 max-w-[1200px]">
-        <p className="font-mono text-xs font-medium uppercase tracking-wide text-[var(--mute)]">
-          Gallery
-        </p>
-        <h1 className="mt-3 text-[clamp(2rem,5vw,3rem)] font-semibold leading-none tracking-[-2.4px] text-[var(--ink)]">
-          Moments from the floor.
+    <section className="relative pt-36 pb-24 sm:pt-44 sm:pb-32">
+      <PageLights />
+      <div className="shell relative z-10">
+        <h1 className="display overflow-hidden pt-[0.06em] text-center text-[clamp(4rem,14vw,12rem)] leading-none">
+          <span className="line-up block">Gallery</span>
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-6 text-[var(--body)]">
-          Crowds, stages, and the nights that built Adhwan Network.
+        <p className="mx-auto mt-6 max-w-md text-center text-[17px] leading-7">
+          Stills from our own footage. Pick one to see more.
         </p>
+        <ul className="mt-14 grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-6">
+          {STILLS.map((s, i) => (
+            <li key={s.src} className={SPANS[i % SPANS.length]}>
+              <Link
+                href={s.href}
+                {...(s.href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="focus-ring group block"
+              >
+                <ClipReveal className="relative h-64 sm:h-72 lg:h-[clamp(280px,27vw,400px)]">
+                  <Image
+                    src={s.src}
+                    alt={s.alt}
+                    fill
+                    loading={i < 3 ? "eager" : "lazy"}
+                    sizes="(min-width: 1344px) 850px, (min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+                  />
+                </ClipReveal>
+                <p className="mt-3 pb-3 text-base group-hover:text-[var(--brand-green)]">
+                  {s.title}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {IMAGES.map((img) => (
-          <figure
-            key={img.id}
-            className={`group relative overflow-hidden rounded-xl border border-[var(--hairline)] bg-[var(--canvas-elevated)] ${
-              img.tall
-                ? "aspect-[3/4] sm:row-span-2 sm:aspect-auto sm:min-h-[420px]"
-                : "aspect-[4/3]"
-            }`}
-          >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              fill
-              className="object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            />
-            <div
-              className="absolute inset-0 opacity-50 transition-opacity duration-500 group-hover:opacity-75"
-              style={{
-                background:
-                  "linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 55%)",
-              }}
-              aria-hidden
-            />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-              <span className="text-base font-semibold tracking-[-0.28px] text-[var(--ink)]">
-                {img.title}
-              </span>
-              <span className="translate-y-2 font-mono text-[10px] uppercase tracking-wide text-[var(--link)] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                Explore
-              </span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
+    </section>
   );
 }

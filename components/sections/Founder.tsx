@@ -1,90 +1,71 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { easeOutExpo } from "@/lib/motion";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { CrewPass } from "@/components/ui/CrewPass";
 
-const founder = {
-  name: "Ashok Thapa",
-  title: "Founder & Director",
-  quote:
-    "I've spent ten years learning that live music isn't entertainment. It's infrastructure. Butwal deserves that infrastructure — and Adhwan Network will build it.",
-  bio: "Ashok Thapa brings over a decade of hands-on event management to every Adhwan production — from college gigs to outdoor festivals. He founded Adhwan in 2023 to treat western Nepal as a primary market, not a secondary one.",
-  facts: [
-    { value: "10+", label: "Years" },
-    { value: "2023", label: "Founded" },
-    { value: "5,100+", label: "Attendees" },
-    { value: "Butwal", label: "Based" },
-  ],
-};
+const NAME = ["Ashok", "Thapa"];
 
-export default function FounderSection() {
+export function Founder() {
   return (
     <section
       id="founder"
-      className="scroll-mt-20 bg-[var(--canvas)] px-4 py-24 sm:px-6 sm:py-32 lg:px-8"
+      className="relative scroll-mt-20 pt-24 pb-28 sm:pt-32 sm:pb-40"
     >
-      <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, ease: easeOutExpo }}
-          className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-xl border border-[var(--hairline)] lg:mx-0"
-        >
-          <Image
-            src="/assets/ashok-thapa.jpeg"
-            alt="Ashok Thapa, Founder of Adhwan Network"
-            fill
-            className="object-cover"
-            sizes="420px"
-            quality={80}
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-black/45"
+      <div aria-hidden className="glow top-[10%] -right-[380px]" />
+      <div className="shell relative z-10 grid md:grid-cols-[1fr_minmax(0,min(44%,560px))] md:gap-x-16">
+        <CrewPass
+          src="/assets/ashok-thapa.jpeg"
+          alt="Ashok Thapa in sunglasses and a checked jacket on a street"
+          sizes="(min-width: 768px) 370px, 90vw"
+          className="pt-28 md:col-start-2 md:row-start-1"
+        />
+
+        <h2 className="display pointer-events-none relative z-10 -mt-[0.62em] text-[clamp(4rem,17.6vw,15.5rem)] leading-none whitespace-nowrap md:col-span-2 md:row-start-2">
+          <span className="sr-only">{NAME.join(" ")}</span>
+          <motion.span
             aria-hidden
-          />
-          <div className="absolute inset-x-0 bottom-0 z-[1] bg-gradient-to-t from-[var(--canvas)] via-[var(--canvas)]/70 to-transparent p-6">
-            <p className="font-mono text-xs font-medium uppercase tracking-wide text-[var(--mute)]">
-              {founder.title}
-            </p>
-            <p className="mt-1 text-2xl font-semibold tracking-[-0.4px] text-[var(--ink)]">
-              {founder.name}
-            </p>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, delay: 0.08, ease: easeOutExpo }}
-        >
-          <SectionHeader
-            eyebrow="The founder"
-            title="Building live infrastructure for Butwal"
-          />
-          <blockquote className="mt-6 max-w-xl text-base leading-6 text-[var(--body)]">
-            &ldquo;{founder.quote}&rdquo;
-          </blockquote>
-          <p className="mt-4 max-w-lg text-sm leading-5 text-[var(--body)]">
-            {founder.bio}
-          </p>
-
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {founder.facts.map((fact) => (
-              <div key={fact.label} className="feature-card !p-4">
-                <p className="text-xl font-semibold tracking-[-0.4px] text-[var(--ink)]">
-                  {fact.value}
-                </p>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-wide text-[var(--mute)]">
-                  {fact.label}
-                </p>
-              </div>
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ staggerChildren: 0.045 }}
+            className="flex gap-[0.2em] overflow-hidden pt-[0.06em]"
+          >
+            {NAME.map((word) => (
+              <motion.span key={word} className="flex">
+                {[...word].map((letter, i) => (
+                  <motion.span
+                    key={i}
+                    variants={{ hidden: { y: "105%" }, show: { y: "0%" } }}
+                    transition={{ duration: 0.9, ease: easeOutExpo }}
+                    className="block motion-reduce:transform-none!"
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </motion.span>
             ))}
-          </div>
-        </motion.div>
+          </motion.span>
+        </h2>
+
+        <div className="mt-8 md:row-start-1 md:mt-0 md:self-center md:pb-24">
+          <p className="display text-[clamp(1.75rem,3.2vw,2.75rem)] text-[var(--brand-green)]">
+            Founder and director
+          </p>
+          <p className="mt-6 max-w-lg text-lg leading-8">
+            Ashok has spent over a decade running events, from college gigs to
+            outdoor festivals, and started Adhwan Network so that western Nepal
+            would get shows of its own instead of waiting on Kathmandu.
+          </p>
+          <p className="mt-4 max-w-lg text-lg leading-8">
+            That includes coordinating the Butwal leg of Chill Music Fest, which
+            came through on Christmas Eve 2024 between dates in Jhapa and
+            Kathmandu.
+          </p>
+          <a href="#contact" className="btn-pill mt-8">
+            Get in touch
+          </a>
+        </div>
       </div>
     </section>
   );

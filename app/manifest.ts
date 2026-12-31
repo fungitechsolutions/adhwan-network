@@ -4,10 +4,10 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Adhwan Network",
     short_name: "AdhwanNetwork",
-    description: "Event Management made simple.",
+    description: "Festivals, concerts and club nights in Butwal, Nepal.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
+    background_color: "#000000",
     theme_color: "#000000",
     icons: [
       {

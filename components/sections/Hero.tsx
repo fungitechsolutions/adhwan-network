@@ -1,129 +1,104 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRightIcon } from "@phosphor-icons/react";
-import { easeOutExpo } from "@/lib/motion";
-import { Highlighter } from "@/components/ui/highlighter";
-import { ShinyButton } from "@/components/ui/shiny-button";
-import {
-  RippleButton,
-  RippleButtonRipples,
-} from "@/components/animate-ui/components/buttons/ripple";
+import Image from "next/image";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { events } from "@/constants/events";
+import { StageLights } from "@/components/ui/StageLights";
 
-function useIsDesktop(minWidth = 640) {
-  const [isDesktop, setIsDesktop] = useState(false);
+const ticker = events.map((e) => ({
+  id: e.id,
+  title: e.title,
+  when: [e.day, e.year].filter(Boolean).join(" "),
+}));
 
-  useEffect(() => {
-    const mq = window.matchMedia(`(min-width: ${minWidth}px)`);
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, [minWidth]);
-
-  return isDesktop;
-}
-
-export function Hero(): React.JSX.Element {
-  const isDesktop = useIsDesktop();
+/**
+ * Stock crowd photo by Desi Mendoza (CC0), until Adhwan sends one of its own:
+ * https://commons.wikimedia.org/wiki/File:Concert(byDesiMendoza).JPG
+ */
+export function Hero() {
+  const section = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: section,
+    offset: ["start start", "end start"],
+  });
+  const headline = useTransform(scrollYProgress, [0, 1], ["0%", "45%"]);
+  const photo = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
+  const right = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const left = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
 
   return (
     <section
+      ref={section}
       id="top"
-      className="hero-mesh relative w-full overflow-x-clip pt-20 sm:pt-24"
+      className="relative flex min-h-[max(100svh,560px)] flex-col overflow-hidden"
     >
-      <div className="relative mx-auto flex min-h-[min(88dvh,820px)] max-w-[1200px] flex-col justify-center px-4 py-20 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: easeOutExpo }}
-          className="font-mono text-xs font-medium uppercase tracking-wide text-[var(--mute)]"
-        >
-          Live music production · Butwal, Nepal
-        </motion.p>
+      <motion.div
+        aria-hidden
+        style={{ y: photo }}
+        className="absolute inset-0 motion-reduce:transform-none!"
+      >
+        <Image
+          src="/assets/hero-crowd.jpg"
+          alt=""
+          fill
+          preload
+          sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+          className="hero-photo object-cover object-[14%_100%] md:object-[50%_80%]"
+        />
+      </motion.div>
+      {/* Keeps the headline readable and melts the photo into the page. */}
+      <div aria-hidden className="hero-shade absolute inset-0" />
+      <StageLights className="opacity-70" />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.08, ease: easeOutExpo }}
-          className="mt-5 max-w-3xl text-[clamp(2.5rem,7vw,3rem)] font-semibold leading-none tracking-[-2.4px] text-[var(--ink)] sm:text-5xl sm:leading-none"
-        >
-          Adhwan Network
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.16, ease: easeOutExpo }}
-          className="mt-5 max-w-xl text-base leading-6 text-[var(--body)] sm:text-lg sm:leading-7"
-        >
-          Festivals and fundraisers across{" "}
-          <Highlighter action="underline" color="#f9cb28">
-            western Nepal
-          </Highlighter>{" "}
-          — stages, artists, and{" "}
-          <Highlighter
-            key={isDesktop ? "highlight" : "underline"}
-            action={isDesktop ? "highlight" : "underline"}
-            color="#FF9800"
-          >
-            {isDesktop ? (
-              <span className="relative z-10 font-medium text-[#0a0a0a]">
-                nights that feel inevitable
+      <motion.div
+        style={{ y: headline }}
+        className="shell relative z-10 flex flex-1 items-center justify-center pt-28 pb-16 motion-reduce:transform-none!"
+      >
+        <h1 className="display text-center text-[clamp(3.4rem,min(16vw,19svh),13rem)] leading-[0.98] text-[var(--ink)]">
+          {[
+            { text: "We bring the", x: left },
+            { text: "big stage", x: right },
+            { text: "to Butwal", x: left },
+          ].map((line, i) => (
+            <motion.span
+              key={line.text}
+              style={{ x: line.x }}
+              className="block motion-reduce:transform-none!"
+            >
+              <span className="block overflow-hidden pt-[0.06em]">
+                <span
+                  className="line-up block"
+                  style={{ animationDelay: `${0.1 + i * 0.11}s` }}
+                >
+                  {line.text}{" "}
+                </span>
               </span>
-            ) : (
-              "nights that feel inevitable"
-            )}
-          </Highlighter>
-          .
-        </motion.p>
+            </motion.span>
+          ))}
+        </h1>
+      </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.3, ease: easeOutExpo }}
-          className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
-        >
-          <ShinyButton
-            type="button"
-            tone="light"
-            onClick={() =>
-              document
-                .getElementById("sponsor")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="h-10 w-full rounded-full border border-black/20 bg-[var(--primary)] px-5 py-0 text-[var(--on-primary)] shadow-none hover:shadow-[0_0_24px_rgba(237,237,237,0.18)] sm:w-auto dark:bg-[var(--primary)] dark:hover:shadow-[0_0_24px_rgba(237,237,237,0.18)]"
-            icon={
-              <ArrowRightIcon
-                size={16}
-                weight="bold"
-                className="text-[var(--on-primary)] transition-transform duration-300 ease-out group-hover:translate-x-1"
-              />
-            }
-          >
-            <span className="text-base font-medium tracking-normal text-[var(--on-primary)]">
-              Partner with us
-            </span>
-          </ShinyButton>
-          <RippleButton
-            type="button"
-            variant="outline"
-            size="lg"
-            hoverScale={1.02}
-            tapScale={0.98}
-            aria-label="See our work"
-            onClick={() =>
-              document
-                .getElementById("events")
-                ?.scrollIntoView({ behavior: "smooth" })
-            }
-            className="h-10 w-full rounded-full border border-[var(--ink)]/40 bg-[var(--canvas-elevated)] px-5 text-base font-medium text-[var(--ink)] sm:w-auto [--ripple-button-ripple-color:var(--ink)]"
-          >
-            See our work
-            <RippleButtonRipples />
-          </RippleButton>
-        </motion.div>
+      <div className="group relative z-20 overflow-hidden bg-black py-4">
+        <div className="marquee-track flex w-max [animation-duration:45s] group-hover:[animation-play-state:paused]">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              aria-hidden={copy === 1}
+              className="flex shrink-0 items-baseline"
+            >
+              {ticker.map((item) => (
+                <li
+                  key={item.id}
+                  className="display flex items-baseline gap-3 pr-12 text-2xl whitespace-nowrap sm:text-3xl"
+                >
+                  {item.title}
+                  <span className="text-[var(--brand-green)]">{item.when}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
     </section>
   );

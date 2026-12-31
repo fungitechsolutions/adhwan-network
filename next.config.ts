@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
               `img-src 'self' data: blob: https://images.unsplash.com ${CARTO_TILE_HOSTS}`,
               `connect-src 'self' ${CARTO_TILE_HOSTS}`,
               "worker-src 'self' blob:",
+              "frame-src https://www.youtube-nocookie.com",
             ].join("; "),
           },
         ],

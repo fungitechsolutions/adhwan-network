@@ -9,6 +9,8 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-geist-sans);
+  --font-display: var(--font-anton);
+  --font-body: var(--font-work-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,15 +47,6 @@
   --radius-2xl: 16px;
   --radius-3xl: 16px;
   --radius-4xl: 16px;
-  --animate-ripple: ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite;
-  @keyframes ripple {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
-    }
-  50% {
-    transform: translate(-50%, -50%) scale(0.9);
-    }
-  }
 }
 
 :root {
@@ -91,22 +84,26 @@
   --sidebar-border: #2e2e2e;
   --sidebar-ring: #0070f3;
 
+  /* Adhwan brand: the two logo colours drive every glow and accent */
+  --brand-blue: #0e76bd;
+  --brand-green: #8dc63f;
+
   /* Brand aliases */
-  --canvas: #0a0a0a;
+  --canvas: #000000;
   --canvas-elevated: #111111;
   --canvas-soft: #161616;
   --hairline: #2e2e2e;
   --hairline-soft: #161616;
-  --ink: #ededed;
+  --ink: #f5f5f5;
   --body: #a1a1a1;
   --mute: #8f8f8f;
   --faint: #666666;
   --on-primary: #0a0a0a;
   --primary-pale: #0c2545;
   --primary-active: #ffffff;
-  --link: #0070f3;
-  --link-deep: #0761d1;
-  --link-soft: #0c2545;
+  --link: #2f9be6;
+  --link-deep: #0e76bd;
+  --link-soft: #08304d;
   --accent-hex: #0070f3;
   --accent-hover: #0761d1;
   --background-alt: #111111;
@@ -226,15 +223,10 @@
   html {
     @apply font-sans;
   }
-  .maplibregl-popup-content {
-    @apply bg-transparent! shadow-none! p-0! rounded-none!;
-  }
-  .maplibregl-popup-tip {
-    @apply hidden!;
-  }
 }
 
 html {
+  position: relative;
   scroll-behavior: smooth;
   /* Keep y explicit — overflow-x without overflow-y breaks position:sticky */
   overflow-x: clip;
@@ -256,103 +248,6 @@ body::-webkit-scrollbar:horizontal {
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Hide system cursor while Magic UI SmoothCursor is active */
-html.smooth-cursor-active,
-html.smooth-cursor-active * {
-  cursor: none !important;
-}
-
-/* Mobile nav CTA — spinning aurora border (unique from desktop liquid) */
-.aurora-btn-spin {
-  background: conic-gradient(
-    from 0deg,
-    #007cf0,
-    #50e3c2,
-    #7928ca,
-    #ff0080,
-    #f9cb28,
-    #007cf0
-  );
-  animation: aurora-spin 3s linear infinite;
-}
-
-.aurora-btn-pulse {
-  box-shadow:
-    0 0 0 0 rgba(80, 227, 194, 0.35),
-    0 0 24px rgba(121, 40, 202, 0.25);
-  animation: aurora-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes aurora-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes aurora-pulse {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 0 rgba(80, 227, 194, 0.2),
-      0 0 18px rgba(121, 40, 202, 0.2);
-  }
-  50% {
-    box-shadow:
-      0 0 0 4px rgba(80, 227, 194, 0),
-      0 0 32px rgba(255, 0, 128, 0.28);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aurora-btn-spin,
-  .aurora-btn-pulse {
-    animation: none;
-  }
-}
-
-/* ── Geist component utilities ── */
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 100px;
-  background: var(--primary);
-  color: var(--on-primary);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 20px;
-  transition: background 0.15s ease;
-}
-
-.btn-primary:hover {
-  background: var(--primary-active);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 100px;
-  background: var(--canvas-elevated);
-  color: var(--ink);
-  border: 1px solid var(--hairline);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 20px;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-secondary:hover {
-  background: var(--canvas-soft);
 }
 
 .btn-nav {
@@ -389,21 +284,6 @@ html.smooth-cursor-active * {
   line-height: 20px;
 }
 
-.feature-card {
-  background: var(--canvas-elevated);
-  border: 1px solid var(--hairline);
-  border-radius: 12px;
-  padding: 24px;
-}
-
-.feature-card-elevated {
-  background: var(--canvas-elevated);
-  border: 1px solid var(--hairline);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: var(--shadow-float);
-}
-
 .text-input {
   width: 100%;
   background: var(--canvas-elevated);
@@ -426,7 +306,7 @@ html.smooth-cursor-active * {
   box-shadow: 0 0 0 3px var(--link-soft);
 }
 
-/* Hero mesh gradient — the only decorative flourish */
+/* Mesh gradient behind the auth page */
 .hero-mesh {
   background:
     radial-gradient(
@@ -475,5 +355,477 @@ html.smooth-cursor-active * {
   .marquee-track {
     animation: none;
     transform: none;
+  }
+}
+
+/* ── Public site: poster type, hairline labels, colour glows ── */
+
+/* One content column for every section, the header and the footer */
+.shell {
+  width: 100%;
+  max-width: 1344px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 32px;
+  }
+}
+
+.display {
+  font-family: var(--font-anton), Impact, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.display-lg {
+  font-size: clamp(2.75rem, 7.2vw, 5.8rem);
+}
+
+.display-md {
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 32px;
+  border: 1px solid var(--brand-green);
+  border-radius: 60px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.btn-solid {
+  --fill: #fff;
+  background: var(--brand-green);
+  color: #000;
+}
+
+/* Colour floods in from the pointer. ButtonEffects sets --at-* and --pull-* */
+.btn-pill,
+.btn-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  translate: var(--pull-x, 0) var(--pull-y, 0);
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    translate 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.2s ease;
+}
+
+.btn-pill::before,
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: var(--at-y, 50%);
+  left: var(--at-x, 50%);
+  width: 230%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  scale: 0;
+  background: var(--fill, var(--brand-green));
+  transition: scale 0.75s cubic-bezier(0.3, 0.6, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .btn-pill:hover,
+  .btn-fill:hover {
+    color: var(--fill-ink, #000);
+    border-color: var(--fill, var(--brand-green));
+  }
+  .btn-pill:hover::before,
+  .btn-fill:hover::before {
+    scale: 1;
+  }
+}
+
+.btn-pill:active,
+.btn-fill:active {
+  scale: 0.94;
+}
+
+.btn-pill:focus-visible,
+.focus-ring:focus-visible {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 4px;
+}
+
+.glow {
+  position: absolute;
+  z-index: 0;
+  width: min(900px, 110vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow, var(--brand-blue)) 75%, transparent),
+    color-mix(in srgb, var(--glow, var(--brand-blue)) 28%, transparent) 50%,
+    transparent
+  );
+}
+
+/* Stage lights: a cone from the lamp, switched on once, then swaying */
+.beam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  background: conic-gradient(
+    from 171deg at 50% 0,
+    transparent,
+    color-mix(in srgb, var(--beam) 85%, white) 9deg,
+    transparent 18deg
+  );
+  mask-image: linear-gradient(#000, rgb(0 0 0 / 0.45) 45%, transparent 88%);
+  animation:
+    beam-on 0.9s ease-out var(--on) both,
+    beam-sway var(--sway) ease-in-out infinite alternate;
+}
+
+@keyframes beam-on {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@keyframes beam-sway {
+  from {
+    transform: rotate(calc(var(--tilt) - 7deg));
+  }
+  to {
+    transform: rotate(calc(var(--tilt) + 7deg));
+  }
+}
+
+/* Light pooling on the drawn stage, behind the crowd */
+.hero-photo {
+  transform-origin: 40% 100%;
+  animation: hero-photo 14s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+
+@keyframes hero-photo {
+  from {
+    transform: scale(1.14);
+  }
+}
+
+.hero-shade {
+  background:
+    linear-gradient(to top, #000 2%, transparent 34%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.92) 40px, transparent 210px),
+    rgb(0 8 18 / 0.42);
+}
+
+.line-up {
+  animation: line-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* Footer links: the word rolls up to a green copy */
+.roll-text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.roll-text > span,
+.roll-text::after {
+  display: block;
+  transition: translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.roll-text::after {
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  translate: 0 105%;
+  color: var(--brand-green);
+}
+
+@media (hover: hover) {
+  a:hover > .roll-text > span,
+  a:hover > * > .roll-text > span {
+    translate: 0 -105%;
+  }
+  a:hover > .roll-text::after,
+  a:hover > * > .roll-text::after {
+    translate: 0 0;
+  }
+}
+
+/* A light passes over the ticket while it is being sent */
+.ticket-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ticket-scan::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 255 255 / 0.55) 88%,
+    #fff 97%,
+    transparent
+  );
+  animation: ticket-scan 1s ease-in-out infinite;
+}
+
+@keyframes ticket-scan {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.ticket-stamp {
+  rotate: -9deg;
+  animation: ticket-stamp 0.42s cubic-bezier(0.3, 0, 0.2, 1) 0.55s both;
+}
+
+@keyframes ticket-stamp {
+  from {
+    opacity: 0;
+    scale: 2.6;
+  }
+  70% {
+    opacity: 1;
+    scale: 0.93;
+  }
+}
+
+/* The ticket jolts as the stamp lands */
+.ticket-jolt {
+  animation: ticket-jolt 0.3s ease-out 0.84s;
+}
+
+@keyframes ticket-jolt {
+  30% {
+    transform: translate(3px, 5px) rotate(0.3deg);
+  }
+  65% {
+    transform: translate(-2px, -2px) rotate(-0.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-pill,
+  .btn-fill,
+  .btn-pill::before,
+  .btn-fill::before,
+  .roll-text > span,
+  .roll-text::after {
+    transition: none;
+  }
+  .btn-pill:active,
+  .btn-fill:active {
+    scale: 1;
+  }
+  .ticket-scan,
+  .ticket-scan::after {
+    display: none;
+  }
+  .ticket-stamp,
+  .ticket-jolt {
+    animation: none;
+  }
+}
+
+/* Venue map pins */
+.map-dot {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.map-pin-on .map-dot {
+  background: var(--brand-green);
+}
+
+.map-pin-on .map-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--brand-green);
+  border-radius: 50%;
+  animation: map-ping 1.8s ease-out infinite;
+}
+
+@keyframes map-ping {
+  to {
+    transform: scale(4.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-pin-on .map-dot::after {
+    animation: none;
+  }
+}
+
+/* Contact ticket: notches where the stub tears off */
+.ticket-main,
+.ticket-stub {
+  --notch: 16px;
+  mask-composite: intersect;
+}
+
+.ticket-main {
+  mask-image:
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+}
+
+.ticket-stub {
+  border-top: 3px dashed #000;
+  mask-image:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+}
+
+@media (min-width: 1024px) {
+  .ticket-main {
+    mask-image:
+      radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+      radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+  }
+  .ticket-stub {
+    border-top: 0;
+    border-left: 3px dashed #000;
+    mask-image:
+      radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.5px)),
+      radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.5px));
+  }
+}
+
+.ticket-input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid #000;
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  font-size: 20px;
+  line-height: 30px;
+  outline: none;
+  caret-color: #000;
+}
+
+.ticket-input:focus {
+  box-shadow: inset 0 -4px 0 #000;
+}
+
+.ticket-input[aria-invalid="true"] {
+  border-color: #6b0505;
+}
+
+.ticket-input:autofill {
+  box-shadow: inset 0 0 0 100px var(--brand-green);
+  -webkit-text-fill-color: #000;
+}
+
+.ticket-focus:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+/* Follow spot over the artist names */
+@property --spot-x {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --spot-y {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+
+.follow-spot {
+  color: transparent;
+  background: radial-gradient(
+    circle clamp(130px, 19vw, 300px) at var(--spot-x) var(--spot-y),
+    #fff 55%,
+    #6b6b6b
+  );
+  background-clip: text;
+  animation: follow-spot 14s ease-in-out infinite alternate;
+}
+
+@keyframes follow-spot {
+  0% {
+    --spot-x: 12%;
+    --spot-y: 15%;
+  }
+  35% {
+    --spot-x: 85%;
+    --spot-y: 38%;
+  }
+  65% {
+    --spot-x: 20%;
+    --spot-y: 65%;
+  }
+  100% {
+    --spot-x: 80%;
+    --spot-y: 88%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    animation: none;
+    opacity: 0.6;
+    transform: rotate(var(--tilt));
+  }
+  .hero-photo,
+  .line-up {
+    animation: none;
+  }
+  .follow-spot {
+    animation: none;
+    color: var(--ink);
   }
 }
