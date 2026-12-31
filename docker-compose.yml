@@ -1,0 +1,32 @@
+# Local database. The app uses Neon's drivers, which speak HTTP and WebSockets
+# instead of plain Postgres, so a small proxy translates.
+name: adhwan
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: adhwan
+    ports:
+      - "127.0.0.1:5446:5432"
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d adhwan"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+  neon-proxy:
+    image: ghcr.io/timowilhelm/local-neon-http-proxy:main
+    environment:
+      PG_CONNECTION_STRING: postgres://postgres:postgres@db:5432/adhwan
+    ports:
+      - "127.0.0.1:4444:4444"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:

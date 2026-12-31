@@ -2,6 +2,7 @@ import { migrate } from "drizzle-orm/neon-http/migrator";
 import { drizzle } from "drizzle-orm/neon-http";
 import { neon } from "@neondatabase/serverless";
 import * as dotenv from "dotenv";
+import { connectLocalNeon } from "./neon-local";
 
 dotenv.config({ path: ".env" });
 
@@ -11,6 +12,7 @@ if (!process.env.DATABASE_URL) {
 
 async function runMigration() {
   try {
+    connectLocalNeon(process.env.DATABASE_URL);
     const sql = neon(process.env.DATABASE_URL!);
     const db = drizzle(sql);
     await migrate(db, { migrationsFolder: "./drizzle" });
