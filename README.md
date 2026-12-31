@@ -9,6 +9,7 @@ DATABASE_URL=postgres://postgres:postgres@db.localtest.me:5446/adhwan
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ADMIN_EMAILS=you@example.com
 BETTER_AUTH_SECRET=   # openssl rand -base64 32
+ALLOW_SIGN_UP=true    # local only, see below
 ```
 
 Then start the local database, create the tables and run the site:
@@ -19,6 +20,9 @@ docker compose up -d --wait
 bun run db:migrate
 bun dev
 ```
+
+Sign-up is off unless `ALLOW_SIGN_UP=true`. To add an admin on the live site, add their
+address to `ADMIN_EMAILS`, turn sign-up on, let them register, then turn it off again.
 
 `docker compose down` stops the database and keeps its data.
 

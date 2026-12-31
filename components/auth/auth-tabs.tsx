@@ -1,297 +1,257 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-
-import { useForm } from "@tanstack/react-form";
-import { loginSchema, signupSchema } from "@/types/auth/auth.types";
-import { toast } from "sonner";
-import { authClient } from "@/lib/auth/auth-client";
+import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FieldError } from "../ui/field";
+import { useForm } from "@tanstack/react-form";
 import { SpinnerIcon } from "@phosphor-icons/react";
+import { authClient } from "@/lib/auth/auth-client";
+import { loginSchema, signupSchema } from "@/types/auth/auth.types";
 
-type AuthTab = "login" | "signup";
+const UNREACHABLE =
+  "We couldn't reach the server. Check your connection and try again.";
 
-export default function AuthTabs(): React.JSX.Element {
-  const [tab, setTab] = useState<AuthTab>("login");
-  const [isSigningUP, setIsSigningUP] = useState<boolean>(false);
-  const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
+type AuthError = { status: number; message?: string };
+
+function explain({ status, message }: AuthError) {
+  if (status === 401) return "That email and password don't match.";
+  if (status === 429) return "Too many tries. Wait a minute, then try again.";
+  if (status >= 500 || !message) return UNREACHABLE;
+  return message;
+}
+
+/** The crew login. Sign-up only shows when the server allows it. */
+export default function AuthTabs({ allowSignUp }: { allowSignUp: boolean }) {
+  const [signingUp, setSigningUp] = useState(false);
+  return (
+    <>
+      {signingUp ? <SignUpForm /> : <LoginForm />}
+      {allowSignUp ? (
+        <button
+          type="button"
+          onClick={() => setSigningUp((on) => !on)}
+          className="pass-focus mt-6 min-h-11 cursor-pointer text-base underline underline-offset-4"
+        >
+          {signingUp ? "I already have an account" : "Create an admin account"}
+        </button>
+      ) : null}
+    </>
+  );
+}
+
+function LoginForm() {
   const router = useRouter();
-
-  const signupForm = useForm({
-    defaultValues: {
-      name: "",
-      email: "",
-      password: "",
-    },
-    validators: { onSubmit: signupSchema },
-    onSubmit: async ({ value }) => {
-      setIsSigningUP(true);
-      await authClient.signUp.email(value, {
-        onSuccess: () => {
-          toast.success("Account created! Redirecting.....");
-          signupForm.reset();
-          setIsSigningUP(false);
-          router.replace("/admin");
-        },
-        onError: ({ error }) => {
-          toast.error(error.message, {
-            className: "text-slate-50",
-          });
-          setIsSigningUP(false);
-        },
-      });
-    },
-  });
-
-  const loginForm = useForm({
+  const [failure, setFailure] = useState("");
+  const form = useForm({
     defaultValues: { email: "", password: "" },
     validators: { onSubmit: loginSchema },
     onSubmit: async ({ value }) => {
-      setIsLoggingIn(true);
-      await authClient.signIn.email(value, {
-        onSuccess: () => {
-          setIsLoggingIn(false);
-          toast.success("Logged in successfully!");
-          loginForm.reset();
-          router.replace("/admin");
-        },
-        onError: ({ error }) => {
-          setIsLoggingIn(false);
-          toast.error(error.message);
-        },
-      });
+      setFailure("");
+      try {
+        const { error } = await authClient.signIn.email(value);
+        if (error) setFailure(explain(error));
+        else router.replace("/admin");
+      } catch {
+        setFailure(UNREACHABLE);
+      }
     },
   });
 
   return (
-    <main
-      inert={isLoggingIn || isSigningUP}
-      className="hero-mesh relative flex min-h-dvh items-center justify-center px-4 py-16 sm:px-6 lg:px-8"
+    <form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.handleSubmit();
+      }}
     >
-      <div className="relative mx-auto flex w-full max-w-md flex-col rounded-xl border border-[var(--hairline)] bg-[var(--canvas-elevated)] p-6 shadow-[var(--shadow-float)] sm:p-8">
-        <div className="mb-6 flex items-center gap-3 border-b border-[var(--hairline)] pb-5">
-          <div className="relative size-12 shrink-0 overflow-hidden rounded-md border border-[var(--hairline)] bg-[var(--canvas)]">
-            <Image
-              src="/assets/adhwan-network.PNG"
-              alt="Adhwan Network logo"
-              fill
-              className="object-contain p-1 brightness-0 invert"
-              sizes="48px"
-              priority
-            />
-          </div>
-          <div>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-wide text-[var(--mute)]">
-              Welcome
-            </p>
-            <h1 className="text-xl font-semibold tracking-[-0.4px] text-[var(--ink)]">
-              Adhwan Network
-            </h1>
-          </div>
-        </div>
-
-        <div className="mb-5 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => setTab("login")}
-            className={cn(
-              "btn-ghost-sm h-9",
-              tab === "login" &&
-                "!border-[var(--ink)] !bg-[var(--primary)] !text-[var(--on-primary)]",
-            )}
-          >
-            Log In
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("signup")}
-            className={cn(
-              "btn-ghost-sm h-9",
-              tab === "signup" &&
-                "!border-[var(--ink)] !bg-[var(--primary)] !text-[var(--on-primary)]",
-            )}
-          >
-            Sign Up
-          </button>
-        </div>
-
-        {tab === "login" ? (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              loginForm.handleSubmit();
-            }}
-            className="space-y-4"
-          >
-            <loginForm.Field name="email">
-              {(field) => {
-                const err = field.state.meta.errors?.[0]?.message;
-                return (
-                  <>
-                    <Field
-                      id="login-email"
-                      label="Email"
-                      type="email"
-                      value={field.state.value}
-                      onChange={(v) => field.handleChange(v)}
-                    />
-                    {err && (
-                      <FieldError className="text-[var(--destructive)]">
-                        {err}
-                      </FieldError>
-                    )}
-                  </>
-                );
-              }}
-            </loginForm.Field>
-            <loginForm.Field name="password">
-              {(field) => {
-                const err = field.state.meta.errors?.[0]?.message;
-                return (
-                  <>
-                    <Field
-                      id="login-password"
-                      label="Password"
-                      type="password"
-                      value={field.state.value}
-                      onChange={(v) => field.handleChange(v)}
-                    />
-                    {err && (
-                      <FieldError className="text-[var(--destructive)]">
-                        {err}
-                      </FieldError>
-                    )}
-                  </>
-                );
-              }}
-            </loginForm.Field>
-
-            <Button
-              disabled={isLoggingIn}
-              type="submit"
-              className="btn-nav h-9 w-full"
-            >
-              {isLoggingIn ? <SpinnerIcon className="animate-spin" /> : "Log In"}
-            </Button>
-          </form>
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              signupForm.handleSubmit();
-            }}
-            className="space-y-4"
-          >
-            <signupForm.Field name="name">
-              {(field) => {
-                const err = field.state.meta.errors?.[0]?.message;
-                return (
-                  <>
-                    <Field
-                      id="signup-name"
-                      label="Name"
-                      value={field.state.value}
-                      onChange={(v) => field.handleChange(v)}
-                    />
-                    {err && (
-                      <FieldError className="text-[var(--destructive)]">
-                        {err}
-                      </FieldError>
-                    )}
-                  </>
-                );
-              }}
-            </signupForm.Field>
-            <signupForm.Field name="email">
-              {(field) => {
-                const err = field.state.meta.errors?.[0]?.message;
-                return (
-                  <>
-                    <Field
-                      id="signup-email"
-                      label="Email"
-                      type="email"
-                      value={field.state.value}
-                      onChange={(v) => field.handleChange(v)}
-                    />
-                    {err && (
-                      <FieldError className="text-[var(--destructive)]">
-                        {err}
-                      </FieldError>
-                    )}
-                  </>
-                );
-              }}
-            </signupForm.Field>
-            <signupForm.Field name="password">
-              {(field) => {
-                const err = field.state.meta.errors[0]?.message;
-                return (
-                  <>
-                    <Field
-                      id="signup-password"
-                      label="Password"
-                      type="password"
-                      value={field.state.value}
-                      onChange={(v) => field.handleChange(v)}
-                    />
-                    {err && (
-                      <FieldError className="text-[var(--destructive)]">
-                        {err}
-                      </FieldError>
-                    )}
-                  </>
-                );
-              }}
-            </signupForm.Field>
-
-            <Button
-              disabled={isSigningUP}
-              type="submit"
-              className="btn-nav h-9 w-full"
-            >
-              {isSigningUP ? (
-                <SpinnerIcon className="animate-spin" />
-              ) : (
-                "Sign Up"
-              )}
-            </Button>
-          </form>
+      <Heading>Log in</Heading>
+      <form.Field name="email">
+        {(field) => (
+          <Field
+            label="Email"
+            type="email"
+            autoComplete="username"
+            value={field.state.value}
+            error={field.state.meta.errors[0]?.message}
+            onChange={field.handleChange}
+          />
         )}
-      </div>
-    </main>
+      </form.Field>
+      <form.Field name="password">
+        {(field) => (
+          <Field
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            value={field.state.value}
+            error={field.state.meta.errors[0]?.message}
+            onChange={field.handleChange}
+          />
+        )}
+      </form.Field>
+      <Failure>{failure}</Failure>
+      <form.Subscribe selector={(s) => s.isSubmitting}>
+        {(busy) => <Submit busy={busy}>Log in</Submit>}
+      </form.Subscribe>
+    </form>
+  );
+}
+
+function SignUpForm() {
+  const router = useRouter();
+  const [failure, setFailure] = useState("");
+  const form = useForm({
+    defaultValues: { name: "", email: "", password: "" },
+    validators: { onSubmit: signupSchema },
+    onSubmit: async ({ value }) => {
+      setFailure("");
+      try {
+        const { error } = await authClient.signUp.email(value);
+        if (error) setFailure(explain(error));
+        else router.replace("/admin");
+      } catch {
+        setFailure(UNREACHABLE);
+      }
+    },
+  });
+
+  return (
+    <form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        form.handleSubmit();
+      }}
+    >
+      <Heading>New account</Heading>
+      <form.Field name="name">
+        {(field) => (
+          <Field
+            label="Name"
+            autoComplete="name"
+            value={field.state.value}
+            error={field.state.meta.errors[0]?.message}
+            onChange={field.handleChange}
+          />
+        )}
+      </form.Field>
+      <form.Field name="email">
+        {(field) => (
+          <Field
+            label="Email"
+            type="email"
+            autoComplete="username"
+            value={field.state.value}
+            error={field.state.meta.errors[0]?.message}
+            onChange={field.handleChange}
+          />
+        )}
+      </form.Field>
+      <form.Field name="password">
+        {(field) => (
+          <Field
+            label="Password"
+            type="password"
+            autoComplete="new-password"
+            value={field.state.value}
+            error={field.state.meta.errors[0]?.message}
+            onChange={field.handleChange}
+          />
+        )}
+      </form.Field>
+      <Failure>{failure}</Failure>
+      <form.Subscribe selector={(s) => s.isSubmitting}>
+        {(busy) => <Submit busy={busy}>Create account</Submit>}
+      </form.Subscribe>
+    </form>
+  );
+}
+
+function Heading({ children }: { children: string }) {
+  return (
+    <h2 className="display text-[clamp(2.5rem,5vw,3.5rem)] leading-none">
+      {children}
+    </h2>
   );
 }
 
 function Field({
-  id,
   label,
   value,
+  error,
   onChange,
   type = "text",
+  autoComplete,
 }: {
-  id: string;
   label: string;
   value: string;
+  error?: string;
   onChange: (value: string) => void;
-  type?: React.HTMLInputTypeAttribute;
+  type?: "text" | "email" | "password";
+  autoComplete: string;
 }) {
+  const id = useId();
+  const [shown, setShown] = useState(false);
+  const secret = type === "password";
   return (
-    <label htmlFor={id} className="grid gap-1.5">
-      <span className="font-mono text-[11px] font-medium uppercase tracking-wide text-[var(--mute)]">
+    <div className="mt-6">
+      <label htmlFor={id} className="text-base font-semibold">
         {label}
-      </span>
-      <input
-        id={id}
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="text-input"
-      />
-    </label>
+      </label>
+      <div className="relative">
+        <input
+          id={id}
+          type={secret && shown ? "text" : type}
+          autoComplete={autoComplete}
+          value={value}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          onChange={(e) => onChange(e.target.value)}
+          className={secret ? "pass-input pr-20" : "pass-input"}
+        />
+        {secret ? (
+          <button
+            type="button"
+            aria-label={shown ? "Hide password" : "Show password"}
+            onClick={() => setShown((on) => !on)}
+            className="pass-focus absolute right-0 bottom-0 h-12 cursor-pointer px-2 text-base font-semibold"
+          >
+            {shown ? "Hide" : "Show"}
+          </button>
+        ) : null}
+      </div>
+      {error ? (
+        <p id={`${id}-error`} className="mt-2 text-base font-semibold">
+          <span className="bg-black box-decoration-clone px-2 py-1">
+            {error}
+          </span>
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function Failure({ children }: { children: string }) {
+  return (
+    <div role="alert">
+      {children ? (
+        <p className="mt-6 bg-black px-4 py-3 text-base font-semibold">
+          {children}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function Submit({ busy, children }: { busy: boolean; children: string }) {
+  return (
+    <button
+      type="submit"
+      disabled={busy}
+      className="btn-fill pass-focus display mt-8 flex min-h-14 w-full items-center justify-center gap-3 bg-black px-8 text-2xl text-white [--fill:var(--brand-green)] disabled:cursor-wait"
+    >
+      {busy ? <SpinnerIcon aria-hidden className="animate-spin" /> : null}
+      {busy ? "One moment" : children}
+    </button>
   );
 }
