@@ -2,12 +2,28 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Create a `.env` file (it is ignored by git):
+
+```bash
+DATABASE_URL=postgres://postgres:postgres@db.localtest.me:5446/adhwan
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+ADMIN_EMAILS=you@example.com
+BETTER_AUTH_SECRET=   # openssl rand -base64 32
+```
+
+Then start the local database, create the tables and run the site:
 
 ```bash
 bun install
+docker compose up -d --wait
+bun run db:migrate
 bun dev
 ```
+
+`docker compose down` stops the database and keeps its data.
+
+On Vercel, production deploys run `db:migrate` before the build (see `vercel.json`).
+Preview deploys don't, so they can't change the live database.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
