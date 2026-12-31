@@ -12,14 +12,6 @@ import SWRegister from "./sw-register";
 export const metadata: Metadata = {
   metadataBase: new URL(companyInfo.siteUrl),
   title: { default: companyInfo.name, template: `%s | ${companyInfo.name}` },
-  openGraph: {
-    siteName: companyInfo.name,
-    type: "website",
-    images: ["/assets/events/rewind-fest-2025-stage.jpg"],
-  },
-  twitter: { card: "summary_large_image" },
-  description:
-    "Festivals, concerts and club nights in Butwal, Nepal. The team behind Rewind Fest and Live for Life.",
 };
 
 export default function RootLayout({

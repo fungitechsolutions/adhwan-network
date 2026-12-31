@@ -6,7 +6,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageLights } from "@/components/ui/PageLights";
 import { VideoPlayer } from "@/components/ui/VideoPlayer";
+import { JsonLd } from "@/components/JsonLd";
 import { events } from "@/constants/events";
+import { eventData, eventDate, pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -20,16 +22,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const event = events.find((e) => e.id === id);
   if (!event) return {};
-  return {
-    title: event.title,
-    description: event.summary,
-    alternates: { canonical: `/events/${id}` },
-    openGraph: {
-      title: event.title,
-      description: event.summary,
-      images: [event.image],
-    },
-  };
+  return pageMetadata({
+    title: `${event.title}, ${event.venue.split(", ")[1]} ${event.year}`,
+    description: `${event.summary} ${event.venue}, ${eventDate(event)}.`,
+    path: `/events/${id}`,
+    image: { url: event.image, alt: event.imageAlt },
+  });
 }
 
 export default async function Page({ params }: Props) {
@@ -40,10 +38,11 @@ export default async function Page({ params }: Props) {
   const event = events[index];
   const newer = events[index - 1];
   const older = events[index + 1];
-  const date = [event.day, event.year].filter(Boolean).join(" ");
+  const date = eventDate(event);
 
   return (
     <div className="flex min-h-dvh flex-col bg-[var(--canvas)] font-body text-[var(--ink)]">
+      <JsonLd data={eventData(event)} />
       <Navbar />
       <main className="relative flex-1 overflow-x-clip pt-28 pb-24 sm:pt-32">
         <PageLights />
