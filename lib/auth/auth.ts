@@ -8,6 +8,12 @@ import { betterAuth } from "better-auth";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
+/**
+ * Off unless switched on, because nothing checks who owns an email address:
+ * anyone who knew one from ADMIN_EMAILS could register it.
+ */
+export const signUpAllowed = process.env.ALLOW_SIGN_UP === "true";
+
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
@@ -29,6 +35,7 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
+    disableSignUp: !signUpAllowed,
     autoSignIn: true,
   },
 

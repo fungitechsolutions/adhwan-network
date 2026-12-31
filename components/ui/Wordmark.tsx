@@ -18,10 +18,14 @@ export function Wordmark({ className }: { className?: string }) {
     const css = getComputedStyle(canvas);
     const blue = css.getPropertyValue("--brand-blue").trim();
     const green = css.getPropertyValue("--brand-green").trim();
+    // The letters live on their own canvas and are used as a stencil. Safari
+    // doesn't cut the bars when the text is drawn with "destination-in" directly.
+    const stencil = document.createElement("canvas");
+    const letters = stencil.getContext("2d");
+    if (!letters) return;
     const levels = new Array<number>(BARS).fill(0);
     let width = 0;
     let height = 0;
-    let left = 0;
     let frame = 0;
     let visible = false;
     let pointer = -9999;
@@ -49,7 +53,7 @@ export function Wordmark({ className }: { className?: string }) {
         ctx.fillRect(i * step, height - h, step * 0.8, h);
       }
       ctx.globalCompositeOperation = "destination-in";
-      ctx.fillText(TEXT, left, height);
+      ctx.drawImage(stencil, 0, 0, width, height);
       if (visible && !still) frame = requestAnimationFrame(draw);
     };
 
@@ -63,13 +67,16 @@ export function Wordmark({ className }: { className?: string }) {
       const inked = box.actualBoundingBoxLeft + box.actualBoundingBoxRight;
       const scale = width / inked;
       height = Math.floor(box.actualBoundingBoxAscent * scale);
-      left = box.actualBoundingBoxLeft * scale;
       const ratio = Math.min(window.devicePixelRatio, 2);
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       canvas.style.height = `${height}px`;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      ctx.font = `${100 * scale}px ${css.fontFamily}`;
+      stencil.width = canvas.width;
+      stencil.height = canvas.height;
+      letters.setTransform(ratio, 0, 0, ratio, 0, 0);
+      letters.font = `${100 * scale}px ${css.fontFamily}`;
+      letters.fillText(TEXT, box.actualBoundingBoxLeft * scale, height);
       cancelAnimationFrame(frame);
       draw(performance.now());
     };
